@@ -16,7 +16,7 @@ const ContentSecurityPolicy = `
   media-src *.s3.amazonaws.com;
   connect-src 'self' giscus.app analytics.umami.is;
   font-src 'self';
-  frame-src giscus.app
+  frame-src 'self' giscus.app
 `
 
 const securityHeaders = [
@@ -88,6 +88,15 @@ module.exports = () => {
         {
           source: '/(.*)',
           headers: securityHeaders,
+        },
+        {
+          source: '/interactive/:path*',
+          headers: [
+            {
+              key: 'X-Frame-Options',
+              value: 'SAMEORIGIN',
+            },
+          ],
         },
       ]
     },

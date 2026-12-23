@@ -9,10 +9,10 @@
 
 /* Code title styles */
 .remark-code-title {
-  @apply rounded-xs bg-gray-700 px-5 py-3 font-mono text-sm font-bold text-gray-200 dark:bg-gray-800;
+  @apply rounded-t-xl border border-b-0 border-gray-800 bg-[#141824] px-4 py-2.5 font-mono text-xs font-medium text-gray-300;
 }
 
-.remark-code-title + div > pre {
+.remark-code-title + div {
   @apply mt-0 rounded-t-none;
 }
 
@@ -22,23 +22,23 @@
 }
 
 .code-line {
-  @apply -mx-4 block border-l-4 border-transparent pr-4 pl-4;
+  @apply -mx-4 block border-l-2 border-transparent pr-4 pl-4;
 }
 
 .code-line.inserted {
-  @apply bg-green-500/20;
+  @apply bg-emerald-500/15;
 }
 
 .code-line.deleted {
-  @apply bg-red-500/20;
+  @apply bg-rose-500/15;
 }
 
 .highlight-line {
-  @apply border-primary-500 -mx-4 border-l-4 bg-gray-700/50;
+  @apply -mx-4 border-l-2 border-indigo-400 bg-indigo-500/15;
 }
 
 .line-number::before {
-  @apply mr-4 -ml-2 inline-block w-4 text-right text-gray-400;
+  @apply mr-4 -ml-1 inline-block w-5 text-right text-gray-500 select-none;
   content: attr(line);
 }
 

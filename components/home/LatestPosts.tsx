@@ -11,6 +11,8 @@ export type LatestPost = {
   date: string
   title: string
   tags: string[]
+  layout?: string
+  readingTime?: { minutes?: number }
 }
 
 const copy = {
@@ -20,6 +22,7 @@ const copy = {
     subtitle: 'Notes distilled from engineering practice.',
     allPosts: 'All posts →',
     locale: 'en-US',
+    interactive: 'Interactive',
   },
   zh: {
     kicker: 'Writing',
@@ -27,6 +30,7 @@ const copy = {
     subtitle: '工程实践里沉淀下来的思考与方法。',
     allPosts: '全部文章 →',
     locale: 'zh-CN',
+    interactive: '交互图解',
   },
 }
 
@@ -37,7 +41,7 @@ export default function LatestPosts({ posts }: { posts: LatestPost[] }) {
   const listReveal = useReveal<HTMLDivElement>()
 
   return (
-    <section className="relative mx-auto max-w-7xl px-4 pt-35 sm:px-6 lg:px-8">
+    <section className="relative mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8">
       <span
         aria-hidden="true"
         className="absolute top-0 left-1/2 h-px w-[calc(100%-3.5rem)] max-w-[1064px] -translate-x-1/2 bg-gradient-to-r from-gray-900/16 via-gray-900/5 to-transparent dark:from-white/20 dark:via-white/6"
@@ -84,6 +88,15 @@ export default function LatestPosts({ posts }: { posts: LatestPost[] }) {
                   {post.title}
                 </h3>
                 <span className="mt-1.5 block font-mono text-xs text-gray-400 dark:text-gray-500">
+                  {post.layout === 'PostInteractive'
+                    ? t.interactive
+                    : post.readingTime?.minutes
+                      ? `${Math.max(1, Math.round(post.readingTime.minutes))} ${language === 'zh' ? '分钟' : 'min'}`
+                      : null}
+                  {(post.layout === 'PostInteractive' || post.readingTime?.minutes) &&
+                  post.tags?.length
+                    ? ' · '
+                    : ''}
                   {post.tags?.join(' · ')}
                 </span>
               </div>

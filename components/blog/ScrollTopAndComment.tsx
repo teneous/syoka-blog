@@ -26,7 +26,7 @@ const ScrollTopAndComment = () => {
       <button
         aria-label="Scroll To Top"
         onClick={handleScrollTop}
-        className="rounded-full bg-gray-200 p-2 text-gray-500 transition-all hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
+        className="cursor-pointer rounded-full border border-gray-200/90 bg-white/90 p-2.5 text-gray-500 shadow-sm backdrop-blur-sm transition-colors hover:border-violet-300 hover:text-violet-600 dark:border-white/10 dark:bg-gray-900/90 dark:text-gray-400 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300"
       >
         <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
           <path

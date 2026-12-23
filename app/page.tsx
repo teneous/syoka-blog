@@ -6,7 +6,7 @@ import LatestPosts from '@/components/home/LatestPosts'
 import ContactCTA from '@/components/home/ContactCTA'
 
 export default async function Page() {
-  const posts = allCoreContent(sortPosts(allBlogs.filter((post) => !post.draft))).slice(0, 3)
+  const posts = allCoreContent(sortPosts(allBlogs.filter((post) => !post.draft))).slice(0, 5)
 
   return (
     <main className="min-h-screen bg-white dark:bg-gray-950">

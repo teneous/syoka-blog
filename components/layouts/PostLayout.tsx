@@ -1,20 +1,13 @@
 import { ReactNode } from 'react'
 import { CoreContent } from 'pliny/utils/contentlayer'
 import type { Blog, Authors } from 'contentlayer/generated'
-import siteMetadata from '@/data/siteMetadata'
-import SectionContainer from '@/components/layouts/SectionContainer'
+import { ArrowLeft } from 'lucide-react'
 import ScrollTopAndComment from '@/components/blog/ScrollTopAndComment'
+import ReadingProgress from '@/components/blog/ReadingProgress'
+import TableOfContents, { type TocHeading } from '@/components/blog/TableOfContents'
+import LocalizedText from '@/components/common/LocalizedText'
 import Tag from '@/components/ui/Tag'
-import Image from '@/components/mdx/Image'
-import PageTitle from '@/components/common/PageTitle'
 import Link from '@/components/common/Link'
-
-const postDateTemplate: Intl.DateTimeFormatOptions = {
-  weekday: 'long',
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-}
 
 interface LayoutProps {
   content: CoreContent<Blog>
@@ -24,127 +17,150 @@ interface LayoutProps {
   children: ReactNode
 }
 
+function formatDateYMD(dateStr: string) {
+  const d = new Date(dateStr)
+  if (Number.isNaN(d.getTime())) return dateStr.slice(0, 10)
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
 export default function PostLayout({ content, authorDetails, next, prev, children }: LayoutProps) {
-  const { path, date, title, tags } = content
-  const basePath = path.split('/')[0]
+  const { date, lastmod, title, summary, tags, readingTime, toc } = content
+  const minutes = Math.max(
+    1,
+    Math.round((readingTime as { minutes?: number } | undefined)?.minutes ?? 5)
+  )
+  const headings = Array.isArray(toc) ? (toc as TocHeading[]) : []
+  const hasToc = headings.filter((h) => h.depth >= 1 && h.depth <= 3).length >= 2
 
   return (
-    <SectionContainer>
+    <>
+      <ReadingProgress />
       <ScrollTopAndComment />
-      <article>
-        <div className="relative overflow-hidden">
-          {/* 装饰背景 */}
-          <div className="absolute inset-0 -z-10">
-            <div className="absolute top-0 -left-1/4 h-[500px] w-[500px] rounded-full bg-violet-100/5 blur-3xl dark:bg-violet-900/5" />
-            <div className="absolute top-1/3 -right-1/4 h-[400px] w-[400px] rounded-full bg-emerald-100/5 blur-3xl dark:bg-emerald-900/5" />
-          </div>
 
-          <div className="space-y-8 xl:space-y-12">
-            <header>
-              <div className="space-y-4 pb-10 text-center">
-                {/* 标签 */}
-                <div className="flex justify-center gap-2">
-                  {tags?.map((tag) => (
+      <article className="mx-auto max-w-[1100px] py-10 sm:py-14">
+        {/* Back link */}
+        <div className="mb-8">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 transition-colors hover:text-violet-600 dark:text-gray-400 dark:hover:text-indigo-400"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <LocalizedText en="Back to Notes" zh="返回文章列表" />
+          </Link>
+        </div>
+
+        {/* Reading Grid: Sticky Left TOC (216px) + Balanced Main Column (820px) */}
+        <div
+          className={
+            hasToc
+              ? 'grid grid-cols-1 items-start gap-12 lg:grid-cols-[216px_minmax(0,820px)] lg:justify-between xl:gap-14'
+              : 'mx-auto max-w-[820px]'
+          }
+        >
+          {/* Main Column (Title Header at Top + Prose & Interactive Figures) */}
+          <div className="min-w-0">
+            <header className="border-b border-gray-200/80 pb-8 dark:border-white/[0.08]">
+              {/* Meta row */}
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-gray-500 tabular-nums dark:text-gray-400">
+                <time dateTime={date}>{formatDateYMD(date)}</time>
+                <span>·</span>
+                <span>
+                  <LocalizedText en={`${minutes} min read`} zh={`约 ${minutes} 分钟阅读`} />
+                </span>
+                {authorDetails[0]?.name && (
+                  <>
+                    <span>·</span>
+                    <span>{authorDetails[0].name}</span>
+                  </>
+                )}
+                {lastmod && lastmod !== date && (
+                  <>
+                    <span>·</span>
+                    <span>
+                      <LocalizedText
+                        en={`Updated ${formatDateYMD(lastmod)}`}
+                        zh={`更新于 ${formatDateYMD(lastmod)}`}
+                      />
+                    </span>
+                  </>
+                )}
+              </div>
+
+              {/* Editorial Title */}
+              <h1 className="font-display mt-4 text-[1.85rem] leading-[1.32] font-bold tracking-tight text-balance text-gray-950 sm:text-[2.25rem] dark:text-white">
+                {title}
+              </h1>
+
+              {/* Summary Lead */}
+              {summary && (
+                <p className="mt-4 text-[0.98rem] leading-[1.8] text-gray-600 dark:text-gray-400">
+                  {summary}
+                </p>
+              )}
+
+              {/* Subtle Tags */}
+              {tags && tags.length > 0 && (
+                <div className="mt-5 flex flex-wrap items-center gap-1.5">
+                  {tags.map((tag) => (
                     <Tag key={tag} text={tag} />
                   ))}
                 </div>
-                {/* 标题 */}
-                <div className="relative space-y-1 pt-6">
-                  <PageTitle>{title}</PageTitle>
-                  {/* 装饰线条 */}
-                  <div className="absolute -bottom-4 left-1/2 h-px w-24 -translate-x-1/2 bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
-                </div>
-                {/* 作者信息 */}
-                <dl className="space-y-6 pt-6">
-                  <div>
-                    <dt className="sr-only">作者</dt>
-                    <dd>
-                      <ul className="flex items-center justify-center gap-8">
-                        {authorDetails.map((author) => (
-                          <li key={author.name} className="flex items-center gap-2">
-                            {author.avatar && (
-                              <Image
-                                src={author.avatar}
-                                width={38}
-                                height={38}
-                                alt="avatar"
-                                className="h-10 w-10 rounded-full bg-violet-100 dark:bg-violet-800"
-                              />
-                            )}
-                            <dl className="text-sm whitespace-nowrap">
-                              <dt className="sr-only">姓名</dt>
-                              <dd className="font-medium text-gray-800 dark:text-gray-200">
-                                {author.name}
-                              </dd>
-                              <dt className="sr-only">Twitter</dt>
-                              <dd>
-                                {author.twitter && (
-                                  <Link
-                                    href={author.twitter}
-                                    className="text-violet-700 hover:text-violet-800 dark:text-violet-400 dark:hover:text-violet-300"
-                                  >
-                                    {author.twitter.replace('https://twitter.com/', '@')}
-                                  </Link>
-                                )}
-                              </dd>
-                            </dl>
-                          </li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="sr-only">发布于</dt>
-                    <dd className="text-base font-medium text-gray-700 dark:text-gray-300">
-                      <time dateTime={date}>
-                        {new Date(date).toLocaleDateString(siteMetadata.locale, postDateTemplate)}
-                      </time>
-                    </dd>
-                  </div>
-                </dl>
-              </div>
+              )}
             </header>
 
-            <div className="prose dark:prose-dark prose-headings:text-gray-800 prose-p:text-gray-700 prose-strong:text-gray-900 prose-a:text-violet-700 dark:prose-headings:text-gray-100 dark:prose-p:text-gray-200 dark:prose-strong:text-gray-100 dark:prose-a:text-violet-400 prose-pre:bg-gray-100 dark:prose-pre:bg-gray-800 prose-code:text-gray-800 dark:prose-code:text-gray-200 prose-li:text-gray-700 dark:prose-li:text-gray-200 max-w-none pt-10 pb-8">
-              {children}
-            </div>
+            {/* Long-form MDX Content */}
+            <div className="prose dark:prose-invert max-w-none pt-8 pb-12">{children}</div>
 
-            {/* 导航链接 */}
-            {(next || prev) && (
-              <footer>
-                <div className="flex justify-between gap-4 rounded-2xl border border-gray-200/20 bg-white/5 p-6 text-sm backdrop-blur-sm dark:border-gray-800/20 dark:bg-gray-800/5">
-                  {prev && prev.path && (
-                    <div>
-                      <h2 className="mb-1 text-xs tracking-wide text-gray-600 uppercase dark:text-gray-300">
-                        上一篇
-                      </h2>
-                      <Link
-                        href={`/${basePath}/${prev.path}`}
-                        className="text-violet-700 hover:text-violet-800 dark:text-violet-400 dark:hover:text-violet-300"
-                      >
-                        &larr; {prev.title}
-                      </Link>
-                    </div>
+            {/* Prev / Next Navigation Cards */}
+            {(prev || next) && (
+              <footer className="border-t border-gray-200/80 pt-8 dark:border-white/[0.08]">
+                <nav
+                  aria-label="Article navigation"
+                  className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+                >
+                  {prev && prev.path ? (
+                    <Link
+                      href={`/${prev.path}`}
+                      rel="prev"
+                      className="group rounded-xl border border-gray-200/90 bg-white/70 p-4.5 transition-colors hover:border-violet-300 dark:border-white/[0.09] dark:bg-white/[0.02] dark:hover:border-indigo-400/40"
+                    >
+                      <span className="block font-mono text-xs text-gray-400 dark:text-gray-500">
+                        ← <LocalizedText en="Previous" zh="上一篇" />
+                      </span>
+                      <span className="mt-1.5 block text-sm leading-snug font-semibold text-gray-900 transition-colors group-hover:text-violet-700 dark:text-gray-100 dark:group-hover:text-indigo-300">
+                        {prev.title}
+                      </span>
+                    </Link>
+                  ) : (
+                    <div />
                   )}
+
                   {next && next.path && (
-                    <div className="text-right">
-                      <h2 className="mb-1 text-xs tracking-wide text-gray-600 uppercase dark:text-gray-300">
-                        下一篇
-                      </h2>
-                      <Link
-                        href={`/${basePath}/${next.path}`}
-                        className="text-violet-700 hover:text-violet-800 dark:text-violet-400 dark:hover:text-violet-300"
-                      >
-                        {next.title} &rarr;
-                      </Link>
-                    </div>
+                    <Link
+                      href={`/${next.path}`}
+                      rel="next"
+                      className="group rounded-xl border border-gray-200/90 bg-white/70 p-4.5 text-left transition-colors hover:border-violet-300 sm:text-right dark:border-white/[0.09] dark:bg-white/[0.02] dark:hover:border-indigo-400/40"
+                    >
+                      <span className="block font-mono text-xs text-gray-400 dark:text-gray-500">
+                        <LocalizedText en="Next" zh="下一篇" /> →
+                      </span>
+                      <span className="mt-1.5 block text-sm leading-snug font-semibold text-gray-900 transition-colors group-hover:text-violet-700 dark:text-gray-100 dark:group-hover:text-indigo-300">
+                        {next.title}
+                      </span>
+                    </Link>
                   )}
-                </div>
+                </nav>
               </footer>
             )}
           </div>
+
+          {/* Sticky Right Table of Contents */}
+          {hasToc && <TableOfContents headings={headings} />}
         </div>
       </article>
-    </SectionContainer>
+    </>
   )
 }

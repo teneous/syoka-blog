@@ -8,6 +8,7 @@ import type { Authors, Blog } from 'contentlayer/generated'
 import PostSimple from '@/components/layouts/PostSimple'
 import PostLayout from '@/components/layouts/PostLayout'
 import PostBanner from '@/components/layouts/PostBanner'
+import PostInteractive from '@/components/layouts/PostInteractive'
 import { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 import { notFound } from 'next/navigation'
@@ -18,6 +19,7 @@ const layouts = {
   PostSimple,
   PostLayout,
   PostBanner,
+  PostInteractive,
 }
 
 export async function generateMetadata(props: {

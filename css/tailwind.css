@@ -1,7 +1,3 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
@@ -12,22 +8,25 @@
 @theme {
   /* Font families */
   --font-sans:
-    var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    var(--font-space-grotesk), ui-sans-serif, -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-display: 'Songti SC', 'Noto Serif SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-mono:
+    ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 
-  /* Colors */
-  --color-primary-50: oklch(0.971 0.014 343.198);
-  --color-primary-100: oklch(0.948 0.028 342.258);
-  --color-primary-200: oklch(0.899 0.061 343.231);
-  --color-primary-300: oklch(0.823 0.12 346.018);
-  --color-primary-400: oklch(0.718 0.202 349.761);
-  --color-primary-500: oklch(0.656 0.241 354.308);
-  --color-primary-600: oklch(0.592 0.249 0.584);
-  --color-primary-700: oklch(0.525 0.223 3.958);
-  --color-primary-800: oklch(0.459 0.187 3.815);
-  --color-primary-900: oklch(0.408 0.153 2.432);
-  --color-primary-950: oklch(0.284 0.109 3.907);
+  /* Unified Violet / Indigo Editorial Tech primary scale */
+  --color-primary-50: oklch(0.969 0.016 293.756);
+  --color-primary-100: oklch(0.943 0.029 294.588);
+  --color-primary-200: oklch(0.894 0.057 293.283);
+  --color-primary-300: oklch(0.811 0.111 293.571);
+  --color-primary-400: oklch(0.702 0.183 293.541);
+  --color-primary-500: oklch(0.606 0.25 292.717);
+  --color-primary-600: oklch(0.541 0.281 293.009);
+  --color-primary-700: oklch(0.491 0.27 292.581);
+  --color-primary-800: oklch(0.432 0.232 292.759);
+  --color-primary-900: oklch(0.38 0.189 293.745);
+  --color-primary-950: oklch(0.283 0.141 291.089);
 
   --color-gray-50: oklch(0.985 0.002 247.839);
   --color-gray-100: oklch(0.967 0.003 264.542);
@@ -116,11 +115,11 @@
   }
 
   body {
-    @apply min-h-screen bg-white text-gray-900 antialiased dark:bg-gray-900 dark:text-gray-100;
+    @apply min-h-screen bg-white text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100;
   }
 
   ::selection {
-    @apply bg-primary-500/20 text-gray-900 dark:text-white;
+    @apply bg-violet-500/20 text-gray-950 dark:bg-indigo-400/25 dark:text-white;
   }
 
   a,
@@ -170,48 +169,23 @@
 
 @keyframes pipeline-dash {
   from {
-    stroke-dashoffset: 274;
+    stroke-dashoffset: 100;
   }
   to {
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes pipeline-scan {
-  0%,
-  10% {
-    transform: translateX(-90px);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  72%,
-  100% {
-    transform: translateX(780px);
-    opacity: 0;
-  }
-}
-
 .pipeline-flowline {
-  stroke-dasharray: 14 260;
-  animation: pipeline-dash 3.4s linear infinite;
-}
-
-.pipeline-scan {
-  animation: pipeline-scan 6s ease-in-out infinite;
+  stroke-dasharray: 18 82;
+  animation: pipeline-dash 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pipeline-flowline {
     animation: none;
     stroke-dasharray: none;
-    opacity: 0.5;
-  }
-
-  .pipeline-scan {
-    display: none;
-    animation: none;
+    opacity: 0.45;
   }
 }
 
@@ -509,252 +483,131 @@ input:-webkit-autofill:focus {
   }
 
   .prose-custom {
-    @apply prose prose-gray dark:prose-invert prose-headings:text-gray-900 dark:prose-headings:text-gray-100 prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-a:text-primary-500 hover:prose-a:text-primary-600 prose-strong:text-gray-900 dark:prose-strong:text-white prose-code:text-primary-500 dark:prose-code:text-primary-400 prose-pre:bg-gray-950 dark:prose-pre:bg-gray-900 prose-blockquote:border-l-primary-500 prose-blockquote:text-gray-700 dark:prose-blockquote:text-gray-300;
-  }
-
-  /* 全局 Markdown 表格样式 */
-  .prose table {
-    @apply mx-auto my-8 w-full overflow-hidden rounded-xl border border-gray-200/80 bg-white shadow-lg dark:border-gray-700/80 dark:bg-gray-800/50;
-    border-spacing: 0;
-    border-collapse: separate;
-  }
-
-  .prose thead {
-    @apply bg-gray-50 dark:bg-gray-800;
-  }
-
-  /* 表格样式 - 确保所有表头居中 */
-  .prose table th,
-  table th {
-    @apply text-center align-middle;
-    text-align: center !important;
-  }
-
-  /* 第一列样式 */
-  .prose th:first-child,
-  .prose td:first-child,
-  th:first-child,
-  td:first-child {
-    @apply sticky left-0 border-r border-gray-200 bg-gray-50 align-middle font-bold dark:border-gray-700 dark:bg-gray-800;
-    min-width: 100px;
-    width: 100px;
-    text-align: center !important;
-    padding: 1rem;
-  }
-
-  /* 确保第一列表头居中 - 高特异性选择器 */
-  .prose table thead tr th:first-child,
-  table thead tr th:first-child {
-    text-align: center !important;
-  }
-
-  .prose th {
-    @apply border-b border-gray-200 px-8 py-4 text-center align-middle text-sm font-bold tracking-wider text-gray-900 uppercase dark:border-gray-700 dark:text-gray-100;
-    min-width: 200px;
-  }
-
-  .prose tbody tr {
-    @apply border-b border-gray-200/60 transition-colors dark:border-gray-700/60;
-  }
-
-  .prose tbody tr:hover {
-    @apply bg-gray-50 dark:bg-gray-800/50;
-  }
-
-  .prose td {
-    @apply px-8 py-4 text-center align-middle text-sm text-gray-700 dark:text-gray-300;
-    min-width: 200px;
-  }
-
-  /* 表格内的列表样式 */
-  td ul,
-  td ol {
-    @apply mx-auto my-2 inline-block text-left;
-    padding: 0;
-    max-width: fit-content;
-  }
-
-  td li {
-    @apply my-1 pl-4 leading-relaxed;
-    text-align: left;
-  }
-
-  /* 表格内的强调文本 */
-  td strong,
-  th strong {
-    @apply font-bold text-gray-900 dark:text-gray-50;
-  }
-
-  /* 表格内的换行 */
-  td br {
-    @apply my-1.5 block content-[''];
-  }
-
-  /* 确保表格可以水平滚动 */
-  div:has(> table) {
-    @apply overflow-x-auto;
+    @apply prose prose-gray dark:prose-invert prose-headings:text-gray-950 dark:prose-headings:text-gray-100 prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-a:text-violet-600 hover:prose-a:text-violet-700 dark:prose-a:text-indigo-400 dark:hover:prose-a:text-indigo-300 prose-strong:text-gray-950 dark:prose-strong:text-white;
   }
 
   /* 标签样式 */
   .tag {
-    @apply bg-primary-100/80 text-primary-800 dark:bg-primary-900/20 dark:text-primary-300 border-primary-200/80 dark:border-primary-700/30 hover:bg-primary-200/80 dark:hover:bg-primary-800/30 m-0.5 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all duration-200;
+    @apply m-0.5 inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 font-mono text-xs font-medium whitespace-nowrap text-gray-600 transition-colors duration-200 hover:border-violet-300 hover:text-violet-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300;
   }
 
-  /* 列表样式 */
-  .prose ul > li::before {
-    @apply bg-gray-500 dark:bg-gray-400;
-  }
-
-  .prose ol > li::before {
-    @apply text-gray-500 dark:text-gray-400;
-  }
-
-  /* 引用样式 */
-  .prose blockquote {
-    @apply border-primary-500 my-8 border-l-4 bg-gray-50 px-6 py-4 dark:bg-gray-800/50;
-  }
-
-  .prose blockquote p {
-    @apply text-gray-700 first:mt-0 last:mb-0 dark:text-gray-300;
-  }
-
-  /* 代码块样式 */
-  .prose pre {
-    @apply overflow-x-auto rounded-xl bg-gray-900 p-4 dark:bg-gray-950;
-  }
-
-  .prose code {
-    @apply rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm dark:bg-gray-800;
-  }
-
-  .prose pre code {
-    @apply bg-transparent p-0 text-gray-200 dark:text-gray-300;
-  }
-
-  /* 全局 Markdown 样式 */
+  /* 全局 Markdown 沉静长文排版 */
   .prose {
     @apply max-w-none;
 
-    /* 标题样式 */
     h1,
     h2,
     h3,
     h4,
     h5,
     h6 {
-      @apply font-bold text-gray-900 dark:text-gray-100;
+      @apply scroll-mt-24 font-bold tracking-tight text-gray-950 dark:text-gray-100;
     }
 
-    /* 段落样式 */
+    h2 {
+      font-family: var(--font-display);
+      @apply mt-12 mb-4 border-b border-gray-100 pb-2.5 text-[1.45rem] leading-[1.4] dark:border-gray-800/80;
+    }
+
+    h3 {
+      @apply mt-9 mb-3 text-[1.15rem] leading-[1.5] font-semibold;
+    }
+
     p {
-      @apply leading-relaxed text-gray-700 dark:text-gray-300;
+      @apply my-5 text-[1rem] leading-[1.9] text-gray-700 dark:text-gray-300;
     }
 
-    /* 链接样式 */
+    li {
+      @apply my-1.5 leading-[1.85] text-gray-700 dark:text-gray-300;
+    }
+
+    ul > li::marker {
+      @apply text-gray-400 dark:text-gray-600;
+    }
+
+    ol > li::marker {
+      @apply font-mono text-gray-400 dark:text-gray-500;
+    }
+
+    strong {
+      @apply font-semibold text-gray-950 dark:text-white;
+    }
+
     a {
-      @apply text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-200;
+      @apply text-violet-700 underline decoration-violet-300/70 underline-offset-4 transition-colors duration-150 hover:text-violet-800 hover:decoration-violet-600 dark:text-indigo-400 dark:decoration-indigo-400/40 dark:hover:text-indigo-300 dark:hover:decoration-indigo-300;
     }
 
-    /* 表格样式 */
+    hr {
+      @apply my-10 border-gray-200/80 dark:border-gray-800;
+    }
+
+    blockquote {
+      @apply my-7 rounded-r-lg border-l-[3px] border-violet-500/70 bg-gray-50/90 px-5 py-3.5 not-italic dark:border-indigo-400/70 dark:bg-white/[0.03];
+    }
+
+    blockquote p {
+      @apply my-2 text-[0.95rem] leading-[1.85] text-gray-600 first:mt-0 last:mb-0 dark:text-gray-300;
+    }
+
+    blockquote p::before,
+    blockquote p::after {
+      content: none;
+    }
+
+    code {
+      @apply rounded-md bg-violet-500/[0.08] px-1.5 py-0.5 font-mono text-[0.86em] font-normal text-violet-800 dark:bg-indigo-400/[0.14] dark:text-indigo-200;
+    }
+
+    code::before,
+    code::after {
+      content: none !important;
+    }
+
+    pre {
+      @apply m-0 overflow-x-auto bg-[#0d1017] p-4 font-mono text-[0.84rem] leading-[1.7] text-gray-200;
+    }
+
+    pre code {
+      @apply rounded-none bg-transparent p-0 text-inherit;
+    }
+
+    img {
+      @apply my-8 rounded-xl border border-gray-200/80 dark:border-white/[0.08];
+    }
+
+    /* 克制清晰的技术对比表格（左对齐正文，紧凑自然） */
     table {
-      @apply mx-auto my-8 w-full overflow-hidden rounded-xl border border-gray-200/80 bg-white shadow-lg dark:border-gray-700/80 dark:bg-gray-800/50;
-      border-spacing: 0;
-      border-collapse: separate;
+      @apply my-0 w-full border-collapse text-left text-sm;
     }
 
     thead {
-      @apply bg-gray-50 dark:bg-gray-800;
-    }
-
-    /* 第一列样式 */
-    th:first-child,
-    td:first-child {
-      @apply sticky left-0 border-r border-gray-200 bg-gray-50 align-middle font-bold dark:border-gray-700 dark:bg-gray-800;
-      min-width: 100px;
-      width: 100px;
-      text-align: center;
-      padding: 1rem;
+      @apply border-b border-gray-200 bg-gray-50/90 dark:border-gray-800 dark:bg-white/[0.03];
     }
 
     th {
-      @apply border-b border-gray-200 px-8 py-4 text-center align-middle text-sm font-bold tracking-wider text-gray-900 uppercase dark:border-gray-700 dark:text-gray-100;
-      min-width: 200px;
+      @apply px-4 py-3 text-left align-middle text-xs font-semibold tracking-wide text-gray-900 dark:text-gray-100;
     }
 
-    tr {
-      @apply border-b border-gray-200/60 transition-colors dark:border-gray-700/60;
-    }
-
-    tr:hover td {
-      @apply bg-gray-50/80 dark:bg-gray-700/30;
-    }
-
-    tr:hover td:first-child {
-      @apply bg-gray-100/80 dark:bg-gray-600/30;
+    tbody tr {
+      @apply border-b border-gray-100 transition-colors last:border-b-0 hover:bg-gray-50/60 dark:border-gray-800/70 dark:hover:bg-white/[0.02];
     }
 
     td {
-      @apply px-8 py-4 text-center align-middle text-sm text-gray-700 dark:text-gray-300;
-      min-width: 200px;
+      @apply px-4 py-3 text-left align-top leading-relaxed text-gray-700 dark:text-gray-300;
     }
 
-    /* 表格内的列表样式 */
+    td strong,
+    th strong {
+      @apply font-semibold text-gray-950 dark:text-white;
+    }
+
     td ul,
     td ol {
-      @apply mx-auto my-2 inline-block text-left;
-      padding: 0;
-      max-width: fit-content;
+      @apply my-1 pl-4;
     }
 
     td li {
-      @apply my-1 pl-4 leading-relaxed;
-      text-align: left;
+      @apply my-0.5 leading-relaxed;
     }
-
-    /* 表格内的强调文本 */
-    td strong,
-    th strong {
-      @apply font-bold text-gray-900 dark:text-gray-50;
-    }
-
-    /* 表格内的换行 */
-    td br {
-      @apply my-1.5 block content-[''];
-    }
-
-    /* 确保表格可以水平滚动 */
-    div:has(> table) {
-      @apply overflow-x-auto;
-    }
-  }
-
-  /* 表格内容整体居中 */
-  .prose table,
-  table {
-    @apply text-center;
-  }
-
-  /* 单元格内内容居中 */
-  .prose td,
-  .prose th,
-  td,
-  th {
-    @apply text-center align-middle;
-    text-align: center !important;
-    vertical-align: middle !important;
-  }
-
-  /* 表格内的列表样式 - 居中显示 */
-  td ul,
-  td ol {
-    @apply mx-auto my-2 inline-block text-left;
-    padding: 0;
-    max-width: fit-content;
-  }
-
-  /* 增加列表项前标记的左边距 */
-  td li {
-    @apply my-1 pl-4 leading-relaxed;
-    text-align: left;
   }
 }

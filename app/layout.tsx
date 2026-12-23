@@ -4,13 +4,13 @@ import 'remark-github-blockquote-alert/alert.css'
 
 import { Space_Grotesk } from 'next/font/google'
 import { cookies, headers } from 'next/headers'
-import { SearchProvider, SearchConfig } from 'pliny/search'
 import siteMetadata from '@/data/siteMetadata'
 import { ThemeProviders } from './theme-providers'
 import { Metadata } from 'next'
 import SectionContainer from '@/components/layouts/SectionContainer'
 import Header from '@/components/navigation/Header'
 import Footer from '@/components/navigation/Footer'
+import SearchProvider from '@/components/navigation/SearchProvider'
 import DevToolsDetector from '@/components/common/DevToolsDetector'
 import { LanguageProvider, type SiteLanguage } from '@/components/common/useLanguage'
 
@@ -89,13 +89,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white">
         <ThemeProviders>
           <LanguageProvider initialLanguage={initialLanguage}>
-            <SectionContainer>
-              <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
-                <Header />
+            <SearchProvider searchDocumentsPath={`${basePath}/search.json`}>
+              <Header />
+              <SectionContainer>
                 <main className="mb-auto">{children}</main>
-              </SearchProvider>
-              <Footer />
-            </SectionContainer>
+                <Footer />
+              </SectionContainer>
+            </SearchProvider>
             <DevToolsDetector />
           </LanguageProvider>
         </ThemeProviders>
