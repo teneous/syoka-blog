@@ -1,0 +1,136 @@
+.photos {
+  display: flex;
+  gap: clamp(8px, 2.3cqw, 16px);
+  margin: 14px 0 4px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 570;
+  text-align: center;
+}
+.photos > * {
+  flex: 1;
+  min-width: 0;
+}
+.photos button {
+  transition: color 0.2s;
+}
+.landscape {
+  display: block;
+  width: 100%;
+  border-radius: 7px;
+  margin-bottom: 7px;
+  aspect-ratio: 1.55;
+  background: url('/static/images/commute/journey.webp') no-repeat;
+  background-size: 100% auto;
+  outline-offset: 2px;
+  outline: 2px solid transparent;
+  transition: outline-color 0.2s;
+}
+.photos button:hover .landscape {
+  outline-color: var(--sea);
+}
+.photos button:hover {
+  color: var(--sea);
+}
+.reset,
+.switches,
+.proof,
+.proof > span {
+  display: flex;
+  align-items: center;
+}
+.reset {
+  gap: 6px;
+  font-size: 14px;
+  min-height: 37px;
+  color: var(--sea);
+  white-space: nowrap;
+}
+.reset:hover {
+  text-decoration: underline;
+}
+.proof {
+  font-size: 15px;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.proof > span {
+  gap: 5px;
+}
+.proof span span:last-child b {
+  color: var(--sea);
+}
+.routes {
+  display: block;
+  margin: 18px auto 16px;
+  width: min(100%, 575px);
+  fill: var(--ink);
+  font-size: 25px;
+  font-weight: 570;
+  text-anchor: middle;
+}
+.node {
+  transition:
+    filter 0.25s,
+    opacity 0.25s;
+}
+.node[data-offline='true'] {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.packet {
+  stroke-dasharray: 0.065 0.48;
+  stroke-dashoffset: 0.2;
+  animation: send 1.15s linear infinite;
+  opacity: 0.84;
+}
+.switches {
+  justify-content: center;
+  gap: 14px;
+}
+.switches button:first-child {
+  color: var(--ink);
+  background: var(--soft);
+}
+@container (width < 460px) {
+  .proof,
+  .photos {
+    font-size: 14px;
+  }
+  .routes {
+    font-size: 29px;
+  }
+  .switches {
+    gap: 8px;
+  }
+  .switches button {
+    flex: 1 0 auto;
+    font-size: 14px;
+    padding-inline: 7px;
+  }
+}
+@container (width < 296px) {
+  .switches {
+    flex-wrap: wrap;
+  }
+  .switches button {
+    width: 100%;
+  }
+}
+@keyframes send {
+  to {
+    stroke-dashoffset: -0.345;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .node,
+  .landscape,
+  .photos button {
+    transition: none;
+  }
+  .packet {
+    animation: none;
+    display: none;
+  }
+}
