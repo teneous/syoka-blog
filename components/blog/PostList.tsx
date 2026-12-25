@@ -1,23 +1,21 @@
 'use client'
 
-import { useMemo, useState, useEffect } from 'react'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { CoreContent } from 'pliny/utils/contentlayer'
-import type { Blog } from 'contentlayer/generated'
+import { useMemo, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
+import type { PostSummary } from '@/lib/posts'
 import { ArrowRight, Search, X } from 'lucide-react'
 import Link from '@/components/common/Link'
 import { useLanguage } from '@/components/common/useLanguage'
-import { matchesPostCopy, postCopy } from '@/components/blog/postCopy'
+import { matchesPost, postCopy } from '@/components/blog/postCopy'
 
 interface PaginationProps {
+  pageSize: number
   totalPages: number
   currentPage: number
 }
 
-interface ListLayoutProps {
-  posts: CoreContent<Blog>[]
-  title?: string
-  initialDisplayPosts?: CoreContent<Blog>[]
+interface PostListProps {
+  posts: PostSummary[]
   pagination?: PaginationProps
 }
 
@@ -61,34 +59,18 @@ const copy = {
   },
 }
 
-function formatShortDate(dateStr: string) {
-  const d = new Date(dateStr)
-  if (Number.isNaN(d.getTime())) return dateStr.slice(0, 10)
-  const y = d.getFullYear()
-  const m = String(d.getMonth() + 1).padStart(2, '0')
-  const day = String(d.getDate()).padStart(2, '0')
-  return `${y}-${m}-${day}`
-}
-
-function getReadingMinutes(post: CoreContent<Blog>): number {
-  const rt = post.readingTime as { minutes?: number } | undefined
-  return Math.max(1, Math.round(rt?.minutes ?? 5))
-}
-
 function Pagination({ totalPages, currentPage }: PaginationProps) {
-  const pathname = usePathname()
   const { language } = useLanguage()
   const t = copy[language]
-  const basePath = pathname.split('/')[1]
-  const prevPage = currentPage - 1 > 0
-  const nextPage = currentPage + 1 <= totalPages
+  const prevPage = currentPage > 1
+  const nextPage = currentPage < totalPages
 
   return (
     <div className="mt-14 flex items-center justify-between border-t border-gray-200/80 pt-6 text-sm dark:border-white/[0.08]">
       <div className="flex-1">
         {prevPage ? (
           <Link
-            href={currentPage - 1 === 1 ? `/${basePath}/` : `/${basePath}/page/${currentPage - 1}`}
+            href={currentPage === 2 ? '/blog' : `/blog/page/${currentPage - 1}`}
             rel="prev"
             className="text-gray-600 transition-colors hover:text-violet-600 dark:text-gray-400 dark:hover:text-indigo-400"
           >
@@ -104,7 +86,7 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
       <div className="flex-1 text-right">
         {nextPage ? (
           <Link
-            href={`/${basePath}/page/${currentPage + 1}`}
+            href={`/blog/page/${currentPage + 1}`}
             rel="next"
             className="text-gray-600 transition-colors hover:text-violet-600 dark:text-gray-400 dark:hover:text-indigo-400"
           >
@@ -118,75 +100,59 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
   )
 }
 
-export default function ListLayout({
-  posts,
-  initialDisplayPosts = [],
-  pagination,
-}: ListLayoutProps) {
+export default function PostList({ posts, pagination }: PostListProps) {
   const { language } = useLanguage()
   const t = copy[language]
-  const router = useRouter()
-  const pathname = usePathname()
-  const searchParams = useSearchParams()
-
-  const urlTag = searchParams.get('tag') || ''
-  const [selectedTag, setSelectedTag] = useState(urlTag)
+  const selectedTag = useSearchParams().get('tag')?.toLowerCase() ?? ''
   const [searchValue, setSearchValue] = useState('')
-
-  useEffect(() => {
-    setSelectedTag(urlTag)
-  }, [urlTag])
+  const query = searchValue.trim().toLowerCase()
+  const isFiltering = Boolean(selectedTag || query)
 
   const tagCounts = useMemo(() => {
     const counts = new Map<string, number>()
     for (const post of posts) {
-      for (const tag of post.tags || []) {
+      for (const tag of post.tags) {
         counts.set(tag, (counts.get(tag) || 0) + 1)
       }
     }
     return Array.from(counts.entries()).sort((a, b) => b[1] - a[1])
   }, [posts])
 
-  const isFiltering = Boolean(selectedTag || searchValue.trim())
+  const filters: [string, number][] = [['', 0], ...tagCounts.slice(0, 12)]
+  if (selectedTag) {
+    const extra = tagCounts.slice(12).find(([tag]) => tag.toLowerCase() === selectedTag)
+    if (extra) filters.splice(1, 0, extra)
+  }
 
   const filteredPosts = useMemo(() => {
-    const base = isFiltering || initialDisplayPosts.length === 0 ? posts : initialDisplayPosts
-    const query = searchValue.trim().toLowerCase()
-
-    return base.filter((post) => {
-      const matchesTag =
-        !selectedTag ||
-        (post.tags || []).some((tag) => tag.toLowerCase() === selectedTag.toLowerCase())
-      const matchesQuery =
-        !query ||
-        matchesPostCopy(post, query) ||
-        (post.tags || []).some((tag) => tag.toLowerCase().includes(query))
-      return matchesTag && matchesQuery
-    })
-  }, [posts, initialDisplayPosts, isFiltering, selectedTag, searchValue])
+    if (!isFiltering) {
+      if (!pagination) return posts
+      const { currentPage, pageSize } = pagination
+      return posts.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+    }
+    return posts.filter(
+      (post) =>
+        (!selectedTag || post.tags.some((tag) => tag.toLowerCase() === selectedTag)) &&
+        (!query || matchesPost(post, query))
+    )
+  }, [posts, pagination, isFiltering, selectedTag, query])
 
   const groupedByYear = useMemo(() => {
-    const groups = new Map<string, CoreContent<Blog>[]>()
+    const groups = new Map<string, PostSummary[]>()
     for (const post of filteredPosts) {
-      const year = String(new Date(post.date).getFullYear() || post.date.slice(0, 4))
-      const bucket = groups.get(year) || []
-      bucket.push(post)
-      groups.set(year, bucket)
+      const year = post.date.slice(0, 4)
+      const group = groups.get(year) ?? []
+      group.push(post)
+      groups.set(year, group)
     }
-    return Array.from(groups.entries()).sort((a, b) => Number(b[0]) - Number(a[0]))
+    return Array.from(groups)
   }, [filteredPosts])
 
-  const handleSelectTag = (tag: string) => {
-    const nextTag = selectedTag.toLowerCase() === tag.toLowerCase() ? '' : tag
-    setSelectedTag(nextTag)
-    const params = new URLSearchParams(searchParams.toString())
-    if (nextTag) {
-      params.set('tag', nextTag)
-    } else {
-      params.delete('tag')
-    }
-    const qs = params.toString()
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
+  function handleSelectTag(tag: string) {
+    const url = new URL(window.location.href)
+    if (tag && selectedTag !== tag.toLowerCase()) url.searchParams.set('tag', tag)
+    else url.searchParams.delete('tag')
+    window.history.replaceState(null, '', url)
   }
 
   return (
@@ -202,7 +168,7 @@ export default function ListLayout({
             {t.title}
           </h1>
           <span className="font-mono text-xs text-gray-500 tabular-nums dark:text-gray-500">
-            {t.count(filteredPosts.length)}
+            {t.count(isFiltering ? filteredPosts.length : posts.length)}
           </span>
         </div>
         <p className="mt-3 max-w-2xl text-[0.95rem] leading-8 text-gray-600 dark:text-gray-400">
@@ -235,32 +201,22 @@ export default function ListLayout({
 
           {tagCounts.length > 0 && (
             <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1">
-              <button
-                type="button"
-                onClick={() => handleSelectTag('')}
-                className={`shrink-0 cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
-                  !selectedTag
-                    ? 'border-violet-600/30 bg-violet-600/[0.08] text-violet-700 dark:border-indigo-400/40 dark:bg-indigo-400/15 dark:text-indigo-300'
-                    : 'border-gray-200/80 bg-transparent text-gray-600 hover:border-gray-300 hover:text-gray-950 dark:border-white/[0.08] dark:text-gray-400 dark:hover:border-white/20 dark:hover:text-gray-200'
-                }`}
-              >
-                {t.allTags}
-              </button>
-              {tagCounts.slice(0, 12).map(([tag, count]) => {
-                const active = selectedTag.toLowerCase() === tag.toLowerCase()
+              {filters.map(([tag, count]) => {
+                const active = selectedTag === tag.toLowerCase()
                 return (
                   <button
                     key={tag}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => handleSelectTag(tag)}
-                    className={`shrink-0 cursor-pointer rounded-full border px-3 py-1 font-mono text-xs transition-colors ${
+                    className={`shrink-0 cursor-pointer rounded-full border px-3 py-1 text-xs transition-colors ${tag ? 'font-mono' : 'font-medium'} ${
                       active
                         ? 'border-violet-600/30 bg-violet-600/[0.08] font-medium text-violet-700 dark:border-indigo-400/40 dark:bg-indigo-400/15 dark:text-indigo-300'
                         : 'border-gray-200/80 bg-transparent text-gray-600 hover:border-gray-300 hover:text-gray-950 dark:border-white/[0.08] dark:text-gray-400 dark:hover:border-white/20 dark:hover:text-gray-200'
                     }`}
                   >
-                    {tag}
-                    <span className="ml-1 opacity-55">{count}</span>
+                    {tag || t.allTags}
+                    {tag && <span className="ml-1 opacity-55">{count}</span>}
                   </button>
                 )
               })}
@@ -299,77 +255,72 @@ export default function ListLayout({
               </div>
 
               <div className="divide-y divide-gray-100 dark:divide-white/[0.06]">
-                {yearPosts.map((post) => {
-                  const { slug, date, tags } = post
-                  const { title, summary } = postCopy(post, language)
-                  const handbook = post.layout === 'PostHandbook'
-                  const interactive = post.layout === 'PostInteractive'
-                  const action = interactive ? t.openDemo : t.readMore
-
-                  return (
-                    <article
-                      key={slug}
-                      className="group -mx-3 rounded-xl px-3 py-5.5 transition-colors duration-200 hover:bg-gray-50/90 dark:hover:bg-white/[0.025]"
-                    >
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-gray-400 tabular-nums dark:text-gray-500">
-                        <time dateTime={date}>{formatShortDate(date)}</time>
-                        <span>·</span>
-                        <span>
-                          {handbook
-                            ? t.handbook
-                            : interactive
-                              ? t.interactive
-                              : t.minRead(getReadingMinutes(post))}
-                        </span>
-                      </div>
-
-                      <h3 className="font-display mt-2 text-xl leading-snug font-bold tracking-tight text-gray-950 transition-colors group-hover:text-violet-700 dark:text-gray-100 dark:group-hover:text-indigo-300">
-                        <Link href={`/blog/${slug}`} className="block">
-                          {title}
-                        </Link>
-                      </h3>
-
-                      {!interactive && summary && (
-                        <p className="mt-2 line-clamp-2 text-[0.92rem] leading-7 text-gray-600 dark:text-gray-400">
-                          {summary}
-                        </p>
-                      )}
-
-                      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {tags?.slice(0, 5).map((tag) => (
-                            <button
-                              key={tag}
-                              type="button"
-                              onClick={() => handleSelectTag(tag)}
-                              className="cursor-pointer rounded-md border border-gray-200/80 bg-white/80 px-2 py-0.5 font-mono text-[11px] text-gray-500 transition-colors hover:border-violet-300 hover:text-violet-700 dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-gray-400 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300"
-                            >
-                              {tag}
-                            </button>
-                          ))}
-                        </div>
-
-                        <Link
-                          href={`/blog/${slug}`}
-                          aria-label={`${action} "${title}"`}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 transition-colors group-hover:text-violet-600 dark:text-gray-400 dark:group-hover:text-indigo-400"
-                        >
-                          <span>{action}</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                        </Link>
-                      </div>
-                    </article>
-                  )
-                })}
+                {yearPosts.map((post) => (
+                  <PostEntry key={post.path} post={post} onTag={handleSelectTag} />
+                ))}
               </div>
             </section>
           ))
         )}
       </div>
 
-      {!isFiltering && pagination && pagination.totalPages > 1 && (
-        <Pagination currentPage={pagination.currentPage} totalPages={pagination.totalPages} />
-      )}
+      {!isFiltering && pagination && pagination.totalPages > 1 && <Pagination {...pagination} />}
     </div>
+  )
+}
+
+function PostEntry({ post, onTag }: { post: PostSummary; onTag: (tag: string) => void }) {
+  const { language } = useLanguage()
+  const t = copy[language]
+  const { path, date, tags } = post
+  const { title, summary } = postCopy(post, language)
+  const handbook = post.layout === 'PostHandbook'
+  const interactive = post.layout === 'PostInteractive'
+  const action = interactive ? t.openDemo : t.readMore
+
+  return (
+    <article className="group -mx-3 rounded-xl px-3 py-5.5 transition-colors duration-200 hover:bg-gray-50/90 dark:hover:bg-white/[0.025]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-gray-400 tabular-nums dark:text-gray-500">
+        <time dateTime={date}>{date.slice(0, 10)}</time>
+        <span>·</span>
+        <span>{handbook ? t.handbook : interactive ? t.interactive : t.minRead(post.minutes)}</span>
+      </div>
+
+      <h3 className="font-display mt-2 text-xl leading-snug font-bold tracking-tight text-gray-950 transition-colors group-hover:text-violet-700 dark:text-gray-100 dark:group-hover:text-indigo-300">
+        <Link href={`/${path}`} className="block">
+          {title}
+        </Link>
+      </h3>
+
+      {!interactive && summary && (
+        <p className="mt-2 line-clamp-2 text-[0.92rem] leading-7 text-gray-600 dark:text-gray-400">
+          {summary}
+        </p>
+      )}
+
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {tags.slice(0, 5).map((tag) => (
+            <button
+              key={tag}
+              type="button"
+              onClick={() => onTag(tag)}
+              className="cursor-pointer rounded-md border border-gray-200/80 bg-white/80 px-2 py-0.5 font-mono text-[11px] text-gray-500 transition-colors hover:border-violet-300 hover:text-violet-700 dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-gray-400 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300"
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+
+        <Link
+          href={`/${path}`}
+          aria-label={`${action} "${title}"`}
+          className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 transition-colors group-hover:text-violet-600 dark:text-gray-400 dark:group-hover:text-indigo-400"
+        >
+          <span>{action}</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+    </article>
   )
 }

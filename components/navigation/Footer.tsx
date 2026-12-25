@@ -1,6 +1,7 @@
 import Link from '@/components/common/Link'
 import siteMetadata from '@/data/siteMetadata'
-import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
+import { Mail } from 'lucide-react'
+import { Github, Linkedin } from '@/components/social-icons/icons'
 
 export default function Footer() {
   return (
@@ -17,21 +18,21 @@ export default function Footer() {
               className="text-gray-400 transition-colors hover:text-violet-600 dark:text-gray-500 dark:hover:text-indigo-400"
             >
               <span className="sr-only">Email</span>
-              <FiMail className="h-4 w-4" />
+              <Mail className="h-4 w-4" />
             </Link>
             <Link
-              href={`${siteMetadata.github}`}
+              href={siteMetadata.github}
               className="text-gray-400 transition-colors hover:text-violet-600 dark:text-gray-500 dark:hover:text-indigo-400"
             >
               <span className="sr-only">GitHub</span>
-              <FiGithub className="h-4 w-4" />
+              <Github className="h-4 w-4 fill-current" />
             </Link>
             <Link
-              href={`${siteMetadata.linkedin}`}
+              href={siteMetadata.linkedin}
               className="text-gray-400 transition-colors hover:text-violet-600 dark:text-gray-500 dark:hover:text-indigo-400"
             >
               <span className="sr-only">LinkedIn</span>
-              <FiLinkedin className="h-4 w-4" />
+              <Linkedin className="h-4 w-4 fill-current" />
             </Link>
           </div>
         </div>

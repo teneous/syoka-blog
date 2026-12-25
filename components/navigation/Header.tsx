@@ -8,7 +8,7 @@ import PhotonMark from './PhotonMark'
 import DesktopNav from './DesktopNav'
 import SearchButton from './SearchButton'
 
-const Header = () => {
+export default function Header({ searchPath }: { searchPath: string }) {
   return (
     <header className="sticky top-0 z-50 border-b border-gray-200/75 bg-white/85 py-3.5 backdrop-blur-md transition-colors dark:border-white/[0.07] dark:bg-gray-950/85">
       <Script
@@ -19,14 +19,10 @@ const Header = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           {/* 品牌标识 */}
-          <Link
-            href="/"
-            aria-label={siteMetadata.headerTitle}
-            className="flex items-center gap-2.5"
-          >
+          <Link href="/" aria-label={siteMetadata.title} className="flex items-center gap-2.5">
             <PhotonMark />
             <div className="text-base font-semibold tracking-tight text-gray-950 transition-colors duration-200 hover:text-violet-600 sm:text-lg dark:text-gray-100 dark:hover:text-indigo-400">
-              {typeof siteMetadata.headerTitle === 'string' ? siteMetadata.headerTitle : null}
+              {siteMetadata.title}
             </div>
           </Link>
 
@@ -35,7 +31,7 @@ const Header = () => {
             <DesktopNav />
 
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <SearchButton />
+              <SearchButton searchPath={searchPath} />
               <LanguageToggle />
               <ThemeSwitch />
               <MobileNav />
@@ -46,5 +42,3 @@ const Header = () => {
     </header>
   )
 }
-
-export default Header

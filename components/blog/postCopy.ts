@@ -1,4 +1,4 @@
-import type { SiteLanguage } from '@/components/common/useLanguage'
+import type { SiteLanguage } from '@/lib/language'
 
 type PostCopy = {
   title: string
@@ -19,4 +19,8 @@ export function matchesPostCopy(post: PostCopy, query: string) {
   return [post.title, post.titleEn, post.summary, post.summaryEn].some((field) =>
     field?.toLowerCase().includes(query)
   )
+}
+
+export function matchesPost(post: PostCopy & { tags: string[] }, query: string) {
+  return matchesPostCopy(post, query) || post.tags.some((tag) => tag.toLowerCase().includes(query))
 }

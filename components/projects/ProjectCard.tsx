@@ -1,38 +1,19 @@
-import React from 'react'
 import LocalizedText from '@/components/common/LocalizedText'
-import type { LocalizedString } from '@/data/projects'
+import type { Project } from '@/data/projects'
 
-interface ProjectCardProps {
-  title: LocalizedString
-  domain: LocalizedString
-  description: LocalizedString
-  role: LocalizedString
-  impact: LocalizedString
-  stack: string[]
-  link?: string
-  isPrivate?: boolean
-}
-
-const ProjectCard: React.FC<ProjectCardProps> = ({
-  title,
-  domain,
-  description,
-  role,
-  impact,
-  stack,
-}) => {
+export default function ProjectCard({ title, domain, description, role, impact, stack }: Project) {
   return (
     <article className="pipeline-panel group flex h-full flex-col rounded-2xl border border-gray-200 p-7.5 transition-[border-color,transform] duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-violet-300 motion-reduce:hover:translate-y-0 dark:border-white/[0.09] dark:hover:border-indigo-400/40">
       <div className="flex-grow">
         <p className="mb-4 block font-mono text-[0.68rem] font-medium tracking-[0.16em] text-gray-500 uppercase dark:text-gray-500">
-          <LocalizedText en={domain.en} zh={domain.zh} />
+          <LocalizedText {...domain} />
         </p>
         <h3 className="mb-3.5 text-xl font-extrabold tracking-tight text-gray-950 dark:text-white">
-          <LocalizedText en={title.en} zh={title.zh} />
+          <LocalizedText {...title} />
         </h3>
 
         <p className="text-[0.9rem] leading-7 text-gray-600 dark:text-gray-400">
-          <LocalizedText en={description.en} zh={description.zh} />
+          <LocalizedText {...description} />
         </p>
 
         <div className="mt-5 space-y-3.5 border-t border-gray-100 pt-5 dark:border-gray-800/60">
@@ -42,7 +23,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               <LocalizedText en="Work" zh="工作内容" />
             </p>
             <p className="text-sm leading-7 text-gray-700 dark:text-gray-300">
-              <LocalizedText en={role.en} zh={role.zh} />
+              <LocalizedText {...role} />
             </p>
           </div>
           <div>
@@ -51,7 +32,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               <LocalizedText en="Result" zh="结果方向" />
             </p>
             <p className="text-sm leading-7 text-gray-700 dark:text-gray-300">
-              <LocalizedText en={impact.en} zh={impact.zh} />
+              <LocalizedText {...impact} />
             </p>
           </div>
         </div>
@@ -72,5 +53,3 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     </article>
   )
 }
-
-export default ProjectCard

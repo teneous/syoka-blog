@@ -1,7 +1,9 @@
-import React from 'react'
+import { genPageMetadata } from '@/app/seo'
 import ProjectCard from '@/components/projects/ProjectCard'
 import { projects } from '@/data/projects'
 import LocalizedText from '@/components/common/LocalizedText'
+
+export const metadata = genPageMetadata('Works')
 
 export default function ProjectsPage() {
   return (

@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import type { PointerEvent, ReactNode } from 'react'
 import {
   ArrowDown,
   Bot,
@@ -14,7 +14,6 @@ import {
 } from 'lucide-react'
 import { useLanguage } from '@/components/common/useLanguage'
 import { useReveal } from '@/components/common/useReveal'
-import GlareField from '@/components/common/GlareField'
 
 const copy = {
   en: {
@@ -78,21 +77,13 @@ export default function Pipeline() {
 
   return (
     <section aria-label={t.systemTitle} className="mx-auto max-w-7xl px-4 pt-3 sm:px-6 lg:px-8">
-      <GlareField />
       <div
         ref={reveal.ref}
         className={`${reveal.className} reveal-scale relative`}
         style={reveal.style}
       >
-        {/* Outer Architectural Stage: crisp hairline frame + whisper-soft dot matrix */}
         <div className="relative overflow-hidden rounded-2xl border border-gray-200/90 bg-gray-50/75 bg-[radial-gradient(rgba(15,23,42,0.09)_1px,transparent_1px)] [background-size:20px_20px] p-4 sm:p-6 lg:p-7 dark:border-white/[0.08] dark:bg-[#0b0e15] dark:bg-[radial-gradient(rgba(255,255,255,0.065)_1px,transparent_1px)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-          {/*
-            Dedicated 5-column desktop layout:
-            [Input Card] [SVG Lane] [Engineering System Core] [SVG Lane] [Output Card]
-            Guarantees mathematically zero overlap between Bezier connectors and text at any viewport width.
-          */}
           <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[204px_48px_minmax(0,1fr)_48px_216px] lg:gap-0">
-            {/* Left Endpoint: Input */}
             <EndpointCard
               variant="input"
               icon={<Lightbulb className="h-[18px] w-[18px]" />}
@@ -101,14 +92,8 @@ export default function Pipeline() {
               detail={t.inputDetail}
               foot={t.inputFoot}
             />
-
-            {/* Input -> Core Connector */}
-            <InputConnector />
-            <MobileArrow />
-
-            {/* Center Core: Engineering System */}
+            <Connector side="input" />
             <div className="relative z-10 flex flex-col justify-between rounded-xl border border-gray-200/90 bg-white/95 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-5 dark:border-white/[0.09] dark:bg-[#10141f]/95 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-              {/* Architecture Header Bar */}
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 border-b border-gray-100 pb-3.5 dark:border-white/[0.07]">
                 <div>
                   <h3 className="text-[0.95rem] font-semibold tracking-tight text-gray-950 dark:text-white">
@@ -124,10 +109,7 @@ export default function Pipeline() {
                   {t.archTag}
                 </span>
               </div>
-
-              {/* Clean 3-Tier Technical Stack (No dashed box clutter, no foggy scanlight) */}
               <div className="flex flex-col gap-3">
-                {/* Tier 1: AI & Engineering Applications */}
                 <Layer label={t.layerApp}>
                   <div className="grid gap-2.5 sm:grid-cols-2">
                     <StackNode
@@ -144,8 +126,6 @@ export default function Pipeline() {
                     />
                   </div>
                 </Layer>
-
-                {/* Tier 2: Platform / AI Infra */}
                 <Layer label={t.layerPlatform}>
                   <StackBar
                     accent="violet"
@@ -155,8 +135,6 @@ export default function Pipeline() {
                     hint={t.infraHint}
                   />
                 </Layer>
-
-                {/* Tier 3: Data Engineering Foundation */}
                 <Layer label={t.layerData}>
                   <StackBar
                     accent="emerald"
@@ -168,12 +146,7 @@ export default function Pipeline() {
                 </Layer>
               </div>
             </div>
-
-            {/* Core -> Output Connector */}
-            <OutputConnector />
-            <MobileArrow />
-
-            {/* Right Endpoint: Deliverable Solution (Visual Payoff) */}
+            <Connector side="output" />
             <EndpointCard
               variant="output"
               icon={<PackageCheck className="h-[18px] w-[18px]" />}
@@ -187,6 +160,13 @@ export default function Pipeline() {
       </div>
     </section>
   )
+}
+
+function moveHighlight({ currentTarget, clientX, clientY }: PointerEvent<HTMLElement>) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const { left, top } = currentTarget.getBoundingClientRect()
+  currentTarget.style.setProperty('--mx', clientX - left + 'px')
+  currentTarget.style.setProperty('--my', clientY - top + 'px')
 }
 
 function EndpointCard({
@@ -208,13 +188,13 @@ function EndpointCard({
 
   return (
     <article
+      onPointerMove={moveHighlight}
       className={`glare relative z-10 flex flex-col justify-between rounded-xl border p-5 transition-colors duration-300 ${
         isOutput
           ? 'border-violet-300/80 bg-white shadow-[0_8px_28px_-16px_rgba(124,58,237,0.22)] hover:border-violet-400 dark:border-indigo-400/25 dark:bg-[#121625] dark:shadow-[inset_0_1px_0_rgba(129,140,248,0.16)] dark:hover:border-indigo-400/45'
           : 'border-gray-200/90 bg-white/95 hover:border-gray-300 dark:border-white/[0.09] dark:bg-[#10141f]/95 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] dark:hover:border-white/20'
       }`}
     >
-      {/* Top crisp accent bar */}
       <span
         aria-hidden="true"
         className={`absolute top-0 left-5 h-[2px] rounded-full ${
@@ -245,8 +225,6 @@ function EndpointCard({
           <p className="text-xs leading-[1.7] text-gray-600 dark:text-gray-400">{detail}</p>
         </div>
       </div>
-
-      {/* Subtle footer badge anchoring the card height cleanly */}
       <div
         className={`mt-5 flex items-center gap-1.5 border-t pt-3 font-mono text-[11px] ${
           isOutput
@@ -290,7 +268,10 @@ function StackNode({
       : 'border-cyan-200/80 bg-cyan-50/70 text-cyan-700 dark:border-cyan-400/25 dark:bg-cyan-500/10 dark:text-cyan-300'
 
   return (
-    <div className="glare flex items-center gap-3 rounded-lg border border-gray-200/85 bg-gray-50/55 p-3 transition-colors duration-200 hover:border-gray-300 hover:bg-white dark:border-white/[0.07] dark:bg-white/[0.025] dark:hover:border-white/[0.16] dark:hover:bg-white/[0.04]">
+    <div
+      onPointerMove={moveHighlight}
+      className="glare flex items-center gap-3 rounded-lg border border-gray-200/85 bg-gray-50/55 p-3 transition-colors duration-200 hover:border-gray-300 hover:bg-white dark:border-white/[0.07] dark:bg-white/[0.025] dark:hover:border-white/[0.16] dark:hover:bg-white/[0.04]"
+    >
       <span
         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md border ${iconStyle}`}
       >
@@ -336,6 +317,7 @@ function StackBar({
 
   return (
     <div
+      onPointerMove={moveHighlight}
       className={`glare flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg border px-3 py-2.5 transition-colors duration-200 ${styles}`}
     >
       <span
@@ -354,144 +336,86 @@ function StackBar({
   )
 }
 
-function MobileArrow() {
-  return (
-    <div className="flex justify-center py-0.5 text-gray-300 lg:hidden dark:text-gray-700">
-      <ArrowDown className="h-4 w-4" />
-    </div>
+// The three endpoints share the same vertical coordinates on both sides of the diagram.
+const ports = [
+  { y: 98, color: 'bg-violet-500/80 dark:bg-indigo-400/80' },
+  { y: 176, color: 'bg-violet-500/80 dark:bg-indigo-400/80' },
+  { y: 252, color: 'bg-emerald-500/80 dark:bg-emerald-400/80' },
+]
+
+function Connector({ side }: { side: 'input' | 'output' }) {
+  const input = side === 'input'
+  const gradient = `${side}-flow`
+  const paths = ports.map(({ y }) =>
+    input ? `M0 160 C24 160, 24 ${y}, 48 ${y}` : `M0 ${y} C24 ${y}, 24 160, 44 160`
   )
-}
-
-/* Dedicated 48px-wide SVG connector lane: Input Card -> 3 Center Tiers (zero text overlap, zero aspect distortion) */
-function InputConnector() {
-  const paths = [
-    'M 0 160 C 24 160, 24 98, 48 98',
-    'M 0 160 C 24 160, 24 176, 48 176',
-    'M 0 160 C 24 160, 24 252, 48 252',
-  ]
-
   return (
-    <div className="relative hidden items-center lg:flex" aria-hidden="true">
-      <svg
-        className="h-full w-full overflow-visible [--flow-end:#06b6d4] [--flow-mid:#7c3aed] [--flow-start:#6366f1] dark:[--flow-end:#22d3ee] dark:[--flow-mid:#818cf8] dark:[--flow-start:#6366f1]"
-        viewBox="0 0 48 320"
-        preserveAspectRatio="none"
-      >
-        <defs>
-          <linearGradient id="inFlowGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="var(--flow-start)" stopOpacity="0.25" />
-            <stop offset="55%" stopColor="var(--flow-mid)" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="var(--flow-end)" stopOpacity="0.55" />
-          </linearGradient>
-        </defs>
-
-        {/* Quiet base rails */}
-        <g
-          className="text-gray-300 dark:text-white/[0.14]"
+    <>
+      <div className="flex justify-center py-0.5 text-gray-300 lg:hidden" aria-hidden="true">
+        <ArrowDown className="h-4 w-4" />
+      </div>
+      <div className="relative hidden items-center lg:flex" aria-hidden="true">
+        <svg
+          className="h-full w-full overflow-visible text-gray-300 [--flow-end:#06b6d4] [--flow-mid:#7c3aed] dark:text-white/[0.14] dark:[--flow-end:#22d3ee] dark:[--flow-mid:#818cf8]"
+          viewBox="0 0 48 320"
+          preserveAspectRatio="none"
           fill="none"
-          stroke="currentColor"
-          strokeWidth="1.25"
         >
-          {paths.map((d) => (
-            <path key={`in-rail-${d}`} d={d} vectorEffect="non-scaling-stroke" />
-          ))}
-        </g>
-
-        {/* Smooth equal-velocity pulses */}
-        <g fill="none" stroke="url(#inFlowGrad)" strokeWidth="1.75" strokeLinecap="round">
+          <defs>
+            <linearGradient id={gradient}>
+              <stop offset="0%" stopColor="#6366f1" stopOpacity={input ? 0.25 : 0.3} />
+              <stop offset="55%" stopColor="var(--flow-mid)" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="var(--flow-end)" stopOpacity={input ? 0.55 : 0.85} />
+            </linearGradient>
+          </defs>
           {paths.map((d, i) => (
+            <g key={d}>
+              <path
+                d={d}
+                stroke="currentColor"
+                strokeWidth="1.25"
+                vectorEffect="non-scaling-stroke"
+              />
+              <path
+                className="pipeline-flowline"
+                d={d}
+                stroke={`url(#${gradient})`}
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                pathLength={100}
+                vectorEffect="non-scaling-stroke"
+                style={{ animationDelay: `${(input ? 0 : 0.9) + i * 0.65}s` }}
+              />
+            </g>
+          ))}
+        </svg>
+        {ports.map(({ y, color }) => (
+          <span
+            key={y}
+            style={{ top: `${(y / 320) * 100}%` }}
+            className={`absolute h-1.5 w-1.5 -translate-y-1/2 rounded-full ${color} ${input ? 'right-0 translate-x-1/2' : 'left-0 -translate-x-1/2'}`}
+          />
+        ))}
+        {input ? (
+          <span className="absolute top-1/2 left-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-violet-500/70 bg-white dark:border-indigo-400/80 dark:bg-[#10141f]" />
+        ) : (
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 10 10"
+            className="absolute top-1/2 right-0 translate-x-px -translate-y-1/2 text-violet-600 dark:text-indigo-400"
+          >
             <path
-              key={`in-pulse-${d}`}
-              className="pipeline-flowline"
-              d={d}
-              pathLength={100}
-              vectorEffect="non-scaling-stroke"
-              style={{ animationDelay: `${i * 0.65}s` }}
+              d="M 2 1.5 L 7.5 5 L 2 8.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
-          ))}
-        </g>
-      </svg>
-
-      {/* Crisp distortion-free port anchor dots */}
-      <span className="absolute top-[50%] left-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-violet-500/70 bg-white dark:border-indigo-400/80 dark:bg-[#10141f]" />
-      <span className="absolute top-[30.6%] right-0 h-1.5 w-1.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/80 dark:bg-indigo-400/80" />
-      <span className="absolute top-[55%] right-0 h-1.5 w-1.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/80 dark:bg-indigo-400/80" />
-      <span className="absolute top-[78.75%] right-0 h-1.5 w-1.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/80 dark:bg-emerald-400/80" />
-    </div>
-  )
-}
-
-/* Dedicated 48px-wide SVG connector lane: 3 Center Tiers -> Output Card (zero text overlap, zero aspect distortion) */
-function OutputConnector() {
-  const paths = [
-    'M 0 98 C 24 98, 24 160, 44 160',
-    'M 0 176 C 24 176, 24 160, 44 160',
-    'M 0 252 C 24 252, 24 160, 44 160',
-  ]
-
-  return (
-    <div className="relative hidden items-center lg:flex" aria-hidden="true">
-      <svg
-        className="h-full w-full overflow-visible [--flow-end:#06b6d4] [--flow-mid:#7c3aed] [--flow-start:#6366f1] dark:[--flow-end:#22d3ee] dark:[--flow-mid:#818cf8] dark:[--flow-start:#6366f1]"
-        viewBox="0 0 48 320"
-        preserveAspectRatio="none"
-      >
-        <defs>
-          <linearGradient id="outFlowGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="var(--flow-start)" stopOpacity="0.3" />
-            <stop offset="55%" stopColor="var(--flow-mid)" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="var(--flow-end)" stopOpacity="0.85" />
-          </linearGradient>
-        </defs>
-
-        {/* Quiet base rails */}
-        <g
-          className="text-gray-300 dark:text-white/[0.14]"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.25"
-        >
-          {paths.map((d) => (
-            <path key={`out-rail-${d}`} d={d} vectorEffect="non-scaling-stroke" />
-          ))}
-        </g>
-
-        {/* Smooth equal-velocity pulses */}
-        <g fill="none" stroke="url(#outFlowGrad)" strokeWidth="1.75" strokeLinecap="round">
-          {paths.map((d, i) => (
-            <path
-              key={`out-pulse-${d}`}
-              className="pipeline-flowline"
-              d={d}
-              pathLength={100}
-              vectorEffect="non-scaling-stroke"
-              style={{ animationDelay: `${0.9 + i * 0.65}s` }}
-            />
-          ))}
-        </g>
-      </svg>
-
-      {/* Crisp source dots on core tiers */}
-      <span className="absolute top-[30.6%] left-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/80 dark:bg-indigo-400/80" />
-      <span className="absolute top-[55%] left-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/80 dark:bg-indigo-400/80" />
-      <span className="absolute top-[78.75%] left-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/80 dark:bg-emerald-400/80" />
-
-      {/* Razor-sharp distortion-free arrowhead arriving right at Output Card edge */}
-      <svg
-        width="10"
-        height="10"
-        viewBox="0 0 10 10"
-        className="absolute top-[50%] right-0 translate-x-[1px] -translate-y-1/2 text-violet-600 dark:text-indigo-400"
-      >
-        <path
-          d="M 2 1.5 L 7.5 5 L 2 8.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </div>
+          </svg>
+        )}
+      </div>
+    </>
   )
 }

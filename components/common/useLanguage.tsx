@@ -9,12 +9,8 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-
-export type SiteLanguage = 'en' | 'zh'
-
-const STORAGE_KEY = 'syoka-studio-language'
-const COOKIE_NAME = 'syoka-studio-language'
-const EVENT_NAME = 'syoka-language-change'
+import { useRouter } from 'next/navigation'
+import { LANGUAGE_KEY, type SiteLanguage } from '@/lib/language'
 
 type LanguageContextValue = {
   language: SiteLanguage
@@ -24,89 +20,68 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
-const getBrowserLanguage = (): SiteLanguage => {
-  if (typeof window === 'undefined') return 'en'
-  return window.navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
-}
-
-const getStoredLanguage = (fallbackLanguage?: SiteLanguage): SiteLanguage => {
-  if (typeof window === 'undefined') return fallbackLanguage ?? 'en'
-  const stored = window.localStorage.getItem(STORAGE_KEY)
-  if (stored === 'en' || stored === 'zh') return stored
-  return fallbackLanguage ?? getBrowserLanguage()
-}
-
-export function setSiteLanguage(language: SiteLanguage) {
-  if (typeof window === 'undefined') return
-  window.localStorage.setItem(STORAGE_KEY, language)
-  document.cookie = `${COOKIE_NAME}=${language}; path=/; max-age=31536000; samesite=lax`
-  document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
-  window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: language }))
+function saveLanguageCookie(next: SiteLanguage) {
+  document.cookie = `${LANGUAGE_KEY}=${next}; path=/; max-age=31536000; samesite=lax`
 }
 
 export function LanguageProvider({
   children,
-  initialLanguage = 'en',
+  initialLanguage,
 }: {
   children: ReactNode
-  initialLanguage?: SiteLanguage
+  initialLanguage: SiteLanguage
 }) {
-  const [language, setLanguage] = useState<SiteLanguage>(initialLanguage)
+  const router = useRouter()
+  const [language, setLanguage] = useState(initialLanguage)
 
   useEffect(() => {
-    const nextLanguage = getStoredLanguage(initialLanguage)
-    setLanguage(nextLanguage)
-    document.documentElement.lang = nextLanguage === 'zh' ? 'zh-CN' : 'en'
-
-    const onChange = (event: Event) => {
-      const customEvent = event as CustomEvent<SiteLanguage>
-      const nextLanguage = customEvent.detail === 'zh' ? 'zh' : 'en'
-      setLanguage(nextLanguage)
-      document.documentElement.lang = nextLanguage === 'zh' ? 'zh-CN' : 'en'
-    }
-
-    window.addEventListener(EVENT_NAME, onChange)
-    const onStorage = (event: StorageEvent) => {
-      if (event.key === STORAGE_KEY) {
-        const nextLanguage = event.newValue === 'zh' ? 'zh' : 'en'
-        setLanguage(nextLanguage)
-        document.documentElement.lang = nextLanguage === 'zh' ? 'zh-CN' : 'en'
+    function sync(value: string | null) {
+      if (value !== 'zh' && value !== 'en') return
+      setLanguage(value)
+      if (value !== initialLanguage) {
+        saveLanguageCookie(value)
+        router.refresh()
       }
     }
-    window.addEventListener('storage', onStorage)
-    return () => {
-      window.removeEventListener(EVENT_NAME, onChange)
-      window.removeEventListener('storage', onStorage)
+    try {
+      sync(localStorage.getItem(LANGUAGE_KEY))
+    } catch {
+      // Storage may be disabled. The server also reads the language cookie.
     }
-  }, [initialLanguage])
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === LANGUAGE_KEY) sync(event.newValue)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [initialLanguage, router])
 
-  const updateLanguage = useCallback((nextLanguage: SiteLanguage) => {
-    setLanguage(nextLanguage)
-    setSiteLanguage(nextLanguage)
-  }, [])
+  useEffect(() => {
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
+  }, [language])
 
-  const value = useMemo(
-    () => ({
-      language,
-      setLanguage: updateLanguage,
-      isZh: language === 'zh',
-    }),
-    [language, updateLanguage]
+  const updateLanguage = useCallback(
+    (next: SiteLanguage) => {
+      setLanguage(next)
+      saveLanguageCookie(next)
+      try {
+        localStorage.setItem(LANGUAGE_KEY, next)
+      } catch {
+        // Keep the language switch working without cross-tab sync.
+      }
+      router.refresh()
+    },
+    [router]
   )
 
+  const value = useMemo(
+    () => ({ language, setLanguage: updateLanguage, isZh: language === 'zh' }),
+    [language, updateLanguage]
+  )
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
 }
 
 export function useLanguage() {
   const context = useContext(LanguageContext)
-
-  if (context) {
-    return context
-  }
-
-  return {
-    language: getStoredLanguage(),
-    setLanguage: setSiteLanguage,
-    isZh: getStoredLanguage() === 'zh',
-  }
+  if (!context) throw new Error('useLanguage requires LanguageProvider')
+  return context
 }

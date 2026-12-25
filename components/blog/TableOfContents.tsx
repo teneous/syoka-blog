@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { useLanguage } from '@/components/common/useLanguage'
 
@@ -10,12 +10,8 @@ export interface TocHeading {
   depth: number
 }
 
-export default function TableOfContents({ headings }: { headings: TocHeading[] }) {
+export default function TableOfContents({ headings: items }: { headings: TocHeading[] }) {
   const { language } = useLanguage()
-  const items = useMemo(
-    () => headings.filter((h) => h.depth >= 1 && h.depth <= 3 && h.url.startsWith('#')),
-    [headings]
-  )
   const [activeId, setActiveId] = useState<string>(() => (items[0] ? items[0].url.slice(1) : ''))
 
   useEffect(() => {
@@ -28,7 +24,9 @@ export default function TableOfContents({ headings }: { headings: TocHeading[] }
 
     if (!elements.length) return
 
+    const desktop = window.matchMedia('(min-width: 64rem)')
     const onScroll = () => {
+      if (!desktop.matches) return
       const offset = 120
       let current = elements[0].id
       for (const el of elements) {
@@ -43,7 +41,11 @@ export default function TableOfContents({ headings }: { headings: TocHeading[] }
 
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    desktop.addEventListener('change', onScroll)
+    return () => {
+      desktop.removeEventListener('change', onScroll)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [items])
 
   if (items.length < 2) return null

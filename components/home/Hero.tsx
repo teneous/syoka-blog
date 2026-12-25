@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import Link from '@/components/common/Link'
 import { ArrowRight } from 'lucide-react'
 import { useLanguage } from '@/components/common/useLanguage'
@@ -47,17 +46,6 @@ const copy = {
 export default function Hero() {
   const { language } = useLanguage()
   const t = copy[language]
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    const raf1 = requestAnimationFrame(() => {
-      const raf2 = requestAnimationFrame(() => setMounted(true))
-      return () => cancelAnimationFrame(raf2)
-    })
-    return () => cancelAnimationFrame(raf1)
-  }, [])
-
-  const rise = mounted ? 'hero-rise is-in' : 'hero-rise'
 
   return (
     <section className="relative flex min-h-[560px] items-center overflow-hidden bg-white py-16 sm:py-20 lg:min-h-[680px] lg:py-24 dark:bg-gray-950">
@@ -90,8 +78,8 @@ export default function Hero() {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[7.2fr_2.8fr] lg:items-end lg:gap-16 lg:px-8 xl:pr-24">
         <div>
           <span
-            className={`${rise} inline-flex flex-wrap items-center gap-2.5 font-mono text-xs font-medium tracking-[0.3em] text-gray-500 uppercase dark:text-gray-500`}
-            style={{ transitionDelay: '50ms' }}
+            className="hero-rise inline-flex flex-wrap items-center gap-2.5 font-mono text-xs font-medium tracking-[0.3em] text-gray-500 uppercase dark:text-gray-500"
+            style={{ animationDelay: '50ms' }}
           >
             <span className="hero-pulse h-1.75 w-1.75 rounded-full bg-violet-600 shadow-[0_0_10px_rgba(124,58,237,0.8)] dark:bg-indigo-400 dark:shadow-[0_0_10px_rgba(129,140,248,0.8)]" />
             {t.eyebrow}
@@ -99,29 +87,29 @@ export default function Hero() {
 
           <h1 className="mt-8">
             <span
-              className={`${rise} block text-xl font-medium text-gray-400 sm:text-2xl dark:text-gray-600`}
-              style={{ transitionDelay: '180ms' }}
+              className="hero-rise block text-xl font-medium text-gray-400 sm:text-2xl dark:text-gray-600"
+              style={{ animationDelay: '180ms' }}
             >
               {t.dim}
             </span>
             <span
-              className={`${rise} font-display mt-3.5 block bg-gradient-to-b from-gray-950 to-gray-600 bg-clip-text pb-2 text-[2.7rem] leading-[1.16] font-bold text-balance text-transparent sm:text-6xl lg:text-[4.5rem] dark:from-white dark:to-gray-400`}
-              style={{ transitionDelay: '340ms' }}
+              className="hero-rise font-display mt-3.5 block bg-gradient-to-b from-gray-950 to-gray-600 bg-clip-text pb-2 text-[2.7rem] leading-[1.16] font-bold text-balance text-transparent sm:text-6xl lg:text-[4.5rem] dark:from-white dark:to-gray-400"
+              style={{ animationDelay: '340ms' }}
             >
               {t.bright}
             </span>
           </h1>
 
           <p
-            className={`${rise} mt-6.5 max-w-[34em] text-base leading-[2] text-gray-600 dark:text-gray-300`}
-            style={{ transitionDelay: '500ms' }}
+            className="hero-rise mt-6.5 max-w-[34em] text-base leading-[2] text-gray-600 dark:text-gray-300"
+            style={{ animationDelay: '500ms' }}
           >
             {t.description}
           </p>
 
           <div
-            className={`${rise} mt-10 flex flex-wrap gap-3.5`}
-            style={{ transitionDelay: '720ms' }}
+            className="hero-rise mt-10 flex flex-wrap gap-3.5"
+            style={{ animationDelay: '720ms' }}
           >
             <Link
               href="/projects"
@@ -140,8 +128,8 @@ export default function Hero() {
         </div>
 
         <aside
-          className={`${rise} flex flex-col pb-1.5`}
-          style={{ transitionDelay: '720ms' }}
+          className="hero-rise flex flex-col pb-1.5"
+          style={{ animationDelay: '720ms' }}
           aria-label={t.indexTitle}
         >
           <p className="mb-1 border-b border-gray-200 pb-3.5 font-mono text-[0.62rem] tracking-[0.3em] text-gray-400 uppercase dark:border-gray-800 dark:text-gray-500">

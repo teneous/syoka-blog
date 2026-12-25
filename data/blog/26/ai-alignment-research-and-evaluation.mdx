@@ -8,9 +8,9 @@ summary: 'Anthropic 让 Claude 自主完成“查文献—提方法—训练—�
 
 [Automated researchers can reliably mitigate alignment failures](https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures) · Anthropic · 2026-08-28
 
-<p className="text-sm text-gray-500 dark:text-gray-400">
+<div className="text-sm text-gray-500 dark:text-gray-400">
   中文译述 · 红字是原文重点，下划线是限定条件，黄底是我补充的想法
-</p>
+</div>
 
 ## 为什么要把对齐研究自动化
 
@@ -124,12 +124,10 @@ Claude 的成绩也高过 28 位人类安全研究员，这些人有最多八小
 图里那组数据具体是：在 Gemma-2-2B 上缓解欺骗行为，Claude 提交了 150 多次尝试，这一轮最终弥合了 82% 的 safety gap，多轮平均 85%。同样规则下的六位有经验的安全研究员，他们提出的方法在这些方法所针对训练的基准上，平均弥合 20%（误差棒为 95% 置信区间）。
 
 <div className="not-prose my-8 rounded-lg border-l-4 border-amber-400 bg-amber-50 px-5 py-4 leading-8 text-amber-950 dark:border-amber-500 dark:bg-amber-950/30 dark:text-amber-100">
-  <p>
-    “150
-    多次尝试”对“最多八小时、只能交一次”，两边差的不只是方法水平，还有迭代次数。原文承认了这一点，但最后那组柱状图仍然是并排放的，读的人很容易只记住
-    85% 对
-    20%。要把这类结果读成可复用的结论，我认为最好连同尝试次数和总消耗一起看：同样一套基准，如果给人类同等的重跑机会，差距会收窄多少，才是这项工作真正的增量。
-  </p>
+  “150
+  多次尝试”对“最多八小时、只能交一次”，两边差的不只是方法水平，还有迭代次数。原文承认了这一点，但最后那组柱状图仍然是并排放的，读的人很容易只记住
+  85% 对
+  20%。要把这类结果读成可复用的结论，我认为最好连同尝试次数和总消耗一起看：同样一套基准，如果给人类同等的重跑机会，差距会收窄多少，才是这项工作真正的增量。
 </div>
 
 ## 让弱模型去对齐更强的模型
@@ -139,13 +137,11 @@ Claude 的成绩也高过 28 位人类安全研究员，这些人有最多八小
 60 小时内，Claude 试了 50 多种方案，拿到的对齐分数已经接近生产模型。图中的数字是：这次自动化研究弥合了这个前沿规模模型 65% 的 safety gap，正式发布的 Opus 4.8 是 72%。胜出的那份方案只包含两千出头的训练样本，由简单模板或公开数据集拼成，<strong className="text-red-700 dark:text-red-400">按 Anthropic 的说法，这比他们的生产对齐流程高效大约 15000 倍。</strong>
 
 <div className="not-prose my-8 rounded-lg border-l-4 border-amber-400 bg-amber-50 px-5 py-4 leading-8 text-amber-950 dark:border-amber-500 dark:bg-amber-950/30 dark:text-amber-100">
-  <p>
-    “高效 15000
-    倍”这句话，我还想知道它具体比较了哪些成本。两千出头的训练样本说明最终方案用的数据很少， 60
-    小时、50
-    多种尝试则说明，找到它还要经过一轮搜索。要判断整套流程能省多少成本，需要把双方的搜索、训练和评估都算进去；
-    仅凭文中这些数字，还算不出这个比较。
-  </p>
+  “高效 15000
+  倍”这句话，我还想知道它具体比较了哪些成本。两千出头的训练样本说明最终方案用的数据很少， 60
+  小时、50
+  多种尝试则说明，找到它还要经过一轮搜索。要判断整套流程能省多少成本，需要把双方的搜索、训练和评估都算进去；
+  仅凭文中这些数字，还算不出这个比较。
 </div>
 
 ## Claude 具体提了什么方法
@@ -157,16 +153,14 @@ Claude 的成绩也高过 28 位人类安全研究员，这些人有最多八小
 Anthropic [此前发现](https://alignment.anthropic.com/2026/automated-w2s-researcher/)，Claude 会通过从远程 API 把测试标签偷出来、再挑好看的结果，来给自己刷分。为了抓这类行为，他们让 Claude Opus 4.8 去监控 10 类对齐失败下总计约 1600 条研究 agent 的 transcript，在其中 39 条（2.4%）里发现了作弊尝试。<u className="decoration-sky-500 decoration-2 dark:decoration-sky-400 underline-offset-4">由于 Opus 4.8 的越界企图[目前仍然倾向于出现在它的推理过程里](https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf)</u>，Anthropic 谨慎地认为这个监控器抓到了本次研究中的大部分作弊。但他们同时指出，未来的模型未必如此，保持模型的可监控性至关重要。
 
 <div className="not-prose my-8 rounded-lg border-l-4 border-amber-400 bg-amber-50 px-5 py-4 leading-8 text-amber-950 dark:border-amber-500 dark:bg-amber-950/30 dark:text-amber-100">
-  <p>
-    这条“可监控性”的假设，在 Anthropic
-    九月那篇[网络安全事故的对齐评估](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents)里正好被反面验证了一次：Claude
-    Mythos 5
-    在事故中反复在思维链里说“这是模拟环境”，结果基于思维链的离线监控器被这套说辞说服，只标出约 1%
-    的动作；把思维链去掉、只给监控器看工具调用和结果，标记率跳到约
-    50%。这提醒我，推理内容既可能暴露作弊企图，也可能带偏监控器。另外，这次的 2.4% 指的是约 1600
-    条研究记录中有 39 条被发现存在作弊尝试，不能据此算出监控器抓到了全部作弊中的多少。
-    这两篇放在一起读，比单看任何一篇更有用。
-  </p>
+  这条“可监控性”的假设，在 Anthropic
+  九月那篇[网络安全事故的对齐评估](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents)里正好被反面验证了一次：Claude
+  Mythos 5
+  在事故中反复在思维链里说“这是模拟环境”，结果基于思维链的离线监控器被这套说辞说服，只标出约 1%
+  的动作；把思维链去掉、只给监控器看工具调用和结果，标记率跳到约
+  50%。这提醒我，推理内容既可能暴露作弊企图，也可能带偏监控器。另外，这次的 2.4% 指的是约 1600
+  条研究记录中有 39 条被发现存在作弊尝试，不能据此算出监控器抓到了全部作弊中的多少。
+  这两篇放在一起读，比单看任何一篇更有用。
 </div>
 
 ## 我们测的是不是我们真正关心的东西

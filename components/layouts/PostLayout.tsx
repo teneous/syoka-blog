@@ -1,8 +1,6 @@
 import { ReactNode } from 'react'
-import { CoreContent } from 'pliny/utils/contentlayer'
-import type { Blog, Authors } from 'contentlayer/generated'
+import type { PostSummary } from '@/lib/posts'
 import { ArrowLeft } from 'lucide-react'
-import ScrollTopAndComment from '@/components/blog/ScrollTopAndComment'
 import ReadingProgress from '@/components/blog/ReadingProgress'
 import TableOfContents, { type TocHeading } from '@/components/blog/TableOfContents'
 import LocalizedText from '@/components/common/LocalizedText'
@@ -10,35 +8,20 @@ import Tag from '@/components/ui/Tag'
 import Link from '@/components/common/Link'
 
 interface LayoutProps {
-  content: CoreContent<Blog>
-  authorDetails: CoreContent<Authors>[]
-  next?: { path: string; title: string }
-  prev?: { path: string; title: string }
+  content: PostSummary & { lastmod?: string; toc: TocHeading[] }
+  author: string
+  next?: Pick<PostSummary, 'path' | 'title' | 'titleEn'>
+  prev?: Pick<PostSummary, 'path' | 'title' | 'titleEn'>
   children: ReactNode
 }
 
-function formatDateYMD(dateStr: string) {
-  const d = new Date(dateStr)
-  if (Number.isNaN(d.getTime())) return dateStr.slice(0, 10)
-  const y = d.getFullYear()
-  const m = String(d.getMonth() + 1).padStart(2, '0')
-  const day = String(d.getDate()).padStart(2, '0')
-  return `${y}-${m}-${day}`
-}
-
-export default function PostLayout({ content, authorDetails, next, prev, children }: LayoutProps) {
-  const { date, lastmod, title, summary, tags, readingTime, toc } = content
-  const minutes = Math.max(
-    1,
-    Math.round((readingTime as { minutes?: number } | undefined)?.minutes ?? 5)
-  )
-  const headings = Array.isArray(toc) ? (toc as TocHeading[]) : []
-  const hasToc = headings.filter((h) => h.depth >= 1 && h.depth <= 3).length >= 2
+export default function PostLayout({ content, author, next, prev, children }: LayoutProps) {
+  const { date, lastmod, title, summary, tags, minutes, toc } = content
+  const hasToc = toc.length >= 2
 
   return (
     <>
       <ReadingProgress />
-      <ScrollTopAndComment />
 
       <article className="mx-auto max-w-[1100px] py-10 sm:py-14">
         {/* Back link */}
@@ -65,15 +48,15 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
             <header className="border-b border-gray-200/80 pb-8 dark:border-white/[0.08]">
               {/* Meta row */}
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-gray-500 tabular-nums dark:text-gray-400">
-                <time dateTime={date}>{formatDateYMD(date)}</time>
+                <time dateTime={date}>{date.slice(0, 10)}</time>
                 <span>·</span>
                 <span>
                   <LocalizedText en={`${minutes} min read`} zh={`约 ${minutes} 分钟阅读`} />
                 </span>
-                {authorDetails[0]?.name && (
+                {author && (
                   <>
                     <span>·</span>
-                    <span>{authorDetails[0].name}</span>
+                    <span>{author}</span>
                   </>
                 )}
                 {lastmod && lastmod !== date && (
@@ -81,8 +64,8 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                     <span>·</span>
                     <span>
                       <LocalizedText
-                        en={`Updated ${formatDateYMD(lastmod)}`}
-                        zh={`更新于 ${formatDateYMD(lastmod)}`}
+                        en={`Updated ${lastmod.slice(0, 10)}`}
+                        zh={`更新于 ${lastmod.slice(0, 10)}`}
                       />
                     </span>
                   </>
@@ -131,7 +114,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                         ← <LocalizedText en="Previous" zh="上一篇" />
                       </span>
                       <span className="mt-1.5 block text-sm leading-snug font-semibold text-gray-900 transition-colors group-hover:text-violet-700 dark:text-gray-100 dark:group-hover:text-indigo-300">
-                        {prev.title}
+                        <LocalizedText en={prev.titleEn || prev.title} zh={prev.title} />
                       </span>
                     </Link>
                   ) : (
@@ -148,7 +131,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                         <LocalizedText en="Next" zh="下一篇" /> →
                       </span>
                       <span className="mt-1.5 block text-sm leading-snug font-semibold text-gray-900 transition-colors group-hover:text-violet-700 dark:text-gray-100 dark:group-hover:text-indigo-300">
-                        {next.title}
+                        <LocalizedText en={next.titleEn || next.title} zh={next.title} />
                       </span>
                     </Link>
                   )}
@@ -157,8 +140,8 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
             )}
           </div>
 
-          {/* Sticky Right Table of Contents */}
-          {hasToc && <TableOfContents headings={headings} />}
+          {/* Table of Contents */}
+          {hasToc && <TableOfContents headings={toc} />}
         </div>
       </article>
     </>

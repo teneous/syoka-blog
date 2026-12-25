@@ -1,7 +1,9 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
+@source '../app';
+@source '../components';
+@source '../data';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
-@source '../node_modules/pliny';
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Core theme configuration */
@@ -52,58 +54,9 @@
   --z-80: 80;
 }
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
-  :root {
-    --background: 220 33% 98%;
-    --foreground: 224 71.4% 4.1%;
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-    --primary: 262 83.3% 57.8%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 220 14.3% 95.9%;
-    --secondary-foreground: 220.9 39.3% 11%;
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
-    --accent: 262 83.3% 57.8%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 262 83.3% 57.8%;
-    --radius: 1rem;
-  }
-
-  .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 263 70% 50%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-    --accent: 263 70% 50%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 263 70% 50%;
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   *,
@@ -120,11 +73,6 @@
 
   ::selection {
     @apply bg-violet-500/20 text-gray-950 dark:bg-indigo-400/25 dark:text-white;
-  }
-
-  a,
-  button {
-    outline-color: hsl(var(--primary));
   }
 
   a:focus-visible,
@@ -148,25 +96,6 @@
 }
 
 /* Animations */
-@keyframes typing {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes blink-caret {
-  from,
-  to {
-    border-color: transparent;
-  }
-  50% {
-    border-color: hsl(var(--primary));
-  }
-}
-
 @keyframes pipeline-dash {
   from {
     stroke-dashoffset: 100;
@@ -199,20 +128,11 @@
   --photon-to: #22d3ee; /* cyan-400 */
 }
 
-@keyframes photon-flow {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 .photon-beam {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 16 84;
-  animation: photon-flow 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: pipeline-dash 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .photon-beam-2 {
@@ -310,16 +230,14 @@
 }
 
 /* ---------- 载入五拍浮现(Hero) + 滚动渐显(其余区块) ---------- */
-.hero-rise {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
 }
-.hero-rise.is-in {
-  opacity: 1;
-  transform: none;
+.hero-rise {
+  animation: hero-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .reveal-init {
@@ -341,7 +259,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-rise,
+  .hero-rise {
+    animation: none;
+  }
   .reveal-init {
     opacity: 1;
     transform: none;
@@ -410,10 +330,6 @@
   @apply no-underline;
 }
 
-.csl-entry {
-  @apply my-5;
-}
-
 input:-webkit-autofill,
 input:-webkit-autofill:focus {
   transition:
@@ -442,55 +358,6 @@ input:-webkit-autofill:focus {
 }
 
 @layer components {
-  .glass-card {
-    @apply rounded-xl border border-white/30 bg-white/40 shadow-xl backdrop-blur-md transition-all duration-300 hover:shadow-2xl dark:border-gray-800/30 dark:bg-gray-900/40;
-  }
-
-  .terminal-card {
-    @apply overflow-hidden rounded-lg border border-gray-800 bg-gray-950 text-gray-100 shadow-xl;
-  }
-
-  .terminal-tag {
-    @apply bg-primary-500/20 text-primary-400 rounded px-2 py-0.5 text-xs font-medium;
-  }
-
-  /* .tech-section {
-    @apply glass-card p-6 hover:scale-[1.02] transition-all duration-300;
-  } */
-
-  .tech-item {
-    @apply hover:bg-primary-500/10 flex items-center gap-2 rounded-lg p-2 text-sm text-gray-600 transition-all duration-200 dark:text-gray-300;
-  }
-
-  .feature-card {
-    @apply rounded-lg bg-white/5 p-4 transition-all duration-200 hover:bg-white/10;
-  }
-
-  .feature-icon {
-    @apply bg-primary-500/20 text-primary-500 mb-3 flex h-10 w-10 items-center justify-center rounded-lg;
-  }
-
-  .system-architecture-card {
-    @apply rounded-xl border border-white/30 bg-white/40 p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:shadow-2xl dark:border-gray-800/30 dark:bg-gray-900/40;
-  }
-
-  .contact-chip {
-    @apply hover:bg-primary-500/10 flex items-center gap-2 rounded-full bg-gray-100 px-4 py-2 text-sm transition-all duration-200 dark:bg-gray-800;
-  }
-
-  .gradient-text {
-    @apply from-primary-500 via-primary-400 to-primary-500 bg-gradient-to-r bg-clip-text font-semibold text-transparent;
-  }
-
-  .prose-custom {
-    @apply prose prose-gray dark:prose-invert prose-headings:text-gray-950 dark:prose-headings:text-gray-100 prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-a:text-violet-600 hover:prose-a:text-violet-700 dark:prose-a:text-indigo-400 dark:hover:prose-a:text-indigo-300 prose-strong:text-gray-950 dark:prose-strong:text-white;
-  }
-
-  /* 标签样式 */
-  .tag {
-    @apply m-0.5 inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 font-mono text-xs font-medium whitespace-nowrap text-gray-600 transition-colors duration-200 hover:border-violet-300 hover:text-violet-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300;
-  }
-
   /* 全局 Markdown 沉静长文排版 */
   .prose {
     @apply max-w-none;

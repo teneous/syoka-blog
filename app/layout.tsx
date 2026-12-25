@@ -1,21 +1,17 @@
 import 'css/tailwind.css'
-import 'pliny/search/algolia.css'
-import 'remark-github-blockquote-alert/alert.css'
 
-import { Space_Grotesk } from 'next/font/google'
+import { ThemeProvider } from 'next-themes'
+import localFont from 'next/font/local'
 import { getInitialLanguage } from './getInitialLanguage'
 import siteMetadata from '@/data/siteMetadata'
-import { ThemeProviders } from './theme-providers'
 import { Metadata } from 'next'
-import SectionContainer from '@/components/layouts/SectionContainer'
 import Header from '@/components/navigation/Header'
 import Footer from '@/components/navigation/Footer'
-import SearchProvider from '@/components/navigation/SearchProvider'
-import DevToolsDetector from '@/components/common/DevToolsDetector'
 import { LanguageProvider } from '@/components/common/useLanguage'
 
-const space_grotesk = Space_Grotesk({
-  subsets: ['latin'],
+const spaceGrotesk = localFont({
+  src: '../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2',
+  weight: '300 700',
   display: 'swap',
   variable: '--font-space-grotesk',
 })
@@ -38,9 +34,6 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: './',
-    types: {
-      'application/rss+xml': `${siteMetadata.siteUrl}/feed.xml`,
-    },
   },
   robots: {
     index: true,
@@ -67,26 +60,23 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang={initialLanguage === 'zh' ? 'zh-CN' : siteMetadata.language}
-      className={`${space_grotesk.variable} scroll-smooth`}
+      className={`${spaceGrotesk.variable} scroll-smooth`}
       suppressHydrationWarning
     >
+      <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
       <link rel="icon" href={`${basePath}/static/favicons/favicon.ico`} sizes="any" />
       <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
       <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
-      <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
       <body className="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white">
-        <ThemeProviders>
+        <ThemeProvider attribute="class" defaultTheme={siteMetadata.theme} enableSystem>
           <LanguageProvider initialLanguage={initialLanguage}>
-            <SearchProvider searchDocumentsPath={`${basePath}/search.json`}>
-              <Header />
-              <SectionContainer>
-                <main className="mb-auto">{children}</main>
-                <Footer />
-              </SectionContainer>
-            </SearchProvider>
-            <DevToolsDetector />
+            <Header searchPath={`${basePath}/search.json`} />
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <main>{children}</main>
+              <Footer />
+            </div>
           </LanguageProvider>
-        </ThemeProviders>
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -1,14 +1,8 @@
+import { cache } from 'react'
 import { cookies, headers } from 'next/headers'
-import type { SiteLanguage } from '@/components/common/useLanguage'
+import { LANGUAGE_KEY, resolveLanguage } from '@/lib/language'
 
-export const getInitialLanguage = async (): Promise<SiteLanguage> => {
-  const cookieStore = await cookies()
-  const storedLanguage = cookieStore.get('syoka-studio-language')?.value
-
-  if (storedLanguage === 'zh' || storedLanguage === 'en') {
-    return storedLanguage
-  }
-
-  const headerStore = await headers()
-  return headerStore.get('x-syoka-default-language') === 'zh' ? 'zh' : 'en'
-}
+export const getInitialLanguage = cache(async () => {
+  const stored = (await cookies()).get(LANGUAGE_KEY)?.value
+  return resolveLanguage(stored, await headers())
+})

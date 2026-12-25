@@ -1,21 +1,13 @@
 'use client'
 
-import { formatDate } from 'pliny/utils/formatDate'
 import { ArrowRight } from 'lucide-react'
 import Link from '@/components/common/Link'
 import { useLanguage } from '@/components/common/useLanguage'
 import { useReveal } from '@/components/common/useReveal'
 import { postCopy } from '@/components/blog/postCopy'
+import type { PostSummary } from '@/lib/posts'
 
-export type LatestPost = {
-  slug: string
-  date: string
-  title: string
-  titleEn?: string
-  tags: string[]
-  layout?: string
-  readingTime?: { minutes?: number }
-}
+type LatestPost = Omit<PostSummary, 'summary' | 'summaryEn'>
 
 const copy = {
   en: {
@@ -41,6 +33,7 @@ const copy = {
 export default function LatestPosts({ posts }: { posts: LatestPost[] }) {
   const { language } = useLanguage()
   const t = copy[language]
+  const dateFormat = new Intl.DateTimeFormat(t.locale, { dateStyle: 'long', timeZone: 'UTC' })
   const headReveal = useReveal<HTMLDivElement>()
   const listReveal = useReveal<HTMLDivElement>()
 
@@ -77,35 +70,29 @@ export default function LatestPosts({ posts }: { posts: LatestPost[] }) {
         >
           {posts.map((post) => (
             <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
+              key={post.path}
+              href={`/${post.path}`}
               className="group grid grid-cols-1 items-baseline gap-1.5 border-t border-gray-100 py-5.5 last:border-b sm:grid-cols-[104px_1fr_20px] sm:gap-5 dark:border-gray-800/60"
             >
               <time
                 dateTime={post.date}
                 className="font-mono text-xs text-gray-400 tabular-nums dark:text-gray-500"
               >
-                {formatDate(post.date, t.locale)}
+                {dateFormat.format(new Date(post.date))}
               </time>
               <div>
                 <h3 className="text-base leading-[1.65] font-medium text-gray-950 transition-all duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:text-violet-600 dark:text-gray-100 dark:group-hover:text-indigo-400">
                   {postCopy(post, language).title}
                 </h3>
                 <span className="mt-1.5 block font-mono text-xs text-gray-400 dark:text-gray-500">
-                  {post.layout === 'PostHandbook'
-                    ? t.handbook
-                    : post.layout === 'PostInteractive'
-                      ? t.interactive
-                      : post.readingTime?.minutes
-                        ? `${Math.max(1, Math.round(post.readingTime.minutes))} ${language === 'zh' ? '分钟' : 'min'}`
-                        : null}
-                  {(post.layout === 'PostHandbook' ||
-                    post.layout === 'PostInteractive' ||
-                    post.readingTime?.minutes) &&
-                  post.tags?.length
-                    ? ' · '
-                    : ''}
-                  {post.tags?.join(' · ')}
+                  {[
+                    post.layout === 'PostHandbook'
+                      ? t.handbook
+                      : post.layout === 'PostInteractive'
+                        ? t.interactive
+                        : `${post.minutes} ${language === 'zh' ? '分钟' : 'min'}`,
+                    ...post.tags,
+                  ].join(' · ')}
                 </span>
               </div>
               <ArrowRight className="hidden h-3.5 w-3.5 -translate-x-1.5 self-center text-gray-400 opacity-0 transition-all duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0 group-hover:text-violet-600 group-hover:opacity-100 sm:block dark:text-gray-500 dark:group-hover:text-indigo-400" />

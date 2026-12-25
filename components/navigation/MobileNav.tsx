@@ -1,114 +1,57 @@
 'use client'
 
-import { Dialog, DialogPanel, Transition, TransitionChild } from '@headlessui/react'
-import { clearAllBodyScrollLocks, disableBodyScroll, enableBodyScroll } from 'body-scroll-lock'
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
+import { Menu, X } from 'lucide-react'
 import headerNavLinks from '@/data/headerNavLinks'
 import Link from '@/components/common/Link'
+import { useLanguage } from '@/components/common/useLanguage'
 import LocalizedNavTitle from './LocalizedNavTitle'
 import NavLinkContent from './NavLinkContent'
 
-const MobileNav = () => {
-  const [navShow, setNavShow] = useState(false)
-  const navRef = useRef<HTMLElement | null>(null)
-
-  const onToggleNav = useCallback(() => {
-    setNavShow((status) => {
-      const nav = navRef.current
-      if (nav) {
-        if (status) {
-          enableBodyScroll(nav)
-        } else {
-          disableBodyScroll(nav)
-        }
-      }
-      return !status
-    })
-  }, [])
-
-  useEffect(() => {
-    return clearAllBodyScrollLocks
-  }, [])
+export default function MobileNav() {
+  const menu = useRef<HTMLDialogElement>(null)
+  const { isZh } = useLanguage()
+  const close = () => menu.current?.close()
 
   return (
     <>
-      <button aria-label="Toggle Menu" onClick={onToggleNav} className="sm:hidden">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          className="hover:text-primary-500 dark:hover:text-primary-400 h-8 w-8 text-gray-900 dark:text-gray-100"
-        >
-          <path
-            fillRule="evenodd"
-            d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
-            clipRule="evenodd"
-          />
-        </svg>
+      <button
+        type="button"
+        aria-label={isZh ? '打开菜单' : 'Toggle Menu'}
+        aria-haspopup="dialog"
+        onClick={() => menu.current?.showModal()}
+        className="sm:hidden"
+      >
+        <Menu className="h-7 w-7" />
       </button>
-      <Transition appear show={navShow} as={Fragment} unmount={false}>
-        <Dialog as="div" onClose={onToggleNav} unmount={false}>
-          <TransitionChild
-            as={Fragment}
-            enter="ease-out duration-300"
-            enterFrom="opacity-0"
-            enterTo="opacity-100"
-            leave="ease-in duration-200"
-            leaveFrom="opacity-100"
-            leaveTo="opacity-0"
-            unmount={false}
-          >
-            <div className="fixed inset-0 z-60 bg-black/25" />
-          </TransitionChild>
-
-          <TransitionChild
-            as={Fragment}
-            enter="transition ease-in-out duration-300 transform"
-            enterFrom="translate-x-full opacity-0"
-            enterTo="translate-x-0 opacity-95"
-            leave="transition ease-in duration-200 transform"
-            leaveFrom="translate-x-0 opacity-95"
-            leaveTo="translate-x-full opacity-0"
-            unmount={false}
-          >
-            <DialogPanel className="fixed top-0 left-0 z-70 h-full w-full bg-white/95 duration-300 dark:bg-gray-950/98">
-              <nav
-                ref={navRef}
-                className="mt-8 flex h-full basis-0 flex-col items-start overflow-y-auto pt-2 pl-12 text-left"
-              >
-                {headerNavLinks.map((link) => (
-                  <Link
-                    key={link.title}
-                    href={link.href}
-                    className="hover:text-primary-500 dark:hover:text-primary-400 mb-4 py-2 pr-4 text-2xl font-bold tracking-widest text-gray-900 outline outline-0 dark:text-gray-100"
-                    onClick={onToggleNav}
-                  >
-                    <NavLinkContent badge={link.badge}>
-                      <LocalizedNavTitle title={link.title} />
-                    </NavLinkContent>
-                  </Link>
-                ))}
-              </nav>
-
-              <button
-                className="hover:text-primary-500 dark:hover:text-primary-400 fixed top-7 right-4 z-80 h-16 w-16 p-4 text-gray-900 dark:text-gray-100"
-                aria-label="Toggle Menu"
-                onClick={onToggleNav}
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                  <path
-                    fillRule="evenodd"
-                    d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </button>
-            </DialogPanel>
-          </TransitionChild>
-        </Dialog>
-      </Transition>
+      <dialog
+        ref={menu}
+        aria-label={isZh ? '导航' : 'Navigation'}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-white/95 text-gray-900 backdrop:bg-black/25 motion-safe:transition-transform motion-safe:duration-300 dark:bg-gray-950/98 dark:text-gray-100 starting:translate-x-full"
+      >
+        <nav className="flex flex-col items-start pt-10 pl-12 text-left">
+          {headerNavLinks.map((link) => (
+            <Link
+              key={link.title}
+              href={link.href}
+              className="hover:text-primary-500 dark:hover:text-primary-400 mb-4 py-2 pr-4 text-2xl font-bold tracking-widest"
+              onClick={close}
+            >
+              <NavLinkContent badge={link.badge}>
+                <LocalizedNavTitle title={link.title} />
+              </NavLinkContent>
+            </Link>
+          ))}
+        </nav>
+        <button
+          type="button"
+          className="absolute top-7 right-4 p-4"
+          aria-label={isZh ? '关闭菜单' : 'Close menu'}
+          onClick={close}
+        >
+          <X className="h-7 w-7" />
+        </button>
+      </dialog>
     </>
   )
 }
-
-export default MobileNav

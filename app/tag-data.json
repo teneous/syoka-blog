@@ -1,4 +1,11 @@
 {
+  "系统论": 1,
+  "网络科学": 1,
+  "运筹学": 1,
+  "threejs": 1,
+  "engineering": 1,
+  "leadership": 1,
+  "architecture": 1,
   "ai": 11,
   "agent": 6,
   "架构设计": 1,
@@ -19,12 +26,5 @@
   "llm": 1,
   "interview": 1,
   "招聘观察": 1,
-  "职场成长": 1,
-  "engineering": 1,
-  "leadership": 1,
-  "architecture": 1,
-  "系统论": 1,
-  "网络科学": 1,
-  "运筹学": 1,
-  "threejs": 1
+  "职场成长": 1
 }

@@ -1,7 +1,10 @@
-import { Authors, allAuthors } from 'contentlayer/generated'
+import { allAuthors } from 'contentlayer/generated'
 import AuthorLayout from '@/components/layouts/AuthorLayout'
-import { coreContent } from 'pliny/utils/contentlayer'
+import { genPageMetadata } from '@/app/seo'
+import { notFound } from 'next/navigation'
 import LocalizedText from '@/components/common/LocalizedText'
+
+export const metadata = genPageMetadata('About')
 
 const interests = [
   {
@@ -34,11 +37,11 @@ const conversations = [
 ]
 
 export default function Page() {
-  const author = allAuthors.find((p) => p.slug === 'default') as Authors
-  const mainContent = coreContent(author)
+  const author = allAuthors.find((p) => p.slug === 'default')
+  if (!author) notFound()
 
   return (
-    <AuthorLayout content={mainContent}>
+    <AuthorLayout content={author}>
       <div className="space-y-10">
         <section>
           <h2 className="flex items-center gap-2.5">

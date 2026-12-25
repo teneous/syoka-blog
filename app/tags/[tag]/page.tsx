@@ -1,23 +1,10 @@
 import { redirect } from 'next/navigation'
 import { slug } from 'github-slugger'
-import { allBlogs } from 'contentlayer/generated'
+import { summaries } from '@/lib/blog'
 
-export default async function TagRedirectPage(props: { params: Promise<{ tag: string }> }) {
-  const params = await props.params
-  const decoded = decodeURIComponent(params.tag)
+const tags = new Map(summaries.flatMap((post) => post.tags.map((tag) => [slug(tag), tag] as const)))
 
-  // Try matching the original tag casing from posts first
-  let matchedTag = decoded
-  for (const post of allBlogs) {
-    if (post.draft || !post.tags) continue
-    const found = post.tags.find(
-      (t) => t.toLowerCase() === decoded.toLowerCase() || slug(t) === slug(decoded)
-    )
-    if (found) {
-      matchedTag = found
-      break
-    }
-  }
-
-  redirect(`/blog?tag=${encodeURIComponent(matchedTag)}`)
+export default async function TagRedirectPage({ params }: { params: Promise<{ tag: string }> }) {
+  const tag = decodeURIComponent((await params).tag)
+  redirect(`/blog?tag=${encodeURIComponent(tags.get(slug(tag)) ?? tag)}`)
 }

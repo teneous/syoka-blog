@@ -1,35 +1,56 @@
-import TOCInline from 'pliny/ui/TOCInline'
-import dynamic from 'next/dynamic'
-import BlogNewsletterForm from 'pliny/ui/BlogNewsletterForm'
 import type { MDXComponents } from 'mdx/types'
 import Image from './Image'
 import TableWrapper from './TableWrapper'
 import Pre from './Pre'
 import CustomLink from '@/components/common/Link'
 import CommuteLens from './commute/CommuteLens'
-import CommuteExperiment, { CommuteStory } from './commute/CommuteExperiment'
 import {
+  CapabilityHandbook,
+  CommuteExperiment,
+  CommuteStory,
   ClassSizeExperiment,
   FriendshipExperiment,
   FeedbackExperiment,
   ScheduleExperiment,
-} from './commute/PerspectiveLabs'
-import { PhotoExperiment, PrinterExperiment } from './commute/DecisionLabs'
-import {
+  PhotoExperiment,
+  PrinterExperiment,
   BridgeExperiment,
   DemandExperiment,
   GateExperiment,
   QueueExperiment,
-} from './commute/CommuteLabs'
+} from './Interactive'
+
+function MarkdownImage({
+  src,
+  alt = '',
+  width,
+  height,
+  ...rest
+}: React.ImgHTMLAttributes<HTMLImageElement>) {
+  if (typeof src === 'string' && width && height && src.startsWith('/')) {
+    return (
+      <Image
+        src={src}
+        alt={alt}
+        width={Number(width)}
+        height={Number(height)}
+        sizes="(max-width: 860px) 100vw, 820px"
+        {...rest}
+      />
+    )
+  }
+  // External Markdown images have no local dimensions.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt={alt} width={width} height={height} loading="lazy" {...rest} />
+}
 
 export const components: MDXComponents = {
-  CapabilityHandbook: dynamic(() => import('./handbook/Handbook')),
+  CapabilityHandbook,
   Image,
-  TOCInline,
+  img: MarkdownImage,
   a: CustomLink,
   pre: Pre,
   table: TableWrapper,
-  BlogNewsletterForm,
   CommuteExperiment,
   CommuteStory,
   CommuteLens,

@@ -14,7 +14,7 @@ const compat = new FlatCompat({
 
 export default [
   {
-    ignores: ['next-env.d.ts', '*.config.js', '*.config.mjs', 'eslint.config.mjs'],
+    ignores: ['next-env.d.ts', '*.config.js', '.next/', '.contentlayer/', '.pnpm-store/'],
   },
   js.configs.recommended,
   ...compat.extends(
@@ -37,13 +37,8 @@ export default [
       },
 
       parser: tsParser,
-      ecmaVersion: 5,
-      sourceType: 'commonjs',
-
-      parserOptions: {
-        project: true,
-        tsconfigRootDir: __dirname,
-      },
+      ecmaVersion: 'latest',
+      sourceType: 'module',
     },
 
     rules: {
@@ -59,11 +54,7 @@ export default [
         },
       ],
       'react/prop-types': 'off',
-      '@typescript-eslint/no-unused-vars': 'off',
       'react/no-unescaped-entities': 'off',
-      '@typescript-eslint/explicit-module-boundary-types': 'off',
-      '@typescript-eslint/no-var-requires': 'off',
-      '@typescript-eslint/ban-ts-comment': 'off',
     },
   },
 ]
