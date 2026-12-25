@@ -1,0 +1,1270 @@
+[
+  {
+    "key": "plan",
+    "name": "OpenProject",
+    "license": "GPL-3.0",
+    "url": "https://github.com/opf/openproject",
+    "use": ["用社区版建项目组合、里程碑与决策日志", "Track milestones and decisions."],
+    "limit": [
+      "先核对企业插件边界，多团队先统一状态定义",
+      "Agree on shared statuses and check edition limits."
+    ],
+    "group": "A",
+    "items": [
+      "A12",
+      "A13",
+      "A22",
+      "A41",
+      "G11",
+      "G12",
+      "G25",
+      "G41",
+      "H35",
+      "H45",
+      "I31",
+      "I33",
+      "I34",
+      "I45"
+    ]
+  },
+  {
+    "key": "wiki",
+    "name": "BookStack",
+    "license": "MIT",
+    "url": "https://github.com/BookStackApp/BookStack",
+    "use": ["整理交接手册、决策记录和制度", "Document systems and handovers."],
+    "limit": [
+      "演练附件与数据库一起恢复，定期清除过期页",
+      "Name a reviewer and set page permissions."
+    ],
+    "group": "A",
+    "items": [
+      "A14",
+      "A15",
+      "A21",
+      "A23",
+      "A25",
+      "A42",
+      "A44",
+      "C55",
+      "D45",
+      "E14",
+      "H32",
+      "H34",
+      "H41",
+      "H45",
+      "I35",
+      "I44"
+    ]
+  },
+  {
+    "key": "cost",
+    "name": "OpenCost",
+    "license": "Apache-2.0",
+    "url": "https://github.com/opencost/opencost",
+    "use": ["按命名空间核算容器分摊费用", "Allocate Kubernetes spend."],
+    "limit": [
+      "共享、闲置、折扣与集群外费用要和账单核对",
+      "Reconcile cluster totals with provider bills."
+    ],
+    "group": "A",
+    "items": ["A32", "A35"]
+  },
+  {
+    "key": "catalog",
+    "name": "Backstage",
+    "license": "Apache-2.0",
+    "url": "https://github.com/backstage/backstage",
+    "use": ["维护服务负责人、代码和运行手册目录", "Publish a service catalogue."],
+    "limit": [
+      "先把责任数据填实，插件升级也需要专人",
+      "Keep ownership data current before adding plugins."
+    ],
+    "group": "A",
+    "items": ["A21", "D42", "D44", "E11", "H31"]
+  },
+  {
+    "key": "reuse",
+    "name": "REUSE tool",
+    "license": "GPL-3.0+ (code)",
+    "url": "https://github.com/fsfe/reuse-tool",
+    "use": ["检查源文件的版权及许可标识", "Check licence and attribution metadata."],
+    "limit": [
+      "无法替代对分发方式、商标及依赖条款的审查",
+      "Review exceptions with the rights owner."
+    ],
+    "group": "A",
+    "items": ["A43"]
+  },
+  {
+    "key": "asset",
+    "name": "Snipe-IT",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/grokability/snipe-it",
+    "use": ["追踪领用、归还和保修", "Track equipment assignment and return."],
+    "limit": [
+      "核实实物与序列号，离职回收需联动身份系统",
+      "Reconcile inventory with physical assets."
+    ],
+    "group": "B",
+    "items": ["A45", "B11", "B14"]
+  },
+  {
+    "key": "glpi",
+    "name": "GLPI",
+    "license": "GPL-3.0",
+    "url": "https://github.com/glpi-project/glpi",
+    "use": ["把服务台工单关联到设备与变更", "Route IT requests and track assets."],
+    "limit": ["先定唯一资产主库，避免与领用台账双写", "Start with a small service catalogue."],
+    "group": "B",
+    "items": ["A34", "B11", "B14", "C12", "C42", "C53", "C55", "G41", "G45", "H25"]
+  },
+  {
+    "key": "osq",
+    "name": "osquery",
+    "license": "Apache-2.0 / GPL-2.0",
+    "url": "https://github.com/osquery/osquery",
+    "use": ["用只读查询核对终端状态", "Query managed endpoint inventory."],
+    "limit": ["需另配下发、修复与移动设备管理能力", "Limit collection to required fields."],
+    "group": "B",
+    "items": ["B11", "B12", "C23"]
+  },
+  {
+    "key": "micro",
+    "name": "NanoMDM",
+    "license": "MIT",
+    "url": "https://github.com/micromdm/nanomdm",
+    "use": ["试验 Apple 设备管理协议服务", "Manage Apple device enrolment."],
+    "limit": [
+      "偏底层，需补证书、注册、管理界面和运维",
+      "Plan certificate renewal and server operations."
+    ],
+    "group": "B",
+    "items": ["B12"]
+  },
+  {
+    "key": "net",
+    "name": "NetBox",
+    "license": "Apache-2.0",
+    "url": "https://github.com/netbox-community/netbox",
+    "use": ["记录地址前缀、VLAN、机柜和端口连接", "Document addresses, racks and connections."],
+    "limit": [
+      "登记的是规划状态，实况需与设备配置核对",
+      "Reconcile planned state with actual devices."
+    ],
+    "group": "B",
+    "items": ["A45", "B15", "B21", "B31", "D14"]
+  },
+  {
+    "key": "libre",
+    "name": "LibreNMS",
+    "license": "GPL-3.0 (with exceptions)",
+    "url": "https://github.com/librenms/librenms",
+    "use": ["采集交换机端口负载、错误和供电指标", "Monitor port load and device health."],
+    "limit": [
+      "设备指标支持不一，轮询平均值会漏掉微突发",
+      "Verify vendor support and polling intervals."
+    ],
+    "group": "B",
+    "items": ["B15", "B21", "B22", "B23", "B24", "B25"]
+  },
+  {
+    "key": "iperf",
+    "name": "iPerf3",
+    "license": "BSD-3-Clause and others",
+    "url": "https://github.com/esnet/iperf",
+    "use": ["在受控测试网核对端到端吞吐", "Measure throughput on approved test paths."],
+    "limit": [
+      "避开生产高峰，单流结果不能代表多用户体验",
+      "Schedule tests to avoid disrupting users."
+    ],
+    "group": "B",
+    "items": ["B22", "B23"]
+  },
+  {
+    "key": "kea",
+    "name": "Kea DHCP",
+    "license": "MPL-2.0",
+    "url": "https://github.com/isc-projects/kea",
+    "use": ["按子网管理租约和保留地址", "Manage DHCP address pools."],
+    "limit": ["需自行规划中继、高可用及扩展组件", "Test lease continuity and recovery."],
+    "group": "B",
+    "items": ["B31", "B34"]
+  },
+  {
+    "key": "unbound",
+    "name": "Unbound",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/NLnetLabs/unbound",
+    "use": ["提供递归解析和内部域转发", "Provide recursive DNS resolution."],
+    "limit": [
+      "限制递归来源，验证双栈与故障时的解析行为",
+      "Limit clients and check internal naming."
+    ],
+    "group": "B",
+    "items": ["B34", "B45"]
+  },
+  {
+    "key": "opn",
+    "name": "OPNsense",
+    "license": "BSD-2-Clause",
+    "url": "https://github.com/opnsense/core",
+    "use": ["在边界路由 VLAN 并执行有状态策略", "Pilot firewall zones and VPN policies."],
+    "limit": [
+      "先测检验功能开启后的吞吐，核心与插件单独核许可",
+      "Measure inspected throughput and failover."
+    ],
+    "group": "B",
+    "items": ["B25", "B32", "B35", "B42"]
+  },
+  {
+    "key": "rad",
+    "name": "FreeRADIUS",
+    "license": "GPL-2.0",
+    "url": "https://github.com/FreeRADIUS/freeradius-server",
+    "use": ["给有线和企业 Wi-Fi 提供 802.1X 认证后端", "Centralize network authentication."],
+    "limit": ["EAP-TLS 还要证书体系和终端配置分发", "Plan certificate enrolment and expiry."],
+    "group": "B",
+    "items": ["B33"]
+  },
+  {
+    "key": "nac",
+    "name": "PacketFence",
+    "license": "GPL-2.0",
+    "url": "https://github.com/inverse-inc/packetfence",
+    "use": ["试点设备准入、动态分区和隔离区", "Assign network roles by device status."],
+    "limit": ["逐型号验证交换机、无线控制器与掉线行为", "Pilot a few ports and rehearse fallback."],
+    "group": "B",
+    "items": ["B32", "B33"]
+  },
+  {
+    "key": "wg",
+    "name": "WireGuard",
+    "license": "GPL-2.0",
+    "url": "https://github.com/WireGuard/wireguard-tools",
+    "use": ["用独立对等端连接少量固定站点", "Connect peers through encrypted tunnels."],
+    "limit": [
+      "工具侧重隧道，用户 MFA、发钥和回收另行设计",
+      "Manage peer identity, routes and key removal separately."
+    ],
+    "group": "B",
+    "items": ["B42", "B45"]
+  },
+  {
+    "key": "ipsec",
+    "name": "strongSwan",
+    "license": "GPL-2.0",
+    "url": "https://github.com/strongswan/strongswan",
+    "use": ["与异构网关建立 IKEv2/IPsec 连接", "Connect sites using IPsec."],
+    "limit": [
+      "先验证对端身份、路由、生命周期和故障切换",
+      "Agree address ranges and recovery behavior at both ends."
+    ],
+    "group": "B",
+    "items": ["B42"]
+  },
+  {
+    "key": "ovpn",
+    "name": "OpenVPN Community",
+    "license": "GPL-2.0",
+    "url": "https://github.com/OpenVPN/openvpn",
+    "use": ["用客户端证书配合外部认证做远程接入", "Offer managed remote access."],
+    "limit": [
+      "访问服务器商业版另计，多因素依赖具体集成",
+      "Test revocation and client compatibility."
+    ],
+    "group": "B",
+    "items": ["B41", "B45"]
+  },
+  {
+    "key": "proxy",
+    "name": "Pomerium",
+    "license": "Apache-2.0",
+    "url": "https://github.com/pomerium/pomerium",
+    "use": ["按身份策略发布内部 Web 应用", "Control application access by identity."],
+    "limit": [
+      "先核对社区版策略能力，保护后端免于绕过代理",
+      "Check protocols and prevent unintended direct access."
+    ],
+    "group": "B",
+    "items": ["B41", "B44"]
+  },
+  {
+    "key": "oxid",
+    "name": "Oxidized",
+    "license": "Apache-2.0",
+    "url": "https://github.com/ytti/oxidized",
+    "use": ["保存网络设备配置版本与差异", "Version network configuration backups."],
+    "limit": [
+      "配置可能含秘密，需隔离仓库并定期验证恢复",
+      "Protect stored credentials and test restoration."
+    ],
+    "group": "B",
+    "items": ["B35", "G42"]
+  },
+  {
+    "key": "id",
+    "name": "Keycloak",
+    "license": "Apache-2.0",
+    "url": "https://github.com/keycloak/keycloak",
+    "use": ["为内部应用试点 OIDC、单点登录和 MFA", "Centralize sign-in and federation."],
+    "limit": [
+      "目录同步、会话撤销与应急登录需单测",
+      "Verify session revocation in each connected application."
+    ],
+    "group": "C",
+    "items": ["B14", "B41", "B43", "C11", "C12", "C13", "I13"]
+  },
+  {
+    "key": "auth",
+    "name": "OpenFGA",
+    "license": "Apache-2.0",
+    "url": "https://github.com/openfga/openfga",
+    "use": ["表达组织、项目和文档间的关系授权", "Model fine-grained permissions."],
+    "limit": [
+      "按租户构建拒绝用例，关注授权数据同步时延",
+      "Test tenant boundaries and changes in relationships."
+    ],
+    "group": "C",
+    "items": ["C13", "C32", "E25", "F44", "I21"]
+  },
+  {
+    "key": "pam",
+    "name": "JumpServer Community",
+    "license": "GPL-3.0",
+    "url": "https://github.com/jumpserver/jumpserver",
+    "use": ["集中运维入口、授权与会话审计", "Audit privileged sessions."],
+    "limit": [
+      "核查社区版功能，保护录像和绕行路径",
+      "Verify supported protocols and edition boundaries."
+    ],
+    "group": "C",
+    "items": ["B43", "B44", "C14", "G45", "I43"]
+  },
+  {
+    "key": "sec",
+    "name": "OpenBao",
+    "license": "MPL-2.0",
+    "url": "https://github.com/openbao/openbao",
+    "use": ["托管机密及动态凭据，控制租期", "Issue and rotate service secrets."],
+    "limit": [
+      "高可用、解封和恢复权限需独立保管与演练",
+      "Rehearse recovery and protect administrator access."
+    ],
+    "group": "C",
+    "items": ["C14", "C15", "C43", "G31"]
+  },
+  {
+    "key": "ca",
+    "name": "step-ca",
+    "license": "Apache-2.0",
+    "url": "https://github.com/smallstep/certificates",
+    "use": ["为内部服务发放短期证书", "Issue internal certificates."],
+    "limit": [
+      "根信任分发、轮换与失效处置另行安排",
+      "Keep trust roots and renewal procedures under review."
+    ],
+    "group": "C",
+    "items": ["B33", "C15", "C43"]
+  },
+  {
+    "key": "waz",
+    "name": "Wazuh",
+    "license": "GPL / AGPL by component",
+    "url": "https://github.com/wazuh/wazuh",
+    "use": ["从终端收集安全事件与配置偏差", "Centralize endpoint security signals."],
+    "limit": [
+      "从可处置的规则起步，控制留存、权限和误报",
+      "Plan storage and alert ownership per component."
+    ],
+    "group": "C",
+    "items": ["B12", "C23", "C51", "C52"]
+  },
+  {
+    "key": "sur",
+    "name": "Suricata",
+    "license": "GPL-2.0",
+    "url": "https://github.com/OISF/suricata",
+    "use": ["在授权网络边界检测可疑流量", "Monitor network security events."],
+    "limit": [
+      "受镜像位置及加密影响，先观察误报再评估阻断",
+      "Validate coverage and tune false positives."
+    ],
+    "group": "C",
+    "items": ["C52"]
+  },
+  {
+    "key": "pii",
+    "name": "Presidio",
+    "license": "MIT",
+    "url": "https://github.com/data-privacy-stack/presidio",
+    "use": ["识别并遮盖文本中的个人信息", "Detect and redact sensitive fields."],
+    "limit": [
+      "中文、行业标识和上下文需自建样本验证漏检",
+      "Sample misses for each language and data type."
+    ],
+    "group": "C",
+    "items": ["C41", "C44"]
+  },
+  {
+    "key": "trivy",
+    "name": "Trivy",
+    "license": "Apache-2.0",
+    "url": "https://github.com/aquasecurity/trivy",
+    "use": ["核对制品、配置与依赖风险", "Review image and dependency findings."],
+    "limit": [
+      "固定可信工具来源，按可达性和业务影响复核发现",
+      "Prioritize relevant findings and expire exceptions."
+    ],
+    "group": "C",
+    "items": ["C34", "C53"]
+  },
+  {
+    "key": "leak",
+    "name": "Gitleaks",
+    "license": "MIT",
+    "url": "https://github.com/gitleaks/gitleaks",
+    "use": ["提交前检查疑似密钥并阻止新泄漏", "Check changes for exposed credentials."],
+    "limit": [
+      "发现后先吊销及轮换，清理文本不能使旧密钥失效",
+      "Rotate confirmed credentials and review repository history."
+    ],
+    "group": "C",
+    "items": ["C15", "C34", "G15"]
+  },
+  {
+    "key": "syft",
+    "name": "Syft",
+    "license": "Apache-2.0",
+    "url": "https://github.com/anchore/syft",
+    "use": ["为最终镜像生成软件物料清单", "Generate a software bill of materials."],
+    "limit": [
+      "静态、动态下载和运行时组件可能需要补录",
+      "Check package coverage against the build."
+    ],
+    "group": "C",
+    "items": ["A43", "C35", "C53", "G32"]
+  },
+  {
+    "key": "sign",
+    "name": "Cosign",
+    "license": "Apache-2.0",
+    "url": "https://github.com/sigstore/cosign",
+    "use": ["给制品签名并在部署前验证身份", "Sign and verify release artifacts."],
+    "limit": [
+      "策略要约束签发者、身份和摘要，单有签名不够",
+      "Enforce trusted identities during deployment."
+    ],
+    "group": "C",
+    "items": ["C35", "D43", "G32"]
+  },
+  {
+    "key": "crs",
+    "name": "OWASP CRS",
+    "license": "Apache-2.0",
+    "url": "https://github.com/coreruleset/coreruleset",
+    "use": ["在兼容的 Web 防火墙引擎中试用规则集", "Evaluate web application firewall rules."],
+    "limit": [
+      "规则集需要执行引擎，灰度调优业务误报",
+      "Tune false positives before enforcing blocks."
+    ],
+    "group": "C",
+    "items": ["D34"]
+  },
+  {
+    "key": "rsp",
+    "name": "DFIR-IRIS",
+    "license": "LGPL-3.0",
+    "url": "https://github.com/dfir-iris/iris-web",
+    "use": ["记录安全事件时间线及证据引用", "Track security cases and evidence."],
+    "limit": [
+      "限制案件可见性，证据原件应单独受控保存",
+      "Separate case permissions from general support."
+    ],
+    "group": "C",
+    "items": ["C54"]
+  },
+  {
+    "key": "iac",
+    "name": "OpenTofu",
+    "license": "MPL-2.0",
+    "url": "https://github.com/opentofu/opentofu",
+    "use": ["用声明式配置管理云资源并审查差异", "Review infrastructure plans as code."],
+    "limit": [
+      "状态文件可能含凭据，需加密、锁定和备份",
+      "Protect state and control concurrent changes."
+    ],
+    "group": "D",
+    "items": ["A32", "C21", "C22", "C25", "D12", "D14", "D15", "D41", "G22", "G33", "G42", "H44"]
+  },
+  {
+    "key": "ans",
+    "name": "Ansible Core",
+    "license": "GPL-3.0",
+    "url": "https://github.com/ansible/ansible",
+    "use": ["统一主机基线及批量变更", "Automate repeatable configuration."],
+    "limit": [
+      "集合和模块各有许可，逐批验证幂等与回退",
+      "Test a limited batch and verify repeatability."
+    ],
+    "group": "D",
+    "items": ["C23", "D21", "D22", "D41", "G42", "G44", "H25"]
+  },
+  {
+    "key": "k8s",
+    "name": "Kubernetes",
+    "license": "Apache-2.0",
+    "url": "https://github.com/kubernetes/kubernetes",
+    "use": ["统一编排有明确扩缩容需求的工作负载", "Orchestrate container workloads."],
+    "limit": [
+      "先核算值班、版本升级与网络存储复杂度",
+      "Account for upgrades, operations and recovery."
+    ],
+    "group": "D",
+    "items": ["C24", "D21", "D23", "D25"]
+  },
+  {
+    "key": "cni",
+    "name": "Cilium",
+    "license": "Apache-2.0",
+    "url": "https://github.com/cilium/cilium",
+    "use": ["在兼容集群实施工作负载网络策略", "Apply workload network policies."],
+    "limit": [
+      "先核对内核、CNI 与策略模式，双栈分开验证",
+      "Check platform support and actual enforcement."
+    ],
+    "group": "D",
+    "items": ["C24", "D23"]
+  },
+  {
+    "key": "pol",
+    "name": "Open Policy Agent",
+    "license": "Apache-2.0",
+    "url": "https://github.com/open-policy-agent/opa",
+    "use": ["把资源、准入和授权规则写成可测试策略", "Evaluate deployment policies."],
+    "limit": [
+      "还要执行点和失联时的处置约定",
+      "Test exceptions and policy changes before enforcement."
+    ],
+    "group": "D",
+    "items": ["C22", "C24", "C25", "D12", "D15", "D44", "F44"]
+  },
+  {
+    "key": "reg",
+    "name": "Harbor",
+    "license": "Apache-2.0",
+    "url": "https://github.com/goharbor/harbor",
+    "use": ["托管镜像，设项目权限和保留规则", "Store and distribute release images."],
+    "limit": ["防止垃圾回收删掉回退制品，保护复制凭据", "Test retention and registry restoration."],
+    "group": "D",
+    "items": ["C35", "D22", "D43", "G32"]
+  },
+  {
+    "key": "ceph",
+    "name": "Ceph",
+    "license": "LGPL / GPL by component",
+    "url": "https://github.com/ceph/ceph",
+    "use": ["有专人时统一块、文件或对象存储", "Provide distributed storage."],
+    "limit": [
+      "先测故障重建对前台业务的影响，副本另需备份",
+      "Budget for failure domains and recovery traffic."
+    ],
+    "group": "D",
+    "items": ["D24"]
+  },
+  {
+    "key": "hap",
+    "name": "HAProxy",
+    "license": "GPL / LGPL by component",
+    "url": "https://github.com/haproxy/haproxy",
+    "use": ["代理四层和七层流量、摘除异常实例", "Load balance service traffic."],
+    "limit": ["核对长连接排空、客户端地址信任和超时", "Measure connection draining and failover."],
+    "group": "D",
+    "items": ["C21", "D32", "D33"]
+  },
+  {
+    "key": "env",
+    "name": "Envoy",
+    "license": "Apache-2.0",
+    "url": "https://github.com/envoyproxy/envoy",
+    "use": ["细化服务流量、超时与重试策略", "Apply proxy routing and traffic controls."],
+    "limit": [
+      "控制面和代理同时升级要测兼容，避免多层重试",
+      "Bound configuration and operational complexity."
+    ],
+    "group": "D",
+    "items": ["D33", "D34", "D35", "E24", "H24"]
+  },
+  {
+    "key": "cert",
+    "name": "cert-manager",
+    "license": "Apache-2.0",
+    "url": "https://github.com/cert-manager/cert-manager",
+    "use": ["在集群内自动申请和续订证书", "Automate certificate renewal."],
+    "limit": [
+      "还需验证业务重载与域名控制权限",
+      "Monitor issuance failures and issuer credentials."
+    ],
+    "group": "D",
+    "items": ["D31"]
+  },
+  {
+    "key": "dns",
+    "name": "CoreDNS",
+    "license": "Apache-2.0",
+    "url": "https://github.com/coredns/coredns",
+    "use": ["给集群提供内部服务发现", "Provide service name resolution."],
+    "limit": ["排查上游循环、负缓存和单点故障", "Measure cache behavior and availability."],
+    "group": "D",
+    "items": ["D35"]
+  },
+  {
+    "key": "diagram",
+    "name": "Mermaid",
+    "license": "MIT",
+    "url": "https://github.com/mermaid-js/mermaid",
+    "use": ["用版本化文本维护时序与依赖图", "Version architecture diagrams with code."],
+    "limit": [
+      "约定更新责任，渲染不受信文本时限制权限",
+      "Assign diagram updates during design review."
+    ],
+    "group": "E",
+    "items": ["A11", "C31", "D11", "D13", "E11", "E12", "E13", "H41"]
+  },
+  {
+    "key": "spring",
+    "name": "Spring Boot",
+    "license": "Apache-2.0",
+    "url": "https://github.com/spring-projects/spring-boot",
+    "use": ["以 JVM 模块化单体承载事务业务", "Build a modular backend."],
+    "limit": [
+      "保持边界测试，核算内存、冷启动和升级成本",
+      "Check runtime footprint and upgrade support."
+    ],
+    "group": "E",
+    "items": ["E12", "E21"]
+  },
+  {
+    "key": "api",
+    "name": "OpenAPI Generator",
+    "license": "Apache-2.0",
+    "url": "https://github.com/OpenAPITools/openapi-generator",
+    "use": ["按接口契约生成客户端或服务骨架", "Generate API client code from contracts."],
+    "limit": ["固定生成器与模板版本，审查生成代码", "Check compatibility and regenerated changes."],
+    "group": "E",
+    "items": ["E22"]
+  },
+  {
+    "key": "kafka",
+    "name": "Apache Kafka",
+    "license": "Apache-2.0",
+    "url": "https://github.com/apache/kafka",
+    "use": ["需要重放和多订阅时保存事件流", "Stream durable business events."],
+    "limit": ["要设计分区、保留和消费幂等，控制积压", "Budget for retention and replay."],
+    "group": "E",
+    "items": ["E32", "F23"]
+  },
+  {
+    "key": "rabbit",
+    "name": "RabbitMQ",
+    "license": "MPL-2.0 and others by component",
+    "url": "https://github.com/rabbitmq/rabbitmq-server",
+    "use": ["分发任务并路由到独立队列", "Dispatch background jobs."],
+    "limit": [
+      "明确确认、重投次数和无法处理的消息去向",
+      "Test deduplication, acknowledgements and failed messages."
+    ],
+    "group": "E",
+    "items": ["E32"]
+  },
+  {
+    "key": "cache",
+    "name": "Valkey",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/valkey-io/valkey",
+    "use": ["缓存热点并设置受控过期", "Cache frequent reads."],
+    "limit": [
+      "校验淘汰、热键和回源压力，账务用权威库核对",
+      "Define consistency and cold-start behavior."
+    ],
+    "group": "E",
+    "items": ["E31"]
+  },
+  {
+    "key": "search",
+    "name": "OpenSearch",
+    "license": "Apache-2.0",
+    "url": "https://github.com/opensearch-project/OpenSearch",
+    "use": ["构建搜索或日志索引", "Index searchable documents."],
+    "limit": [
+      "权限、索引刷新、分片成本和重建时长需可测",
+      "Rebuild from the original data and verify permissions."
+    ],
+    "group": "E",
+    "items": ["C51", "E34", "H13"]
+  },
+  {
+    "key": "flow",
+    "name": "Temporal",
+    "license": "MIT",
+    "url": "https://github.com/temporalio/temporal",
+    "use": ["协调跨天业务流程、重试与补偿", "Coordinate long-running workflows."],
+    "limit": ["活动仍需幂等，历史重放约束代码升级", "Test retries and workflow version changes."],
+    "group": "E",
+    "items": ["E33", "E35"]
+  },
+  {
+    "key": "react",
+    "name": "React",
+    "license": "MIT",
+    "url": "https://github.com/react/react",
+    "use": ["构建有状态交互和可复用视图", "Build interactive user interfaces."],
+    "limit": ["另选路由、渲染和数据刷新策略", "Agree on data fetching and state ownership."],
+    "group": "E",
+    "items": ["E41", "E42"]
+  },
+  {
+    "key": "vue",
+    "name": "Vue",
+    "license": "MIT",
+    "url": "https://github.com/vuejs/core",
+    "use": ["逐步接入组件化页面或业务后台", "Build component-based web interfaces."],
+    "limit": ["已有 React 团队先评估双栈成本", "Keep shared component APIs consistent."],
+    "group": "E",
+    "items": ["E41", "E42"]
+  },
+  {
+    "key": "vite",
+    "name": "Vite",
+    "license": "MIT",
+    "url": "https://github.com/vitejs/vite",
+    "use": ["开发与构建现代 Web 工程", "Develop and bundle client assets."],
+    "limit": [
+      "验证目标浏览器、插件供应链和缓存失效",
+      "Check browser targets and production builds."
+    ],
+    "group": "E",
+    "items": ["E41", "E45"]
+  },
+  {
+    "key": "story",
+    "name": "Storybook",
+    "license": "MIT",
+    "url": "https://github.com/storybookjs/storybook",
+    "use": ["展示组件状态并建立视觉基线", "Review components in isolation."],
+    "limit": [
+      "组件通过后仍需验证真实页面与键盘流程",
+      "Include errors, empty states and long labels."
+    ],
+    "group": "E",
+    "items": ["E43"]
+  },
+  {
+    "key": "light",
+    "name": "Lighthouse",
+    "license": "Apache-2.0",
+    "url": "https://github.com/GoogleChrome/lighthouse",
+    "use": ["在固定条件下比较页面性能与可访问性", "Audit web performance in the lab."],
+    "limit": [
+      "实验室结果需结合真实用户分位与人工检查",
+      "Compare results with real user measurements."
+    ],
+    "group": "E",
+    "items": ["E44", "I12"]
+  },
+  {
+    "key": "axe",
+    "name": "axe-core",
+    "license": "MPL-2.0",
+    "url": "https://github.com/dequelabs/axe-core",
+    "use": ["自动检查常见无障碍问题", "Automate accessibility checks."],
+    "limit": [
+      "键盘动线、读屏语义和内容质量仍需人工验证",
+      "Include manual keyboard and screen reader tests."
+    ],
+    "group": "E",
+    "items": ["E43"]
+  },
+  {
+    "key": "flutter",
+    "name": "Flutter",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/flutter/flutter",
+    "use": ["跨端复用以内容与交互为主的客户端", "Share mobile UI across platforms."],
+    "limit": ["先试原生支付、无障碍和平台插件兼容", "Verify native integrations on real devices."],
+    "group": "E",
+    "items": ["E51"]
+  },
+  {
+    "key": "fast",
+    "name": "fastlane",
+    "license": "MIT",
+    "url": "https://github.com/fastlane/fastlane",
+    "use": ["自动化移动端构建与商店分发", "Automate mobile signing and delivery."],
+    "limit": [
+      "隔离签名凭据，保留审核和下架时的应对方案",
+      "Protect credentials and release approvals."
+    ],
+    "group": "E",
+    "items": ["E54"]
+  },
+  {
+    "key": "pg",
+    "name": "PostgreSQL",
+    "license": "PostgreSQL",
+    "url": "https://github.com/postgres/postgres",
+    "use": ["承载关系事务并用约束维护一致性", "Store transactional data."],
+    "limit": [
+      "测并发锁、连接上限和还原，仓库为上游镜像",
+      "Rehearse recovery and enforce business constraints."
+    ],
+    "group": "F",
+    "items": [
+      "E23",
+      "E25",
+      "E33",
+      "F11",
+      "F12",
+      "F13",
+      "F14",
+      "F15",
+      "F32",
+      "F43",
+      "G43",
+      "I22",
+      "I23",
+      "I24",
+      "I35"
+    ]
+  },
+  {
+    "key": "pool",
+    "name": "PgBouncer",
+    "license": "ISC",
+    "url": "https://github.com/pgbouncer/pgbouncer",
+    "use": ["聚合 PostgreSQL 连接", "Pool database connections."],
+    "limit": ["事务池模式会影响会话级特性", "Check transaction pooling against session state."],
+    "group": "F",
+    "items": ["F12"]
+  },
+  {
+    "key": "ha",
+    "name": "Patroni",
+    "license": "MIT",
+    "url": "https://github.com/patroni/patroni",
+    "use": ["为自管 PostgreSQL 协调主节点切换", "Coordinate PostgreSQL failover."],
+    "limit": [
+      "需可靠的一致性存储、隔离旧主与回切手册",
+      "Test quorum, fencing and acknowledged writes."
+    ],
+    "group": "F",
+    "items": ["F13", "H44"]
+  },
+  {
+    "key": "cdc",
+    "name": "Debezium",
+    "license": "Apache-2.0",
+    "url": "https://github.com/debezium/debezium",
+    "use": ["从变更日志采集增量数据", "Capture database changes."],
+    "limit": ["关注日志保留、快照切换和重复事件", "Verify schema evolution, lag and replay."],
+    "group": "F",
+    "items": ["E33", "F22"]
+  },
+  {
+    "key": "air",
+    "name": "Apache Airflow",
+    "license": "Apache-2.0",
+    "url": "https://github.com/apache/airflow",
+    "use": ["调度有依赖的离线批任务与补数", "Schedule data pipelines."],
+    "limit": [
+      "限制大规模回填的并发，常驻流计算另选引擎",
+      "Make reruns safe and assign owners for failures."
+    ],
+    "group": "F",
+    "items": ["F22", "F25", "G44"]
+  },
+  {
+    "key": "flink",
+    "name": "Apache Flink",
+    "license": "Apache-2.0",
+    "url": "https://github.com/apache/flink",
+    "use": ["按事件时间处理有状态数据流", "Compute streaming metrics."],
+    "limit": ["验证乱序、检查点、状态升级及恢复成本", "Test late data and state restoration."],
+    "group": "F",
+    "items": ["F23"]
+  },
+  {
+    "key": "ice",
+    "name": "Apache Iceberg",
+    "license": "Apache-2.0",
+    "url": "https://github.com/apache/iceberg",
+    "use": ["管理湖表快照和演进", "Version analytical tables."],
+    "limit": [
+      "规划小文件治理、目录服务和历史快照清理",
+      "Plan metadata cleanup and engine compatibility."
+    ],
+    "group": "F",
+    "items": ["F24"]
+  },
+  {
+    "key": "click",
+    "name": "ClickHouse",
+    "license": "Apache-2.0",
+    "url": "https://github.com/ClickHouse/ClickHouse",
+    "use": ["分析大量追加型事件和聚合查询", "Query analytical events."],
+    "limit": ["按查询设计排序键，评估合并与更新成本", "Validate ingestion and retention costs."],
+    "group": "F",
+    "items": ["F24"]
+  },
+  {
+    "key": "meta",
+    "name": "OpenMetadata",
+    "license": "Apache-2.0",
+    "url": "https://github.com/open-metadata/OpenMetadata",
+    "use": ["登记数据所有者、血缘和术语", "Catalogue datasets and lineage."],
+    "limit": [
+      "自动采集不能推断全部业务定义，限制元数据权限",
+      "Assign owners to key business definitions."
+    ],
+    "group": "F",
+    "items": ["C41", "C45", "F21", "F31"]
+  },
+  {
+    "key": "dbt",
+    "name": "dbt Core",
+    "license": "Apache-2.0（Core）",
+    "url": "https://github.com/dbt-labs/dbt",
+    "use": ["管理仓库 SQL 模型、测试和文档", "Version SQL transformations and tests."],
+    "limit": [
+      "先选适配器，核实连接器许可与版本矩阵",
+      "Validate source freshness and metric assumptions."
+    ],
+    "group": "F",
+    "items": ["F24", "F25", "F32", "F33"]
+  },
+  {
+    "key": "bi",
+    "name": "Apache Superset",
+    "license": "Apache-2.0",
+    "url": "https://github.com/apache/superset",
+    "use": ["发布数据集与分析看板", "Publish self-service dashboards."],
+    "limit": [
+      "用数据源权限和行级策略验证不同角色视图",
+      "Test row policies and exports independently."
+    ],
+    "group": "F",
+    "items": ["A33", "F33", "F34", "F35", "I11", "I14", "I15", "I23"]
+  },
+  {
+    "key": "ml",
+    "name": "MLflow",
+    "license": "Apache-2.0",
+    "url": "https://github.com/mlflow/mlflow",
+    "use": ["登记实验、模型版本和评估结果", "Track model experiments."],
+    "limit": [
+      "限制制品加载权限，隔离不可信模型",
+      "Version evaluation data and protect sensitive inputs."
+    ],
+    "group": "F",
+    "items": ["F41", "F42", "F45"]
+  },
+  {
+    "key": "llm",
+    "name": "vLLM",
+    "license": "Apache-2.0",
+    "url": "https://github.com/vllm-project/vllm",
+    "use": ["在专用算力上提供生成式模型推理", "Serve language models."],
+    "limit": [
+      "框架与模型权重分别核许可，压测并发和显存",
+      "Benchmark latency, memory and cost under load."
+    ],
+    "group": "F",
+    "items": ["F45"]
+  },
+  {
+    "key": "vec",
+    "name": "pgvector",
+    "license": "PostgreSQL",
+    "url": "https://github.com/pgvector/pgvector",
+    "use": ["在已有 PostgreSQL 内试点向量检索", "Retrieve similar vectors in PostgreSQL."],
+    "limit": ["用带权限过滤的真实查询验证召回率", "Apply access filters and evaluate recall."],
+    "group": "F",
+    "items": ["F43"]
+  },
+  {
+    "key": "git",
+    "name": "Gitea",
+    "license": "MIT",
+    "url": "https://github.com/go-gitea/gitea",
+    "use": ["托管代码并执行分支保护与评审", "Host repositories and code reviews."],
+    "limit": [
+      "连同附件、外部存储与身份配置一起备份",
+      "Check branch policies and backup restoration."
+    ],
+    "group": "G",
+    "items": ["E14", "G13", "G14", "G15", "G31", "G45", "I32"]
+  },
+  {
+    "key": "ci",
+    "name": "Jenkins",
+    "license": "MIT",
+    "url": "https://github.com/jenkinsci/jenkins",
+    "use": ["编排异构流水线与构建代理", "Automate build pipelines."],
+    "limit": [
+      "限制插件、隔离执行器和凭据，定期升级控制端",
+      "Isolate workers and minimize plugin privileges."
+    ],
+    "group": "G",
+    "items": ["G14", "G25", "G31"]
+  },
+  {
+    "key": "pw",
+    "name": "Playwright",
+    "license": "Apache-2.0",
+    "url": "https://github.com/microsoft/playwright",
+    "use": ["复现跨浏览器关键旅程", "Exercise critical browser journeys."],
+    "limit": ["控制不稳定测试和测试账号数据隔离", "Review flaky tests and sensitive traces."],
+    "group": "G",
+    "items": ["C32", "C33", "D32", "E42", "E45", "G21", "G23", "H11", "I13", "I21", "I33"]
+  },
+  {
+    "key": "pact",
+    "name": "Pact JS",
+    "license": "MIT",
+    "url": "https://github.com/pact-foundation/pact-js",
+    "use": ["用消费者样本验证服务契约", "Test API contracts across services."],
+    "limit": ["需提供方持续验证和版本协作", "Verify contracts against real provider versions."],
+    "group": "G",
+    "items": ["E22", "E35", "G21", "G23"]
+  },
+  {
+    "key": "perf",
+    "name": "Apache JMeter",
+    "license": "Apache-2.0",
+    "url": "https://github.com/apache/jmeter",
+    "use": ["在授权环境模拟协议流量和混合负载", "Model peak application traffic."],
+    "limit": [
+      "生成端需有余量，协议测试无法反映前端渲染",
+      "Calibrate workload and run in a controlled environment."
+    ],
+    "group": "G",
+    "items": ["E21", "G24", "H23"]
+  },
+  {
+    "key": "test",
+    "name": "Testcontainers for Java",
+    "license": "MIT",
+    "url": "https://github.com/testcontainers/testcontainers-java",
+    "use": ["用临时依赖做可重复集成测试", "Run integration tests with disposable dependencies."],
+    "limit": ["隔离容器执行权限，记录镜像摘要", "Bound resources and isolate test data."],
+    "group": "G",
+    "items": ["E23", "F11", "G21", "G22"]
+  },
+  {
+    "key": "cd",
+    "name": "Argo CD",
+    "license": "Apache-2.0",
+    "url": "https://github.com/argoproj/argo-cd",
+    "use": ["同步集群期望状态和审查漂移", "Reconcile deployment state from Git."],
+    "limit": ["先配置项目边界，紧急改动要回写配置", "Protect repository and cluster credentials."],
+    "group": "G",
+    "items": ["G33"]
+  },
+  {
+    "key": "roll",
+    "name": "Argo Rollouts",
+    "license": "Apache-2.0",
+    "url": "https://github.com/argoproj/argo-rollouts",
+    "use": ["按指标逐段放量或蓝绿切换", "Stage canary or blue-green deployments."],
+    "limit": [
+      "流量路由和观测系统需配套，低样本谨慎自动判定",
+      "Test pause criteria and rollback behavior."
+    ],
+    "group": "G",
+    "items": ["G34", "G35"]
+  },
+  {
+    "key": "flag",
+    "name": "Unleash",
+    "license": "AGPL-3.0 (community)",
+    "url": "https://github.com/Unleash/unleash",
+    "use": ["对指定人群控制功能开关", "Gate feature exposure."],
+    "limit": ["核对开源功能范围，为每个开关指定清理日期", "Assign flag owners and removal dates."],
+    "group": "G",
+    "items": ["E15", "E45", "E54", "F35", "G34", "G35", "H24", "H33", "I14", "I32"]
+  },
+  {
+    "key": "migrate",
+    "name": "Alembic",
+    "license": "MIT",
+    "url": "https://github.com/sqlalchemy/alembic",
+    "use": ["管理 SQLAlchemy 数据库迁移版本", "Version database migrations."],
+    "limit": [
+      "自动生成脚本需复核锁和数据回填，降级未必可逆",
+      "Test compatibility with older clients and live data volumes."
+    ],
+    "group": "G",
+    "items": ["F15", "G43"]
+  },
+  {
+    "key": "otel",
+    "name": "OpenTelemetry Collector",
+    "license": "Apache-2.0",
+    "url": "https://github.com/open-telemetry/opentelemetry-collector",
+    "use": ["统一采集、处理和转发遥测", "Collect and route telemetry."],
+    "limit": [
+      "需另配存储，按发行版核对组件和脱敏能力",
+      "Limit sensitive fields, cardinality and backlog."
+    ],
+    "group": "H",
+    "items": ["C44", "E15", "E44", "H13", "H15", "I12"]
+  },
+  {
+    "key": "prom",
+    "name": "Prometheus",
+    "license": "Apache-2.0",
+    "url": "https://github.com/prometheus/prometheus",
+    "use": ["记录时序指标并计算服务目标", "Monitor service and infrastructure metrics."],
+    "limit": ["避免用户标识等高基数标签，规划长期保存", "Budget for series count and retention."],
+    "group": "H",
+    "items": [
+      "A35",
+      "D13",
+      "D25",
+      "E24",
+      "E31",
+      "F45",
+      "G24",
+      "H12",
+      "H14",
+      "H21",
+      "H22",
+      "H23",
+      "I25"
+    ]
+  },
+  {
+    "key": "alert",
+    "name": "Alertmanager",
+    "license": "Apache-2.0",
+    "url": "https://github.com/prometheus/alertmanager",
+    "use": ["分组、抑制并路由告警", "Group and deliver alerts."],
+    "limit": ["另配轮班与升级通道，演练通知失败", "Test silence expiry and backup routing."],
+    "group": "H",
+    "items": ["C52", "H14", "H22", "H31"]
+  },
+  {
+    "key": "graf",
+    "name": "Grafana OSS",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/grafana/grafana",
+    "use": ["按业务旅程关联多数据源看板", "Visualize reliability and business signals."],
+    "limit": [
+      "区分 OSS 与企业功能，审查插件和数据源权限",
+      "Verify data source permissions and dashboard ownership."
+    ],
+    "group": "H",
+    "items": ["G14", "H12", "H15", "H21", "H33"]
+  },
+  {
+    "key": "jaeger",
+    "name": "Jaeger",
+    "license": "Apache-2.0",
+    "url": "https://github.com/jaegertracing/jaeger",
+    "use": ["按追踪标识定位跨服务延迟", "Trace requests through dependencies."],
+    "limit": [
+      "取样会漏掉罕见故障，核对敏感属性",
+      "Balance trace sampling and investigation needs."
+    ],
+    "group": "H",
+    "items": ["H13"]
+  },
+  {
+    "key": "black",
+    "name": "Blackbox Exporter",
+    "license": "Apache-2.0",
+    "url": "https://github.com/prometheus/blackbox_exporter",
+    "use": ["从指定区域验证自有服务可用性", "Probe availability from outside a service."],
+    "limit": [
+      "限制探测目标与调用方，单一地点不能代表所有用户",
+      "Choose meaningful endpoints and independent locations."
+    ],
+    "group": "H",
+    "items": ["D31", "H11"]
+  },
+  {
+    "key": "rest",
+    "name": "restic",
+    "license": "BSD-2-Clause",
+    "url": "https://github.com/restic/restic",
+    "use": ["给文件、配置和一致性导出做加密备份", "Back up files to separate storage."],
+    "limit": [
+      "另设隔离副本与密钥托管，运行中的数据库需一致性方案",
+      "Protect recovery credentials and restore samples."
+    ],
+    "group": "H",
+    "items": ["D45", "H42", "H43"]
+  },
+  {
+    "key": "pgback",
+    "name": "pgBackRest",
+    "license": "MIT",
+    "url": "https://github.com/pgbackrest/pgbackrest",
+    "use": ["管理 PostgreSQL 备份和归档恢复", "Archive and restore PostgreSQL."],
+    "limit": [
+      "检查 WAL 连续性，并演练指定时间点还原",
+      "Test point-in-time recovery and business totals."
+    ],
+    "group": "H",
+    "items": ["H42", "H43"]
+  },
+  {
+    "key": "vel",
+    "name": "Velero",
+    "license": "Apache-2.0",
+    "url": "https://github.com/velero-io/velero",
+    "use": ["保存和迁移 Kubernetes 对象及受支持卷", "Restore Kubernetes resources and volumes."],
+    "limit": ["快照依赖存储插件，单独验证应用一致性", "Check application consistency separately."],
+    "group": "H",
+    "items": ["H42"]
+  },
+  {
+    "key": "matomo",
+    "name": "Matomo",
+    "license": "GPL-3.0",
+    "url": "https://github.com/matomo-org/matomo",
+    "use": ["用自建分析实例比较开通和激活路径", "Measure product journeys."],
+    "limit": [
+      "先确认数据采集、同意与保留边界，商业插件另核对",
+      "Define consent and retention for the deployment."
+    ],
+    "group": "I",
+    "items": ["I11"]
+  },
+  {
+    "key": "lago",
+    "name": "Lago",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/getlago/lago",
+    "use": ["用测试租户模拟用量、阶梯定价与账单", "Meter usage and calculate bills."],
+    "limit": [
+      "独立核对应收、税费与实际收款，区分自建核心和商业功能",
+      "Reconcile events, entitlements and actual payments."
+    ],
+    "group": "I",
+    "items": ["I22", "I23", "I25"]
+  },
+  {
+    "key": "zammad",
+    "name": "Zammad",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/zammad/zammad",
+    "use": ["用分组队列与工单记录客服受理、升级和回访", "Track support queues and escalations."],
+    "limit": [
+      "客户附件、邮件接入和导出需设置权限与保留期限",
+      "Limit customer data and check response targets."
+    ],
+    "group": "I",
+    "items": ["I15", "I41", "I42", "I43", "I44", "I45"]
+  }
+]

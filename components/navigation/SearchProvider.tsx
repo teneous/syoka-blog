@@ -13,9 +13,12 @@ import {
 import { useRouter } from 'next/navigation'
 import { CornerDownLeft, Search, X } from 'lucide-react'
 import { useLanguage } from '@/components/common/useLanguage'
+import { matchesPostCopy, postCopy } from '@/components/blog/postCopy'
 
 interface SearchDoc {
   title: string
+  titleEn?: string
+  summaryEn?: string
   path: string
   date: string
   summary?: string
@@ -132,10 +135,8 @@ export default function SearchProvider({
     if (!q) return docs.slice(0, 8)
     return docs
       .filter((doc) => {
-        const inTitle = doc.title?.toLowerCase().includes(q)
-        const inSummary = doc.summary?.toLowerCase().includes(q)
         const inTags = doc.tags?.some((tag) => tag.toLowerCase().includes(q))
-        return inTitle || inSummary || inTags
+        return matchesPostCopy(doc, q) || inTags
       })
       .slice(0, 10)
   }, [docs, query])
@@ -268,7 +269,7 @@ export default function SearchProvider({
                                   : 'text-gray-700 dark:text-gray-300'
                               }`}
                             >
-                              {doc.title}
+                              {postCopy(doc, language).title}
                             </div>
                           </div>
                           <CornerDownLeft

@@ -7,6 +7,7 @@ import type { Blog } from 'contentlayer/generated'
 import { ArrowRight, Search, X } from 'lucide-react'
 import Link from '@/components/common/Link'
 import { useLanguage } from '@/components/common/useLanguage'
+import { matchesPostCopy, postCopy } from '@/components/blog/postCopy'
 
 interface PaginationProps {
   totalPages: number
@@ -31,6 +32,7 @@ const copy = {
     allTags: 'All',
     readMore: 'Read',
     interactive: 'Interactive',
+    handbook: 'Handbook',
     openDemo: 'Open demo',
     minRead: (m: number) => `${m} min read`,
     empty: 'No matching articles found.',
@@ -48,6 +50,7 @@ const copy = {
     allTags: '全部',
     readMore: '阅读全文',
     interactive: '交互图解',
+    handbook: '手册',
     openDemo: '打开演示',
     minRead: (m: number) => `约 ${m} 分钟`,
     empty: '没有找到匹配的文章，试试切换标签或清空关键词。',
@@ -156,8 +159,7 @@ export default function ListLayout({
         (post.tags || []).some((tag) => tag.toLowerCase() === selectedTag.toLowerCase())
       const matchesQuery =
         !query ||
-        post.title.toLowerCase().includes(query) ||
-        (post.summary || '').toLowerCase().includes(query) ||
+        matchesPostCopy(post, query) ||
         (post.tags || []).some((tag) => tag.toLowerCase().includes(query))
       return matchesTag && matchesQuery
     })
@@ -298,7 +300,9 @@ export default function ListLayout({
 
               <div className="divide-y divide-gray-100 dark:divide-white/[0.06]">
                 {yearPosts.map((post) => {
-                  const { slug, date, title, summary, tags } = post
+                  const { slug, date, tags } = post
+                  const { title, summary } = postCopy(post, language)
+                  const handbook = post.layout === 'PostHandbook'
                   const interactive = post.layout === 'PostInteractive'
                   const action = interactive ? t.openDemo : t.readMore
 
@@ -311,7 +315,11 @@ export default function ListLayout({
                         <time dateTime={date}>{formatShortDate(date)}</time>
                         <span>·</span>
                         <span>
-                          {interactive ? t.interactive : t.minRead(getReadingMinutes(post))}
+                          {handbook
+                            ? t.handbook
+                            : interactive
+                              ? t.interactive
+                              : t.minRead(getReadingMinutes(post))}
                         </span>
                       </div>
 

@@ -1,0 +1,194 @@
+[
+  {
+    "name": ["定方向", "Direction"],
+    "cells": [
+      {
+        "name": ["客户洞察", "Customer needs"],
+        "caption": ["看客户愿为什么付费", "What will people pay for?"],
+        "example": [
+          "客户说要一个新看板，先弄清他在哪一步损失了时间或订单。用试用记录和付费意愿决定要不要做。",
+          "A customer asks for a dashboard. Find out where they lose time or orders. Look at trial usage and willingness to pay before committing."
+        ],
+        "items": ["A12", "I11"]
+      },
+      {
+        "name": ["向上沟通", "Executive alignment"],
+        "caption": ["和管理层商定本季取舍", "What will we put on hold?"],
+        "example": [
+          "销售临时要加一个项目，讲清会推迟哪项已承诺的工作，让管理层在两个可执行的排期中选择。",
+          "Sales wants a project added this quarter. Show which commitment it displaces and offer leadership two schedules the team can actually deliver."
+        ],
+        "items": ["A13", "I34"]
+      },
+      {
+        "name": ["技术预研", "Feasibility"],
+        "caption": ["用小实验验证可行性", "Can a small test settle it?"],
+        "example": [
+          "计划用 AI 处理客服工单，先拿脱敏样例对比现有流程和模型方案，记录准确率、耗时及人工复核成本。",
+          "Before automating support, compare the existing workflow and an AI assistant on the same redacted tickets. Measure accuracy, time and human review costs."
+        ],
+        "items": ["A15", "F41", "F42"]
+      }
+    ]
+  },
+  {
+    "name": ["管预算", "Budget"],
+    "cells": [
+      {
+        "name": ["成本核算", "Unit costs"],
+        "caption": ["算清服务一位客户的成本", "What does one customer cost?"],
+        "example": [
+          "用同一月份的云资源和外部接口成本，除以活跃付费客户数。另列人力及未分摊成本，避免把部分成本当成完整成本。",
+          "Divide monthly cloud and external API spend by active paying customers that month. Show labour and unallocated costs separately so the scope is clear."
+        ],
+        "items": ["A31", "A33", "I23"]
+      },
+      {
+        "name": ["争取资源", "Making a case"],
+        "caption": ["说明追加投入能换来什么", "Why fund a second line?"],
+        "example": [
+          "申请增加一条备用线路，给出投入、能避免的停工损失和不增预算时的替代办法。约定何时核对成效。",
+          "When asking for a backup internet connection, compare its price with downtime it could prevent. Offer an alternative at the current budget and set a review date."
+        ],
+        "items": ["A31", "B25"]
+      },
+      {
+        "name": ["成本优化", "Cost control"],
+        "caption": ["查明云服务和 AI 费用为何上涨", "What drove the bill up?"],
+        "example": [
+          "先区分单价和用量的变化，再检查是否存在重复调用。用同一组请求验证优化后费用是否下降、质量是否达标。",
+          "Separate rate changes from usage growth. Check for duplicate calls, then replay the same requests to verify savings and quality."
+        ],
+        "items": ["A32", "A35", "F45"]
+      }
+    ]
+  },
+  {
+    "name": ["带团队", "Team"],
+    "cells": [
+      {
+        "name": ["用人决策", "Staffing"],
+        "caption": ["比较招聘、培养和外包", "Hire, train or outsource?"],
+        "example": [
+          "新项目缺数据工程师，把到岗时间、现有员工学习成本和外包后的交接成本放在一起比较。",
+          "A project needs a data engineer. Compare hiring lead time, time for a team member to learn the role and the handover effort of outsourcing."
+        ],
+        "items": ["A14", "A23"]
+      },
+      {
+        "name": ["辅导与授权", "Delegation"],
+        "caption": ["让替补能独立接手", "Who can take over?"],
+        "example": [
+          "让替补主导一次演练。只在约定边界内提供帮助，事后针对具体表现给反馈，约好下次独立完成的任务。",
+          "Let the backup lead a drill. Agree when to step in, give feedback on what happened and choose a task they can own next time."
+        ],
+        "items": ["A21", "A24", "A25"]
+      },
+      {
+        "name": ["技能评估", "Skill gaps"],
+        "caption": ["找出关键岗位的能力缺口", "Can the backup recover data?"],
+        "example": [
+          "支付系统只有一人能恢复。让替补在隔离环境独立完成恢复与核账，记录卡在哪一步。",
+          "Only one person knows how to recover payments. Ask a colleague to restore and reconcile records in isolation. Note exactly where they need help."
+        ],
+        "items": ["A25", "H31", "H43"]
+      }
+    ]
+  },
+  {
+    "name": ["建系统", "Systems"],
+    "cells": [
+      {
+        "name": ["方案取舍", "Build or buy"],
+        "caption": ["算清自研和采购的长期成本", "Which option costs less over time?"],
+        "example": [
+          "采购身份平台前，把许可、接入、运维、迁移和退出的费用都算进去，用相同周期和规模比较。",
+          "Compare an identity platform with an in-house service at the same scale over the same period. Include licences, integration, operations, migration and exit."
+        ],
+        "items": ["A14", "A34", "D11"]
+      },
+      {
+        "name": ["跨团队协作", "Coordination"],
+        "caption": ["约定谁能改数据、谁来纠错", "Who owns shared records?"],
+        "example": [
+          "订单、计费和客服共用客户资料时，约定谁能修改主数据、谁负责同步，以及出现差异由谁协调。",
+          "Orders, billing and support share customer data. Agree who can edit the source of truth, who propagates changes and who resolves discrepancies."
+        ],
+        "items": ["A22", "E11", "F32"]
+      },
+      {
+        "name": ["架构设计", "Architecture"],
+        "caption": ["沿一笔订单看清系统依赖", "Where is the first bottleneck?"],
+        "example": [
+          "沿着一笔订单画出访问路径、服务依赖和数据归属，指出最先遇到的容量限制以及扩容条件。",
+          "Trace an order through the network, services and data stores. Mark data ownership, the first capacity constraint and the threshold for expanding it."
+        ],
+        "items": ["B22", "E11", "F11"]
+      }
+    ]
+  },
+  {
+    "name": ["抓交付", "Delivery"],
+    "cells": [
+      {
+        "name": ["合同评估", "Contract review"],
+        "caption": ["估算客户定制的维护成本", "What does a custom build cost?"],
+        "example": [
+          "客户要求独立版本。除首期开发，还要估算每次升级、回归测试和安全修复的持续投入，再给商务报价依据。",
+          "A customer asks for a separate edition. Include upgrades, regression testing and security fixes in the quote alongside the initial build."
+        ],
+        "items": ["A44", "I31", "I32"]
+      },
+      {
+        "name": ["客户谈判", "Negotiation"],
+        "caption": ["谈清范围、交期与验收条件", "What fits the deadline?"],
+        "example": [
+          "只剩 4 人天，客户要求的范围预计需要 9 人天。给出缩小范围或调整交期的具体方案，由双方确认验收样例。",
+          "The customer wants nine days of work with four left. Offer a smaller scope or a new date and agree on examples that demonstrate acceptance."
+        ],
+        "items": ["I33", "I34", "G11"]
+      },
+      {
+        "name": ["质量管理", "Release safety"],
+        "caption": ["验证上线、回退和核账", "Can we roll back safely?"],
+        "example": [
+          "选一个关键流程做灰度演练。核对暂停条件、回退路径，以及回退后订单和账单是否一致。",
+          "Rehearse a canary release on a critical flow. Check pause criteria and the rollback path, then reconcile orders and invoices after reverting."
+        ],
+        "items": ["G23", "G34", "G35"]
+      }
+    ]
+  },
+  {
+    "name": ["控风险", "Risk"],
+    "cells": [
+      {
+        "name": ["损失评估", "Business impact"],
+        "caption": ["估算业务中断一小时的损失", "What does an outage cost?"],
+        "example": [
+          "和业务、财务一起区分延后成交、永久损失和补偿费用，再据此确定恢复次序。",
+          "Ask finance and operations to separate delayed sales, permanent losses and compensation during a one-hour outage. Use this to set the recovery order."
+        ],
+        "items": ["A11", "H41"]
+      },
+      {
+        "name": ["危机沟通", "Crisis comms"],
+        "caption": ["明确谁指挥、谁通知客户", "Who updates the customer?"],
+        "example": [
+          "主值班人失联时，由替补按约定接管。对外只说明已经确认的影响、临时办法和下次更新时间。",
+          "When the primary responder is unreachable, the backup takes command. Communicate verified impact, a workaround and the next update time."
+        ],
+        "items": ["H31", "H32", "H34"]
+      },
+      {
+        "name": ["安全与容灾", "Resilience"],
+        "caption": ["检查访问隔离与恢复能力", "Can we contain and recover?"],
+        "example": [
+          "分开验证两件事。访客设备能否触达管理区？隔离备份还原后，数据和恢复时间能否满足业务要求？",
+          "Test guest isolation from management systems. Separately, restore an isolated backup and check elapsed time and data gaps against business targets."
+        ],
+        "items": ["B32", "C12", "H43"]
+      }
+    ]
+  }
+]

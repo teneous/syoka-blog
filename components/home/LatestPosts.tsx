@@ -5,11 +5,13 @@ import { ArrowRight } from 'lucide-react'
 import Link from '@/components/common/Link'
 import { useLanguage } from '@/components/common/useLanguage'
 import { useReveal } from '@/components/common/useReveal'
+import { postCopy } from '@/components/blog/postCopy'
 
 export type LatestPost = {
   slug: string
   date: string
   title: string
+  titleEn?: string
   tags: string[]
   layout?: string
   readingTime?: { minutes?: number }
@@ -23,6 +25,7 @@ const copy = {
     allPosts: 'All posts →',
     locale: 'en-US',
     interactive: 'Interactive',
+    handbook: 'Handbook',
   },
   zh: {
     kicker: 'Writing',
@@ -31,6 +34,7 @@ const copy = {
     allPosts: '全部文章 →',
     locale: 'zh-CN',
     interactive: '交互图解',
+    handbook: '手册',
   },
 }
 
@@ -85,15 +89,19 @@ export default function LatestPosts({ posts }: { posts: LatestPost[] }) {
               </time>
               <div>
                 <h3 className="text-base leading-[1.65] font-medium text-gray-950 transition-all duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:text-violet-600 dark:text-gray-100 dark:group-hover:text-indigo-400">
-                  {post.title}
+                  {postCopy(post, language).title}
                 </h3>
                 <span className="mt-1.5 block font-mono text-xs text-gray-400 dark:text-gray-500">
-                  {post.layout === 'PostInteractive'
-                    ? t.interactive
-                    : post.readingTime?.minutes
-                      ? `${Math.max(1, Math.round(post.readingTime.minutes))} ${language === 'zh' ? '分钟' : 'min'}`
-                      : null}
-                  {(post.layout === 'PostInteractive' || post.readingTime?.minutes) &&
+                  {post.layout === 'PostHandbook'
+                    ? t.handbook
+                    : post.layout === 'PostInteractive'
+                      ? t.interactive
+                      : post.readingTime?.minutes
+                        ? `${Math.max(1, Math.round(post.readingTime.minutes))} ${language === 'zh' ? '分钟' : 'min'}`
+                        : null}
+                  {(post.layout === 'PostHandbook' ||
+                    post.layout === 'PostInteractive' ||
+                    post.readingTime?.minutes) &&
                   post.tags?.length
                     ? ' · '
                     : ''}

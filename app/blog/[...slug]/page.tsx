@@ -13,6 +13,8 @@ import { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 import { notFound } from 'next/navigation'
 import { components } from '@/components/mdx/MDXComponents'
+import { getInitialLanguage } from '@/app/getInitialLanguage'
+import { postCopy } from '@/components/blog/postCopy'
 
 const defaultLayout = 'PostLayout'
 const layouts = {
@@ -20,6 +22,7 @@ const layouts = {
   PostLayout,
   PostBanner,
   PostInteractive,
+  PostHandbook: PostInteractive,
 }
 
 export async function generateMetadata(props: {
@@ -37,6 +40,8 @@ export async function generateMetadata(props: {
     return
   }
 
+  const language = await getInitialLanguage()
+  const { title, summary } = postCopy(post, language)
   const publishedAt = new Date(post.date).toISOString()
   const modifiedAt = new Date(post.lastmod || post.date).toISOString()
   const authors = authorDetails.map((author) => author.name)
@@ -51,13 +56,13 @@ export async function generateMetadata(props: {
   })
 
   return {
-    title: post.title,
-    description: post.summary,
+    title,
+    description: summary,
     openGraph: {
-      title: post.title,
-      description: post.summary,
+      title,
+      description: summary,
       siteName: siteMetadata.title,
-      locale: 'en_US',
+      locale: post.titleEn && language === 'zh' ? 'zh_CN' : 'en_US',
       type: 'article',
       publishedTime: publishedAt,
       modifiedTime: modifiedAt,
@@ -67,8 +72,8 @@ export async function generateMetadata(props: {
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
-      description: post.summary,
+      title,
+      description: summary,
       images: imageList,
     },
   }
@@ -98,8 +103,9 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
     const authorResults = allAuthors.find((p) => p.slug === author)
     return coreContent(authorResults as Authors)
   })
-  const mainContent = coreContent(post)
-  const jsonLd = post.structuredData
+  const copy = postCopy(post, await getInitialLanguage())
+  const mainContent = { ...coreContent(post), ...copy }
+  const jsonLd = { ...post.structuredData, headline: copy.title, description: copy.summary }
   jsonLd['author'] = authorDetails.map((author) => {
     return {
       '@type': 'Person',

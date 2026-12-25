@@ -1,0 +1,320 @@
+{
+  "zones": [
+    [
+      [
+        ["10", "受管办公"],
+        "10.42.10.0/23",
+        "510",
+        "有线与企业 Wi-Fi 按设备身份准入。高风险岗位可再分区。"
+      ],
+      [
+        ["20", "访客与自带设备"],
+        "10.42.20.0/23",
+        "510",
+        "独立 SSID、租约和出口策略。访客之间还需无线客户端隔离。"
+      ],
+      [
+        ["30", "物联与会议"],
+        "10.42.30.0/25",
+        "126",
+        "会议屏、门禁按用途再细分，仅连指定控制端或更新源。"
+      ],
+      [
+        ["40", "打印区"],
+        "10.42.40.0/26",
+        "62",
+        "业务终端经打印服务提交作业，设备后台仅对管理路径开放。"
+      ],
+      [
+        ["50", "设备管理"],
+        "10.42.50.0/26",
+        "62",
+        "交换机、防火墙和 AP 的管理口，保留独立应急通路。"
+      ],
+      [["60", "运维入口"], "10.42.60.0/27", "30", "受控堡垒机与访问代理，独立记录管理会话。"],
+      [["70", "内部服务"], "10.42.70.0/26", "62", "内部 DNS、时间、打印、知识库等按服务分别授权。"],
+      [
+        ["池", "员工 VPN"],
+        "10.42.80.0/24",
+        "254",
+        "专用地址池，按组下发路由并在网关做授权，不依赖源 IP 识别人。"
+      ],
+      [
+        ["90", "待修复终端"],
+        "10.42.90.0/25",
+        "126",
+        "只到注册、更新和修复服务，通过检查后重新认证。"
+      ],
+      [
+        ["云", "生产应用"],
+        "10.80.20.0/24",
+        "按云商",
+        "业务入口另用 10.80.10.0/24，应用仅接收指定入口的流量。"
+      ],
+      [
+        ["云", "生产数据"],
+        "10.80.30.0/24",
+        "按云商",
+        "只接业务服务及经审批的独立运维路径，不给普通终端直达路由。"
+      ]
+    ],
+    [
+      [
+        ["10", "Managed office"],
+        "10.42.10.0/23",
+        "510",
+        "Authenticate wired and corporate wireless devices. Separate higher-risk roles where needed."
+      ],
+      [
+        ["20", "Guests and BYOD"],
+        "10.42.20.0/23",
+        "510",
+        "Separate SSID, leases and egress. Isolate wireless clients from each other."
+      ],
+      [
+        ["30", "Meeting rooms and IoT"],
+        "10.42.30.0/25",
+        "126",
+        "Limit appliances to their controllers and approved update services."
+      ],
+      [
+        ["40", "Printers"],
+        "10.42.40.0/26",
+        "62",
+        "Submit through a print service. Reserve administration for the management path."
+      ],
+      [
+        ["50", "Management"],
+        "10.42.50.0/26",
+        "62",
+        "Manage switches, firewalls and APs here. Keep a separate emergency path."
+      ],
+      [
+        ["60", "Admin access"],
+        "10.42.60.0/27",
+        "30",
+        "Use an audited gateway and log administrative sessions independently."
+      ],
+      [
+        ["70", "Internal services"],
+        "10.42.70.0/26",
+        "62",
+        "Authorize DNS, time, print and knowledge services individually."
+      ],
+      [
+        ["Pool", "Employee VPN"],
+        "10.42.80.0/24",
+        "254",
+        "Use a dedicated pool, group routes and identity-aware gateway permissions."
+      ],
+      [
+        ["90", "Remediation"],
+        "10.42.90.0/25",
+        "126",
+        "Allow enrolment, updates and remediation. Reauthenticate after checks."
+      ],
+      [
+        ["Cloud", "Production apps"],
+        "10.80.20.0/24",
+        "Varies",
+        "Only the designated ingress in 10.80.10.0/24 sends business traffic here."
+      ],
+      [
+        ["Cloud", "Production data"],
+        "10.80.30.0/24",
+        "Varies",
+        "Permit approved services and a separate administrative path. Exclude general endpoints."
+      ]
+    ]
+  ],
+  "flows": [
+    [
+      [
+        "访客",
+        "访客专用网关服务",
+        "DHCP、指定 DNS",
+        "允许",
+        "基础服务局部例外，不开放管理页或内部域。"
+      ],
+      [
+        "访客",
+        "本机以外的访客、组织内网和云私网",
+        "全部",
+        "拒绝",
+        "无线客户端隔离配合网关规则，含企业公网前缀的内部用途。"
+      ],
+      [
+        "访客",
+        "公网 Web",
+        "TCP 80/443，按需 UDP 443",
+        "允许",
+        "先排除内网及受限目标，单独限速和记录异常。"
+      ],
+      [
+        "受管办公",
+        "内部服务",
+        "指定 DNS、NTP、HTTPS",
+        "允许",
+        "按设备和身份授权，敏感应用二次校验。另配置本地 DHCP。"
+      ],
+      ["受管办公", "打印服务", "IPPS 631", "允许", "校验用户与打印队列，仅打印服务再访问设备。"],
+      [
+        "受管办公及普通 VPN",
+        "管理区、生产数据区",
+        "全部",
+        "拒绝",
+        "核对 IPv4、IPv6、对等连接与旁路网关。"
+      ],
+      [
+        "会议设备",
+        "厂商服务及指定解析与时间源",
+        "按业务清单",
+        "限放",
+        "按型号核定媒体端口和更新域，禁止任意横向访问。"
+      ],
+      [
+        "待修复终端",
+        "修复区服务",
+        "指定基础服务与 HTTPS",
+        "限放",
+        "通过检查后重新认证，拒绝访问业务网。"
+      ],
+      [
+        "远程研发组",
+        "代码服务",
+        "HTTPS 443",
+        "限放",
+        "身份、设备、项目权限及有效期均生效，网络只给必要目标。"
+      ],
+      [
+        "专用运维终端",
+        "堡垒机",
+        "HTTPS 443",
+        "限放",
+        "需 MFA、审批和受管设备，临时授权限定人和时段。"
+      ],
+      [
+        "堡垒机",
+        "指定管理目标",
+        "按主机指定 SSH 或 HTTPS",
+        "限放",
+        "独立运维身份和操作记录，限制文件传输与跳转范围。"
+      ],
+      [
+        "云负载均衡",
+        "应用安全组",
+        "TCP 8443 示例",
+        "限放",
+        "仅允许来自入口的业务与健康检查，不能绕开入口。"
+      ],
+      [
+        "应用安全组",
+        "数据库安全组",
+        "TCP 5432 示例",
+        "限放",
+        "仅订单服务到订单库，连接需数据库身份、加密和最小库表权限。"
+      ],
+      [
+        "其他未批准跨区流量",
+        "任意区域",
+        "全部",
+        "拒绝",
+        "默认拒绝并按策略留痕，定期复核放行和异常命中。"
+      ]
+    ],
+    [
+      [
+        "Guests",
+        "Guest gateway",
+        "DHCP, assigned DNS",
+        "Allow",
+        "Limit the exception to network services."
+      ],
+      [
+        "Guests",
+        "Other guests, internal and cloud networks",
+        "All",
+        "Deny",
+        "Combine wireless client isolation with gateway policy."
+      ],
+      [
+        "Guests",
+        "Public web",
+        "TCP 80/443, UDP 443 if needed",
+        "Allow",
+        "Exclude private and restricted destinations first."
+      ],
+      [
+        "Office devices",
+        "Internal services",
+        "Approved DNS, NTP, HTTPS",
+        "Allow",
+        "Check identity and device, with local DHCP separately."
+      ],
+      [
+        "Office devices",
+        "Print service",
+        "IPPS 631",
+        "Allow",
+        "Only the print service reaches printers."
+      ],
+      [
+        "Office and standard VPN",
+        "Management and production data",
+        "All",
+        "Deny",
+        "Check IPv4, IPv6, peers and alternate gateways."
+      ],
+      [
+        "Meeting devices",
+        "Approved vendors, DNS and time",
+        "As required",
+        "Limit",
+        "Validate media and update needs by model."
+      ],
+      [
+        "Remediation zone",
+        "Remediation services",
+        "Required network services, HTTPS",
+        "Limit",
+        "Reauthenticate before business access."
+      ],
+      [
+        "Remote engineers",
+        "Code service",
+        "HTTPS 443",
+        "Limit",
+        "Check identity, device, project rights and expiry."
+      ],
+      ["Admin devices", "Bastion", "HTTPS 443", "Limit", "Use MFA, approval and temporary grants."],
+      [
+        "Bastion",
+        "Approved targets",
+        "SSH or HTTPS per host",
+        "Limit",
+        "Use separate identities and session records."
+      ],
+      [
+        "Cloud load balancer",
+        "App group",
+        "TCP 8443 example",
+        "Limit",
+        "Restrict service traffic and health checks to the ingress."
+      ],
+      [
+        "App group",
+        "Database group",
+        "TCP 5432 example",
+        "Limit",
+        "Use database identity, encryption and scoped permissions."
+      ],
+      [
+        "Other unapproved flows",
+        "Any zone",
+        "All",
+        "Deny",
+        "Log and review denies and approved exceptions."
+      ]
+    ]
+  ]
+}

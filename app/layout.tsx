@@ -3,7 +3,7 @@ import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 
 import { Space_Grotesk } from 'next/font/google'
-import { cookies, headers } from 'next/headers'
+import { getInitialLanguage } from './getInitialLanguage'
 import siteMetadata from '@/data/siteMetadata'
 import { ThemeProviders } from './theme-providers'
 import { Metadata } from 'next'
@@ -12,7 +12,7 @@ import Header from '@/components/navigation/Header'
 import Footer from '@/components/navigation/Footer'
 import SearchProvider from '@/components/navigation/SearchProvider'
 import DevToolsDetector from '@/components/common/DevToolsDetector'
-import { LanguageProvider, type SiteLanguage } from '@/components/common/useLanguage'
+import { LanguageProvider } from '@/components/common/useLanguage'
 
 const space_grotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -58,18 +58,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: [siteMetadata.socialBanner],
   },
-}
-
-const getInitialLanguage = async (): Promise<SiteLanguage> => {
-  const cookieStore = await cookies()
-  const storedLanguage = cookieStore.get('syoka-studio-language')?.value
-
-  if (storedLanguage === 'zh' || storedLanguage === 'en') {
-    return storedLanguage
-  }
-
-  const headerStore = await headers()
-  return headerStore.get('x-syoka-default-language') === 'zh' ? 'zh' : 'en'
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

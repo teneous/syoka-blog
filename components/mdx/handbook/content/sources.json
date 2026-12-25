@@ -1,0 +1,341 @@
+[
+  {
+    "key": "CSF",
+    "name": ["NIST 网络安全框架 CSF 2.0", "NIST Cybersecurity Framework 2.0"],
+    "url": "https://www.nist.gov/cyberframework",
+    "domains": ["A1", "A2", "A4", "C5", "H4"]
+  },
+  {
+    "key": "CIS",
+    "name": ["CIS Controls v8.1", "CIS Controls v8.1"],
+    "url": "https://www.cisecurity.org/controls/v8-1",
+    "domains": ["A2", "B1", "C1", "C2", "C5"]
+  },
+  {
+    "key": "IG1",
+    "name": ["CIS 最基础实施组 IG1", "CIS Implementation Group 1"],
+    "url": "https://www.cisecurity.org/controls/implementation-groups/ig1",
+    "domains": ["A4", "B1", "C2"]
+  },
+  {
+    "key": "FIN",
+    "name": ["FinOps Foundation 成本分摊", "FinOps Foundation · Allocation"],
+    "url": "https://framework.finops.org/framework/capabilities/allocation/",
+    "domains": ["A3", "D1"]
+  },
+  {
+    "key": "OSS",
+    "name": ["OSI 开源定义", "Open Source Initiative · Open Source Definition"],
+    "url": "https://opensource.org/osd",
+    "domains": ["A3", "A4", "G3"]
+  },
+  {
+    "key": "WA",
+    "name": ["AWS Well-Architected 框架", "AWS Well-Architected Framework"],
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/workloads.html",
+    "domains": ["A1", "D1", "D2", "D4", "H2", "I1", "I3"]
+  },
+  {
+    "key": "CN",
+    "name": [
+      "中国《网络数据安全管理条例》",
+      "China · Regulations on Network Data Security Management (Chinese)"
+    ],
+    "url": "https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm",
+    "domains": ["A4", "C4"]
+  },
+  {
+    "key": "LAN",
+    "name": ["Cisco 园区有线与无线设计", "Cisco · Campus LAN and Wireless LAN Design"],
+    "url": "https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html",
+    "domains": ["B1", "B2"]
+  },
+  {
+    "key": "MEDIA",
+    "name": ["Microsoft Teams 网络准备", "Microsoft Teams · Prepare your network"],
+    "url": "https://learn.microsoft.com/en-us/microsoftteams/prepare-network",
+    "domains": ["B2"]
+  },
+  {
+    "key": "RFC",
+    "name": ["IETF RFC 1918 私有地址", "IETF RFC 1918 · Address Allocation for Private Internets"],
+    "url": "https://www.rfc-editor.org/rfc/rfc1918",
+    "domains": ["B3", "D1"]
+  },
+  {
+    "key": "VLAN",
+    "name": ["OPNsense VLAN 与链路聚合", "OPNsense · VLANs and link aggregation"],
+    "url": "https://docs.opnsense.org/manual/how-tos/vlan_and_lagg.html",
+    "domains": ["B2", "B3"]
+  },
+  {
+    "key": "FW",
+    "name": ["OPNsense 防火墙规则", "OPNsense · Firewall rules"],
+    "url": "https://docs.opnsense.org/manual/firewall.html",
+    "domains": ["B3", "C2", "G4"]
+  },
+  {
+    "key": "RAD",
+    "name": ["PacketFence 设备配置指南", "PacketFence · Network devices configuration"],
+    "url": "https://www.packetfence.org/doc/PacketFence_Network_Devices_Configuration_Guide.html",
+    "domains": ["B3"]
+  },
+  {
+    "key": "WG",
+    "name": ["WireGuard 设计说明", "WireGuard · Protocol and design"],
+    "url": "https://www.wireguard.com/",
+    "domains": ["B4"]
+  },
+  {
+    "key": "S2S",
+    "name": ["OPNsense 站点互联", "OPNsense · Site-to-site VPN"],
+    "url": "https://docs.opnsense.org/manual/how-tos/wireguard-s2s.html",
+    "domains": ["B4"]
+  },
+  {
+    "key": "IKE",
+    "name": ["strongSwan IPsec 入门", "strongSwan · IPsec introduction"],
+    "url": "https://docs.strongswan.org/docs/latest/howtos/introduction.html",
+    "domains": ["B4"]
+  },
+  {
+    "key": "VPN",
+    "name": ["OPNsense 远程访问实例", "OPNsense · Remote access"],
+    "url": "https://docs.opnsense.org/manual/how-tos/sslvpn_instance_roadwarrior.html",
+    "domains": ["B4"]
+  },
+  {
+    "key": "IAP",
+    "name": ["Pomerium Core", "Pomerium Core"],
+    "url": "https://www.pomerium.com/core",
+    "domains": ["B4", "C1"]
+  },
+  {
+    "key": "VPC",
+    "name": ["AWS VPC 安全组与网络 ACL", "AWS VPC · Security groups and network ACLs"],
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+    "domains": ["C2", "D1"]
+  },
+  {
+    "key": "NP",
+    "name": ["Kubernetes 网络策略", "Kubernetes · Network policies"],
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "domains": ["C2", "D2"]
+  },
+  {
+    "key": "ZT",
+    "name": ["NIST SP 800-207 零信任架构", "NIST SP 800-207 · Zero Trust Architecture"],
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "domains": ["B3", "B4", "C1"]
+  },
+  {
+    "key": "MFA",
+    "name": ["NIST SP 800-63B 身份认证", "NIST SP 800-63B · Authentication"],
+    "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+    "domains": ["C1", "B4"]
+  },
+  {
+    "key": "MAIL",
+    "name": ["GOV.UK 邮件安全部署", "GOV.UK · Email security"],
+    "url": "https://www.gov.uk/guidance/set-up-government-email-services-securely",
+    "domains": ["B1"]
+  },
+  {
+    "key": "SSDF",
+    "name": [
+      "NIST SP 800-218 安全软件开发",
+      "NIST SP 800-218 · Secure Software Development Framework"
+    ],
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+    "domains": ["C3", "G1", "G2", "G3"]
+  },
+  {
+    "key": "ASVS",
+    "name": ["OWASP ASVS", "OWASP Application Security Verification Standard"],
+    "url": "https://owasp.org/www-project-application-security-verification-standard/",
+    "domains": ["C3", "E2", "E4", "G2"]
+  },
+  {
+    "key": "API",
+    "name": ["OWASP API Security", "OWASP API Security"],
+    "url": "https://owasp.org/www-project-api-security/",
+    "domains": ["C3", "E2", "E3", "I2", "I4"]
+  },
+  {
+    "key": "SLSA",
+    "name": ["SLSA 软件供应链", "Supply-chain Levels for Software Artifacts"],
+    "url": "https://slsa.dev/",
+    "domains": ["C3", "G3"]
+  },
+  {
+    "key": "IR",
+    "name": ["NIST SP 800-61r3 事件响应", "NIST SP 800-61r3 · Incident response"],
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "domains": ["C5", "H3", "I4"]
+  },
+  {
+    "key": "PF",
+    "name": ["NIST 隐私框架", "NIST Privacy Framework"],
+    "url": "https://www.nist.gov/privacy-framework",
+    "domains": ["C4", "E5", "F3", "I1", "I4"]
+  },
+  {
+    "key": "C4",
+    "name": ["C4 架构图模型", "The C4 model for software architecture"],
+    "url": "https://c4model.com/",
+    "domains": ["A1", "E1", "D1"]
+  },
+  {
+    "key": "MS",
+    "name": ["Fowler 与 Lewis 的微服务文章", "Fowler and Lewis · Microservices"],
+    "url": "https://martinfowler.com/articles/microservices.html",
+    "domains": ["E1", "E2", "D3"]
+  },
+  {
+    "key": "OUT",
+    "name": ["Transactional Outbox 模式", "Transactional Outbox pattern"],
+    "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+    "domains": ["E2", "E3", "F1"]
+  },
+  {
+    "key": "WEB",
+    "name": ["Web Vitals", "Web Vitals"],
+    "url": "https://web.dev/articles/vitals",
+    "domains": ["E4", "G2", "I1"]
+  },
+  {
+    "key": "WCAG",
+    "name": ["W3C WCAG 2.2", "W3C · Web Content Accessibility Guidelines 2.2"],
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "domains": ["E4", "E5"]
+  },
+  {
+    "key": "PG",
+    "name": [
+      "PostgreSQL 连续归档与时间点恢复",
+      "PostgreSQL · Continuous archiving and point-in-time recovery"
+    ],
+    "url": "https://www.postgresql.org/docs/current/continuous-archiving.html",
+    "domains": ["F1", "H4"]
+  },
+  {
+    "key": "AI",
+    "name": ["NIST AI 风险管理框架", "NIST AI Risk Management Framework"],
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "domains": ["F4", "G1"]
+  },
+  {
+    "key": "LLM",
+    "name": ["OWASP 生成式 AI 风险", "OWASP · Generative AI security"],
+    "url": "https://genai.owasp.org/llm-top-10/",
+    "domains": ["F4", "C3"]
+  },
+  {
+    "key": "DORA",
+    "name": ["DORA 交付绩效指标", "DORA · Software delivery performance"],
+    "url": "https://dora.dev/guides/dora-metrics/",
+    "domains": ["G1", "G3"]
+  },
+  {
+    "key": "CAN",
+    "name": ["Google SRE 金丝雀发布", "Google SRE · Canary releases"],
+    "url": "https://sre.google/workbook/canarying-releases/",
+    "domains": ["G3", "G4"]
+  },
+  {
+    "key": "MIG",
+    "name": ["GitLab 无停机迁移指南", "GitLab · Zero-downtime migrations"],
+    "url": "https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/",
+    "domains": ["G4", "F1"]
+  },
+  {
+    "key": "OT",
+    "name": ["OpenTelemetry 信号", "OpenTelemetry · Signals"],
+    "url": "https://opentelemetry.io/docs/concepts/signals/",
+    "domains": ["H1", "D4"]
+  },
+  {
+    "key": "SRE",
+    "name": ["Google SRE 工作手册", "Google · The Site Reliability Workbook"],
+    "url": "https://sre.google/workbook/index/",
+    "domains": ["A2", "D3", "H1", "H2", "H3", "I4"]
+  },
+  {
+    "key": "DR",
+    "name": ["NIST SP 800-34r1 应急规划", "NIST SP 800-34r1 · Contingency planning"],
+    "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+    "domains": ["A1", "H4"]
+  },
+  {
+    "key": "BK",
+    "name": ["NIST SP 800-209 存储安全", "NIST SP 800-209 · Storage security"],
+    "url": "https://csrc.nist.gov/pubs/sp/800/209/final",
+    "domains": ["C4", "D2", "H4"]
+  },
+  {
+    "key": "BATCH",
+    "name": ["Airflow 任务设计实践", "Apache Airflow · Best practices"],
+    "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+    "domains": ["F2"]
+  },
+  {
+    "key": "CDC",
+    "name": ["Debezium 架构", "Debezium · Architecture"],
+    "url": "https://debezium.io/documentation/reference/stable/architecture.html",
+    "domains": ["F2"]
+  },
+  {
+    "key": "APP",
+    "name": ["OWASP MASVS", "OWASP Mobile Application Security Verification Standard"],
+    "url": "https://mas.owasp.org/MASVS/",
+    "domains": ["E5"]
+  },
+  {
+    "key": "SMB",
+    "name": ["NIST 小企业网络安全入门", "NIST · Small Business Quick-Start Guide"],
+    "url": "https://www.nist.gov/publications/nist-cybersecurity-framework-20-small-business-quick-start-guide",
+    "domains": ["A2", "A4", "B1", "C1"]
+  },
+  {
+    "key": "UNIT",
+    "name": ["FinOps 单位经济性", "FinOps · Unit economics"],
+    "url": "https://www.finops.org/framework/capabilities/unit-economics/",
+    "domains": ["A3", "I2", "I3", "F4"]
+  },
+  {
+    "key": "BUDGET",
+    "name": ["Google SRE 错误预算政策示例", "Google SRE · Example error budget policy"],
+    "url": "https://sre.google/workbook/error-budget-policy/",
+    "domains": ["H2", "G4", "H3"]
+  },
+  {
+    "key": "RESTORE",
+    "name": ["AWS 定期恢复与数据完整性验证", "AWS · Periodic recovery and integrity checks"],
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09-bp04.html",
+    "domains": ["H4", "F1"]
+  },
+  {
+    "key": "IP6",
+    "name": ["Microsoft Windows IPv6 注意事项", "Microsoft · IPv6 configuration in Windows"],
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/configure-ipv6-in-windows",
+    "domains": ["B3", "C2"]
+  },
+  {
+    "key": "ONBOARD",
+    "name": ["AWS SaaS 租户开通", "AWS · SaaS tenant onboarding"],
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-onboarding.html",
+    "domains": ["I1", "I3"]
+  },
+  {
+    "key": "ENT",
+    "name": ["Stripe 产品与权益映射", "Stripe · Product entitlements"],
+    "url": "https://docs.stripe.com/billing/entitlements",
+    "domains": ["I2"]
+  },
+  {
+    "key": "METER",
+    "name": ["Stripe 用量计量与事件去重", "Stripe · Usage metering and event deduplication"],
+    "url": "https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage-api",
+    "domains": ["I2", "E2"]
+  }
+]

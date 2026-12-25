@@ -1,0 +1,2028 @@
+[
+  {
+    "id": "R1",
+    "name": ["首轮 12 项", "The first 12 checks"],
+    "intro": [
+      "会前准备证据，会上只判断风险、责任和下一步。以下按已有付费业务的软件企业排序。",
+      "Bring evidence to a one-hour review. This example assumes a software company with paying customers."
+    ],
+    "steps": [
+      [
+        [
+          "会前准备",
+          "请业务、研发、运维与财务各带一份实际记录。选一条从用户使用到结算的关键旅程，核对负责人与替补。没有收费业务时，用 F33 替换 I23，核对关键业务指标。"
+        ],
+        ["前 10 分钟", "确认核心业务与责任范围。若已发生中断、越权或资金差错，立即转入应急处置。"],
+        [
+          "中间 35 分钟",
+          "按首轮清单检查现成证据，缺证据标记待核验。恢复与撤权需要另约受控演练，会上不操作生产环境。"
+        ],
+        [
+          "最后 15 分钟",
+          "确定优先处置的三件事，分别写下责任人、临时措施、期限和复测人。首周另核对 B32、C41、G41、H31，不等例会才处置重大问题。"
+        ]
+      ],
+      [
+        [
+          "Beforehand",
+          "Bring records from product, engineering, operations and finance. Trace one journey from use to settlement. If the product is free, substitute F33 for I23."
+        ],
+        [
+          "First 10 minutes",
+          "Confirm the critical journey and its owners. Escalate any active outage, unauthorized access or billing discrepancy immediately."
+        ],
+        [
+          "Next 35 minutes",
+          "Review the available evidence. Mark unknowns as unreviewed. Schedule isolated restoration and account revocation drills separately."
+        ],
+        [
+          "Final 15 minutes",
+          "Select three actions and name an owner, a temporary measure, a deadline and a reviewer for each. Also check B32, C41, G41 and H31 in week one."
+        ]
+      ]
+    ],
+    "items": ["A11", "A21", "A13", "A31", "A44", "I23", "C11", "C12", "C21", "B43", "G35", "H43"],
+    "tools": [],
+    "refs": ["SMB", "IG1", "UNIT", "RESTORE"]
+  },
+  {
+    "id": "R2",
+    "name": ["第 1 至 30 天，摸清现状", "Days 1–30 · Map the business"],
+    "intro": [
+      "交付一张关键业务依赖图和一张风险清单。",
+      "Produce a dependency map and a ranked list of risks."
+    ],
+    "steps": [
+      [
+        [
+          "第 1 周",
+          "和 CEO 确认优先级、风险容忍度和支出授权。核对 12 项，另抽查访客隔离、敏感数据去向、高风险变更和实际值班安排。"
+        ],
+        [
+          "第 2 周",
+          "列出业务、账号、设备、域名、外部入口、敏感数据和备份清单。对照在岗人员与服务目录，补足责任人及替补，优先处置未授权暴露。"
+        ],
+        [
+          "第 3 至 4 周",
+          "用一笔订单核对权益、交付和收款。在隔离环境演练还原与离职撤权，给影响最大的五项风险指定负责人、补偿措施和复测日。"
+        ]
+      ],
+      [
+        [
+          "Week one",
+          "Agree priorities, risk tolerance and spending authority with the CEO. Review the first 12 checks and sample guest isolation, sensitive data, changes and on-call coverage."
+        ],
+        [
+          "Week two",
+          "Inventory accounts, equipment, domains, public endpoints, sensitive data and backups. Assign owners and backups. Address unauthorized exposure first."
+        ],
+        [
+          "Weeks three and four",
+          "Reconcile an order, test restoration and revoke a test account. Agree mitigation, ownership and a retest date for the five largest risks."
+        ]
+      ]
+    ],
+    "items": [
+      "A11",
+      "A21",
+      "A41",
+      "B11",
+      "B32",
+      "C11",
+      "C21",
+      "C41",
+      "G41",
+      "H31",
+      "H41",
+      "H43",
+      "I23"
+    ],
+    "tools": [],
+    "refs": ["CSF", "DR"]
+  },
+  {
+    "id": "R3",
+    "name": ["第 31 至 60 天，验证关键控制", "Days 31–60 · Test the controls"],
+    "intro": [
+      "交付一套可重复的发布、访问和应急流程。",
+      "Work toward repeatable releases, access changes and incident response."
+    ],
+    "steps": [
+      [
+        [
+          "办公与权限",
+          "先试一个办公区域和一个内部应用，验证设备注册、访客隔离、按应用访问、限时提权和离职回收。为例外设到期日。"
+        ],
+        [
+          "研发与运维",
+          "选择一个高频发布服务，接入制品识别、关键路径测试、灰度、值班和回退。演练一次失败变更并留下时间线。"
+        ],
+        [
+          "阶段评审",
+          "用允许与拒绝样例、一次回退和一次恢复数据核对结果作为推广条件。达不到目标则收缩范围，先修失败原因。"
+        ],
+        [
+          "客户交付",
+          "抽一个客户从报价走到验收，核对定制开发维护成本、版本升级和支持分流，复测一次超额用量与退款。"
+        ]
+      ],
+      [
+        [
+          "Office and access",
+          "Pilot one area and one application. Check enrolment, guest isolation, temporary elevation and departures. Time-limit exceptions."
+        ],
+        [
+          "Engineering and operations",
+          "Take a frequently deployed service through artifact verification, automated checks, a canary and rollback. Record a failed-change drill."
+        ],
+        [
+          "Review",
+          "Require passing allow and deny examples, rollback and data reconciliation before expanding the pilot."
+        ],
+        [
+          "Customer delivery",
+          "Trace a custom quote through acceptance. Review support and upgrade costs. Retest overage and refund handling."
+        ]
+      ]
+    ],
+    "items": ["B32", "B41", "B43", "C12", "C31", "G41", "G35", "H14", "H31", "I24", "I32", "I41"],
+    "tools": [],
+    "refs": ["ZT", "SSDF", "CAN"]
+  },
+  {
+    "id": "R4",
+    "name": ["第 61 至 90 天，定投资顺序", "Days 61–90 · Prioritize investment"],
+    "intro": [
+      "把风险、改进收益和团队承载能力写入下季路线图。",
+      "Compare risk, expected returns and the people available to do the work."
+    ],
+    "steps": [
+      [
+        [
+          "稳定性与效率",
+          "为核心旅程设服务目标和预算，回看交付等待、失败与返工，选择一处高频瓶颈改善并跟踪副作用。"
+        ],
+        [
+          "成本与人才",
+          "把账单归到服务和业务单位，明确外包、采购、平台和招聘取舍。安排替补独立完成一次发布、值班和恢复。"
+        ],
+        [
+          "季度决策",
+          "将候选投资写成问题、基线、业务收益、全成本、负责人、里程碑和退出条件。向管理层明确请求预算、风险接受或停止投入。"
+        ]
+      ],
+      [
+        [
+          "Reliability and delivery",
+          "Use recovery results, incidents and release lead time to choose a bottleneck with a measurable outcome."
+        ],
+        [
+          "People and cost",
+          "Compare service costs to demand and identify critical roles that lack independent cover."
+        ],
+        [
+          "Quarterly plan",
+          "Agree which work to fund, delay or stop. Name the owner, success metric and review date for each decision."
+        ]
+      ]
+    ],
+    "items": ["A13", "A32", "D43", "G14", "H21", "H42", "H44", "I14", "I25"],
+    "tools": [],
+    "refs": ["DORA", "FIN", "SRE"]
+  },
+  {
+    "id": "R5",
+    "name": ["职责、会议与指标", "Ownership and review cadence"],
+    "intro": [
+      "小公司可以一人兼任多个角色，高风险复核尽量与执行分开。",
+      "A small team can share roles. Keep independent review for high-impact decisions."
+    ],
+    "steps": [
+      [
+        [
+          "谁拍板",
+          "技术负责人 主导技术方向、跨团队边界和投入建议。业务负责人确认损失容忍与客户承诺。重大剩余风险按授权上报管理层，法务负责判断适用义务。"
+        ],
+        [
+          "岗位兼任",
+          "示例分工为 技术负责人 管方向、风险升级和预算，技术骨干兼运维与安全协调，研发负责人管质量与应用授权，行政或 IT 对接托管商，业务负责人确认客户结果。核心服务始终明确第二位可接手的人。"
+        ],
+        [
+          "谁执行",
+          "每项明确一位最终负责者 A、执行者 R、要征询的人员 C 和要知会的人员 I。例为生产迁移，A 是服务负责人，R 是数据库工程师，C 为业务与安全，I 为值班与客服。"
+        ],
+        [
+          "每周",
+          "查异常交易、重大事件、未来高风险变更、无人处理的告警和超期修复。以工单号、剩余风险和下一动作结束讨论。"
+        ],
+        [
+          "每月",
+          "复核用户成功率、交付时长、失败率、恢复时间、关键漏洞处置、云成本与人员负荷。指标按产品、地区、客户层分解，避免平均数掩盖尾部。"
+        ],
+        [
+          "每季度",
+          "复审路线图、预算、招聘、供应商、技术债、演练和风险接受。决策记录写明替代方案、放弃了什么以及下次复审日期。"
+        ]
+      ],
+      [
+        ["Decisions", "Clarify who can commit scope, accept risk, stop a release or spend money."],
+        [
+          "Shared roles",
+          "Name a primary and backup even when several functions sit with one person."
+        ],
+        ["Execution", "Agree on an owner, evidence and due date for each action."],
+        ["Weekly", "Review delivery risks, incidents and changes that need intervention."],
+        ["Monthly", "Compare product results, spending, service health and staffing risks."],
+        ["Quarterly", "Revisit priorities, risk tolerance and investment."]
+      ]
+    ],
+    "items": ["A21", "A24", "A32", "G14", "H21"],
+    "tools": [],
+    "refs": ["CSF", "DORA", "FIN"]
+  },
+  {
+    "id": "R6",
+    "name": ["怎么裁剪与自评", "How to adapt the checklist"],
+    "intro": [
+      "面向有办公室、云上应用和数据业务的软件企业。公司规模、业务风险和行业要求会改变优先次序。",
+      "This model assumes an office, hosted software and customer data. Adjust priorities to your actual risks."
+    ],
+    "steps": [
+      [
+        [
+          "优先级",
+          "P0 为涉及该场景时优先核验的基本控制。P1 为常规建设。P2 为出现容量、协作或监管需求后再评估。客户合同、监管要求与实际事故可覆盖这个示范顺序。"
+        ],
+        [
+          "证据状态",
+          "待核验表示尚未确认。缺失表示没有措施。部分落实表示有措施但覆盖或演练不足。已验证须有责任人、可追溯证据及复核时间。不适用须记录理由与复核人。"
+        ],
+        [
+          "小团队",
+          "优先用现有身份源、受管设备、受控入口、模块化单体、托管数据库、可回退部署与可恢复备份。把有限值班精力留给业务差异化和高影响风险。"
+        ],
+        [
+          "多团队或多地",
+          "当交接等待、重复环境、跨站点断线和权限例外持续增长时，再投入专门网络规划、平台自助、服务目录和统一观测。按服务或站点逐批迁移。"
+        ],
+        [
+          "行业加项",
+          "金融支付加清结算、反欺诈和双人复核。医疗加敏感记录访问与持续可用。工业加 IT 与 OT 边界及安全停机。跨境业务加数据地域、委托处理和出境审查。让行业与法务负责人确定适用范围。"
+        ],
+        [
+          "复核旧记录",
+          "适用范围、证据或验收标准变化后，保留历史记录并重新核验。自评时选过状态，不代表已经通过验证。"
+        ]
+      ],
+      [
+        [
+          "Priority",
+          "P0 means review first where applicable. P1 covers routine improvements. P2 is triggered by scale, coordination or sector needs. Active incidents and commitments take precedence."
+        ],
+        [
+          "Ratings",
+          "Unreviewed means no conclusion. Missing means no control. Partial means incomplete coverage or testing. Verified needs an owner, evidence and a review date. Record a reason and reviewer for N/A."
+        ],
+        [
+          "Small teams",
+          "Start with existing identity, managed devices, controlled access, a modular application, managed data, reversible deployments and proven recovery."
+        ],
+        [
+          "Multiple teams or locations",
+          "Consider shared platforms and network planning when handoffs, exceptions or duplicated work accumulate. Migrate one site or service at a time."
+        ],
+        [
+          "Industry needs",
+          "Review settlement in payments, sensitive records in healthcare, safe shutdown in industrial settings and data location across regions. Let qualified owners confirm obligations."
+        ],
+        [
+          "Reassessment",
+          "Keep historical evidence and retest when scope or criteria change. A completed rating does not guarantee verification."
+        ]
+      ]
+    ],
+    "items": ["A12", "A14", "A42", "D21", "F41", "I23", "I41"],
+    "tools": [],
+    "refs": ["IG1", "WA", "OSS"]
+  },
+  {
+    "id": "N1",
+    "name": ["一条访问请求经过哪里", "Trace an access request"],
+    "intro": [
+      "先画出流量经过的设备和执行策略的位置。",
+      "Map devices, trust boundaries and policy decisions for each path."
+    ],
+    "steps": [
+      [
+        [
+          "办公室",
+          "受管终端或访客 → 交换机端口或无线 SSID → 对应 VLAN → 三层策略网关 → 核准服务或出口。若核心交换机负责路由，跨区控制也要放在那里，或明确引流到防火墙。"
+        ],
+        [
+          "远程与运维",
+          "远程员工 → 身份代理或 VPN 网关 → 指定应用。管理人员另走受管运维终端 → 临时授权 → 堡垒机 → 指定目标。访客与生产管理面没有直达路径。"
+        ],
+        [
+          "云上生产",
+          "公网请求 → 抗流量攻击服务及 Web 防护 → 负载均衡 → 私网应用 → 私网数据库。对每一跳检验来源、协议和业务身份，明确健康检查与出站路径。"
+        ],
+        [
+          "三种隔离",
+          "VLAN 区分二层广播域。子网定义三层地址边界。跨区通行由实际路径上的 ACL、防火墙或安全组控制。同一二层内的横向通信要靠客户端隔离、端口隔离或主机策略。"
+        ],
+        [
+          "云端差异",
+          "以 AWS 为例，安全组在关联资源的网络接口上有状态放行，网络 ACL 在子网边界无状态处理并需考虑回程。其他云逐项核对。集群 NetworkPolicy 依赖支持的网络插件，策略可叠加。"
+        ]
+      ],
+      [
+        [
+          "Office",
+          "A device joins a wired port or SSID, enters its VLAN and reaches a routed policy gateway. Place cross-zone controls where routing actually occurs."
+        ],
+        [
+          "Remote work and administration",
+          "Staff reach approved apps through a proxy or VPN. Administrators use a managed device, temporary access and an audited gateway. Keep guests separate."
+        ],
+        [
+          "Production",
+          "Trace internet ingress through protection and load balancing to the private application and database. Check the policy at every hop."
+        ],
+        [
+          "Layers",
+          "Use distinct network zones, service permissions and application authorization. Verify each independently."
+        ],
+        [
+          "Cloud networks",
+          "Review the provider’s routing, security group and subnet ACL semantics, including return traffic. Test actual workload policies."
+        ]
+      ]
+    ],
+    "items": ["B31", "B32", "B35", "C22"],
+    "tools": [],
+    "refs": ["VLAN", "FW", "VPC", "NP"]
+  },
+  {
+    "id": "N2",
+    "name": ["办公网容量测算", "Office network calculator"],
+    "intro": [
+      "以 100 人同一办公室为例。人数、工位、覆盖和业务负载是独立假设，实际采购要用现场测量复核。",
+      "A 100-person office is the starting example. Treat headcount, desks, coverage and traffic as independent inputs. Validate equipment against site measurements."
+    ],
+    "steps": [
+      [
+        [
+          "并发与无线",
+          "100 人按忙时活跃 80% 计，80 人共用 120 台无线终端。假设实测每个 AP 可服务 25 台，密度下限为 5 台。现场覆盖假设至少 6 台，先取 6 台，再按会议室与空口负载复核。"
+        ],
+        [
+          "端口与交换机",
+          "60 个有线工位加 6 个 AP、8 台其他 PoE 设备、4 台其他设备，共 78 口。预留 20% 后向上取整为 94 口。每台 48 个可用接入口，至少 2 台。若有整机冗余或楼层隔离要求，需另算。"
+        ],
+        [
+          "PoE 预算",
+          "按交换机侧功率，6 × 25 W ＋ 8 × 12 W ＝ 246 W。增加 20% 后向上取整为 296 W，仍需逐台核实端口等级、供电集中度与单电源失效情形。"
+        ],
+        [
+          "交换容量",
+          "示例机型为 48 个 1G 接入口加 4 个 10G 独立上联口。全端口单向速率和为 88 Gb/s，按双向计数为 176 Gb/s。最短帧按 64 + 8 + 12 字节占线，理论转发需求约 131 Mpps。核对规格口径、共享端口与实际包长。"
+        ],
+        [
+          "上联超订",
+          "实际只接 2 × 10G 时，名义接入与上联速率比为 48 ÷ 20 = 2.4∶1。断一条变为 4.8∶1。链路聚合通常按流分配，一条流未必能用满两条链路。多千兆 AP 需重算接入口速率和布线。"
+        ],
+        [
+          "互联网出口",
+          "20 人视频按每人下行 4、上行 3 Mb/s，60 人普通办公按每人 0.8、0.25 Mb/s，后台另计 40、20 Mb/s。忙时下行 168、上行 95 Mb/s。目标利用率 70%，分别至少 240、136 Mb/s。"
+        ],
+        [
+          "如何选型",
+          "本例 500/100 Mb/s 线路的上行比目标少 36 Mb/s。核对运营商保证速率、网关实测吞吐与并发会话，备用链路按核心降级负载重算。内网文件同步另核对上联容量。"
+        ],
+        [
+          "扩至 200 人",
+          "测算参数可切换至 200 人示例。若业务与设备数量成比例翻倍，覆盖下限另设 12 个 AP，目标下行 480、上行 272 Mb/s，188 个接入口，至少 4 台交换机，供电预算至少 591 W。"
+        ]
+      ],
+      [
+        [
+          "Wireless demand",
+          "At 80% activity, 80 people use 120 wireless devices. At 25 devices per AP, density calls for five. The assumed floor survey calls for six, so start with six and check busy rooms."
+        ],
+        [
+          "Ports and switches",
+          "60 desks, six APs, eight other powered devices and four more devices use 78 ports. With 20% headroom that becomes 94 ports, or at least two 48-port switches before floor and redundancy constraints."
+        ],
+        [
+          "PoE budget",
+          "Six APs at 25 W plus eight devices at 12 W total 246 W. With 20% headroom, round up to 296 W. Check each switch and power failure scenario."
+        ],
+        [
+          "Switching fabric",
+          "For 48 independent 1G ports and four 10G uplinks the one-way sum is 88 Gb/s, or 176 Gb/s counting both directions. At 64 + 8 + 12 bytes on the wire, the theoretical rate is about 131 Mpps. Check vendor conventions."
+        ],
+        [
+          "Uplinks",
+          "Two active 10G uplinks give 48 ÷ 20 or 2.4 to 1. Losing one doubles this to 4.8 to 1. A single flow may stay on one link."
+        ],
+        [
+          "Internet circuit",
+          "20 video users at 4/3 Mb/s, 60 office users at 0.8/0.25 and 40/20 background traffic need 168/95 Mb/s. At 70% utilization the requirement is 240/136 Mb/s."
+        ],
+        [
+          "Selection",
+          "A 500/100 line is 36 Mb/s short upstream. Check effective firewall throughput, concurrent sessions, degraded backup service and internal file traffic."
+        ],
+        [
+          "At 200 people",
+          "With traffic and devices doubled and a survey minimum of 12 APs, plan for 480/272 Mb/s, 188 ports, at least four switches and 591 W."
+        ]
+      ]
+    ],
+    "items": ["B21", "B22", "B23", "B24", "B25"],
+    "tools": [],
+    "refs": ["LAN", "MEDIA", "VLAN"]
+  },
+  {
+    "id": "N3",
+    "name": ["子网与地址管理", "Subnets and address planning"],
+    "intro": [
+      "站点预留 10.42.0.0/16，云上另用 10.80.0.0/16。示例前缀不可直接套用。",
+      "An example address plan for one office, remote employees and a cloud environment."
+    ],
+    "steps": [
+      [
+        [
+          "先算设备",
+          "按区汇总峰值租约、静态设备、网关、冗余地址、访客更替与增长。传统 IPv4 广播子网可用数按 2 的主机位次方减 2 估算，实际池再扣除保留地址。云商保留及点对点链路另算。"
+        ],
+        [
+          "落表与校验",
+          "将前缀、站点、VLAN、网关、租约池、负责人和路由汇入 NetBox。先比对家庭、合作方、云与分支地址冲突。IPv6 单独规划前缀、路由通告、DNS、必要 ICMPv6 与访问策略。"
+        ]
+      ],
+      [
+        [
+          "Count devices",
+          "Size each zone for peak devices, lease overlap, infrastructure and growth. Host figures use conventional IPv4 subnet counts. Provider reservations vary."
+        ],
+        [
+          "Record and verify",
+          "Check overlap with branch, cloud and VPN routes. Record gateways, lease ranges, ownership and IPv6 policy. The VLAN and prefix numbers below are illustrative."
+        ]
+      ]
+    ],
+    "items": ["B31", "B34", "D14"],
+    "tools": [],
+    "refs": ["RFC", "VLAN"]
+  },
+  {
+    "id": "N4",
+    "name": ["跨区访问白名单", "Cross-zone access policy"],
+    "intro": [
+      "按连接发起方向描述的策略意图。只列关键路径，需要补齐本地基础服务、回程、应急与高可用流量。",
+      "Review a sample allowlist with the teams responsible for each service."
+    ],
+    "steps": [
+      [
+        [
+          "规则顺序",
+          "先建管理保底路径和配置快照，再放行指定基础服务及必要业务，最后执行默认拒绝。按具体产品核对顺序、叠加规则和连接状态。只改规则可能不会终止已有连接。"
+        ],
+        [
+          "审查台账",
+          "每条记录包含源区与身份、目标服务、端口、方向、用途、负责人、批准人、到期日、日志位置、允许与拒绝测试，以及回退条件。"
+        ]
+      ],
+      [
+        [
+          "Ordering",
+          "Identify basic services first, then restrict private destinations before permitting general web access. Apply the actual platform’s ordering and state rules."
+        ],
+        [
+          "Review",
+          "For every exception record source, destination, protocol, business purpose, owner, expiry and test results. Validate both allowed and blocked paths."
+        ]
+      ]
+    ],
+    "items": ["B32", "B35", "C22", "G42"],
+    "tools": [],
+    "refs": ["FW", "VPC", "NP"]
+  },
+  {
+    "id": "N5",
+    "name": ["远程员工与站点 VPN", "Remote staff and site VPNs"],
+    "intro": [
+      "从实际要访问的资源倒推接入方式。",
+      "Choose the access path based on what the user or site needs to reach."
+    ],
+    "steps": [
+      [
+        [
+          "只访问 Web",
+          "以一个知识库为试点。身份源接入 Keycloak 或既有 IdP，Pomerium 按用户组代理到应用。源站只信任代理路径，应用仍检查文档权限。测未授权人、已撤权会话及源站旁路。"
+        ],
+        [
+          "员工需要私网协议",
+          "用 OPNsense 加 OpenVPN 社区版试验专用地址池。配置每设备独立证书和可验证的二次认证，按组限制路由、解析域与网关策略。只发给受管试点设备，先验证撤权与丢失处置。"
+        ],
+        [
+          "分支连接云端",
+          "两端网关分别登记站点身份与不重叠前缀。例为分支 10.43.10.0/24 仅访问云中 10.80.20.15 的 HTTPS。用 WireGuard 限制对等前缀或用 strongSwan 对接 IKEv2，再用防火墙限制具体端口，双端核对回程。"
+        ],
+        [
+          "身份和路由分开",
+          "WireGuard 工具提供对等端隧道。密钥签发回收、用户 MFA、设备合规、离职联动和审计另设控制。路由到达也不代表应用允许，管理面独立授权。"
+        ],
+        [
+          "全隧道或分流",
+          "全隧道集中出口，需承担远程用户互联网流量和故障影响。分流只接管指定目标，需防内部域外泄和非预期转发。两种方案都验证 IPv6、MTU、移动切网、连接保活及隧道意外断开。"
+        ]
+      ],
+      [
+        [
+          "Web access",
+          "Try a knowledge base behind Pomerium using Keycloak or your existing identity provider. Keep document authorization in the application. Check revocation and access boundaries."
+        ],
+        [
+          "Private protocols",
+          "Pilot OpenVPN Community with OPNsense on managed devices. Use distinct device certificates, a second factor and group-specific routes and DNS. Rehearse device loss."
+        ],
+        [
+          "Branch to cloud",
+          "Use non-overlapping site prefixes. In this example 10.43.10.0/24 reaches only HTTPS on 10.80.20.15. Evaluate WireGuard or strongSwan with explicit firewall policy and return routes."
+        ],
+        [
+          "Identity and routing",
+          "Manage key lifecycle, user authentication, device compliance, departures and audit separately from tunnel connectivity."
+        ],
+        [
+          "Full or split tunnel",
+          "Size full-tunnel internet egress or specify the destinations for split routing. Check DNS, IPv6, MTU, network switches and unexpected disconnects."
+        ]
+      ]
+    ],
+    "items": ["B41", "B42", "B43", "B45", "C12"],
+    "tools": [],
+    "refs": ["ZT", "IAP", "VPN", "WG", "S2S", "IKE"]
+  },
+  {
+    "id": "N6",
+    "name": ["小范围上线与验收", "Pilot and acceptance tests"],
+    "intro": [
+      "先试一个楼层和一组远程人员，在授权的测试环境验证。",
+      "Start with a limited area and a documented recovery path."
+    ],
+    "steps": [
+      [
+        [
+          "准备",
+          "导出现有拓扑和配置，留存可用旧版本与独立管理通道。明确负责人、窗口、影响和恢复步骤。先收集完整业务周期的上下行分位、丢弃、重传、终端数与地址租约。"
+        ],
+        [
+          "试点",
+          "先配置网关子接口、地址服务和必要访问规则，再切试点交换机端口、SSID 与身份组。用测试设备分别验证员工、访客、IoT 和运维路径。每条策略同时测允许与拒绝。"
+        ],
+        [
+          "容量测试",
+          "在测试端点之间分单流、多流和双向测量，叠加真实会议、同步与受控峰值。检查防火墙会话、新建速率、检查功能开销、WAN 时延抖动、无线重传及 DHCP 余量。"
+        ],
+        [
+          "失败与回退",
+          "出现管理失联、越权通行或核心会议明显恶化时停止扩展。优先隔离误放路径，经独立通道恢复经验证的安全配置，再复测双栈、身份和访问记录。"
+        ],
+        [
+          "交付",
+          "交付一张物理拓扑、一张逻辑分区图、一个地址库、一份规则矩阵和一份演练记录。按楼层、部门或站点分批，上线后按忙时数据修订预算。"
+        ]
+      ],
+      [
+        [
+          "Preparation",
+          "Capture the working configuration, current paths and a tested management fallback."
+        ],
+        [
+          "Pilot",
+          "Use managed, guest and remote test devices to verify permitted and denied paths."
+        ],
+        ["Capacity", "Measure busy-hour traffic, latency, drops, roaming and application quality."],
+        [
+          "Rollback",
+          "Agree who can stop the pilot. Rehearse returning to the prior state and verify connectivity."
+        ],
+        [
+          "Handover",
+          "Deliver diagrams, inventory, policy owners, test evidence, expiry dates and the next review."
+        ]
+      ]
+    ],
+    "items": ["B12", "B33", "B35", "G42", "H11"],
+    "tools": [],
+    "refs": ["RAD", "FW", "ZT"]
+  },
+  {
+    "id": "C1",
+    "name": ["一笔订单的参考架构", "Follow an order through the stack"],
+    "intro": [
+      "以中小型 SaaS 为假设，先跑通支付和对账，再按瓶颈引入组件。",
+      "For a small SaaS team, begin with payment and reconciliation. Add components when constraints justify them."
+    ],
+    "steps": [
+      [
+        [
+          "前端到接口",
+          "浏览器加载带指纹的静态资源，交互应用在 React 与 Vue 中按团队能力选一套。请求经 HTTPS 入口到订单接口，服务端确认租户、对象和操作权限，前端按钮状态只改善体验。"
+        ],
+        [
+          "接口到存储",
+          "先用一个模块化应用和 PostgreSQL 管交易。订单号、请求标识和状态约束保护并发写入。事务内同时登记待发事件，外部支付失败或状态未知时先查单再决定后续动作。"
+        ],
+        [
+          "异步到分析",
+          "异步任务按业务键去重，建立失败队列和对账任务。出现多订阅、长时间重放需求后再评估 Kafka。分析通过 CDC 或定时增量进入数仓，报表标明延迟和退款口径。"
+        ],
+        [
+          "观察与恢复",
+          "用同一业务请求标识关联前端异常、接口、事件、对账和版本。保持日志脱敏。重复点单、支付回调延迟、旧版前端与新接口并存都要单独测试。"
+        ]
+      ],
+      [
+        [
+          "Browser to API",
+          "Serve versioned assets and choose a UI framework the team knows. Authorize the tenant, object and action on the server."
+        ],
+        [
+          "API to storage",
+          "A modular app and PostgreSQL can own the transaction. Record an order key and pending event together. Check uncertain payment outcomes before retrying."
+        ],
+        [
+          "Asynchronous work",
+          "Deduplicate by business key, retry safely and reconcile failures. Feed analysis separately when needed."
+        ],
+        [
+          "Observation and recovery",
+          "Trace an order across services. Restore a copy and compare order, payment and event records."
+        ]
+      ]
+    ],
+    "items": ["E11", "E13", "E23", "E33", "E45", "F11", "H13"],
+    "tools": [],
+    "refs": ["C4", "MS", "OUT"]
+  },
+  {
+    "id": "C2",
+    "name": ["从代码提交到生产回退", "From commit to rollback"],
+    "intro": [
+      "示范一次可暂停的发布。以下比例、时间和阈值只供演练，先按服务流量校准。",
+      "A sample rollout exercise. Calibrate thresholds to actual traffic before adopting them."
+    ],
+    "steps": [
+      [
+        [
+          "变更前",
+          "在工单记录服务、版本摘要、受众、操作与复核人、影响窗口、旧版本、停止条件和外部通知人。确认数据库与旧客户端兼容，依赖没有同时高风险变更。"
+        ],
+        [
+          "构建与发布",
+          "受保护分支合并，隔离构建，契约和回归通过后登记 SBOM 与制品签名。按摘要部署。已有 Kubernetes 可用 Argo CD 与 Argo Rollouts，小团队也可用已有流水线和负载均衡。"
+        ],
+        [
+          "放量规则",
+          "例如先给 5% 同类流量，再到 25% 和全量。每阶段至少观察 15 分钟且累计 1,000 个有效请求，不足则延长并人工判断。与同期稳定组比较成功率、P95、资源和业务结果。"
+        ],
+        [
+          "何时停",
+          "若新组错误率比对照组高 0.5 个百分点并持续 5 分钟，暂停扩量并核实版本影响。出现重复收费、越权或数据损坏立即隔离止损，不等样本达标。缺监测时暂停放量。"
+        ],
+        [
+          "如何收尾",
+          "关开关或切回旧流量，检查客户端缓存、数据库兼容和消息积压。已产生的外部副作用逐笔对账与补偿。确认核心旅程稳定，再记录结论、恢复时长和复测日期。"
+        ]
+      ],
+      [
+        [
+          "Before the change",
+          "Record artifact, audience, owner, reviewer, timing, prior version and stop signals. Check database and older client compatibility."
+        ],
+        [
+          "Build",
+          "Review the change, isolate the build and pass contract and regression tests. Record a component inventory and signature. Promote by digest."
+        ],
+        [
+          "Rollout",
+          "Try 5%, then 25%, then the full audience. Observe at least 15 minutes and 1,000 eligible requests per stage. Compare errors, p95 latency and business outcomes with a stable cohort."
+        ],
+        [
+          "Pause",
+          "A 0.5 percentage point error increase lasting five minutes is one example trigger. Pause on missing signals. Contain duplicate charges, access violations or corrupt data immediately."
+        ],
+        [
+          "Finish",
+          "Revert traffic or disable the feature. Check caches, database compatibility and queues. Reconcile external effects and record recovery time."
+        ]
+      ]
+    ],
+    "items": ["G13", "G31", "G32", "G34", "G35", "H22"],
+    "tools": [],
+    "refs": ["CAN", "SLSA", "DORA"]
+  },
+  {
+    "id": "C3",
+    "name": ["给订单表换字段", "Change an order field safely"],
+    "intro": [
+      "用扩展、回填、切换、收缩代替一次性破坏性变更。",
+      "Keep old and new application versions working during a staged migration."
+    ],
+    "steps": [
+      [
+        [
+          "扩展",
+          "新增兼容字段，预估锁、空间和复制影响。先发布兼容旧数据的逻辑，在同一写入路径维护新旧字段并核对差异。"
+        ],
+        [
+          "回填",
+          "按稳定主键小批推进，只写尚未迁移且版本匹配的记录。保留检查点，复制滞后或锁等待超过预定界限时暂停。核对数量、空值、金额与业务样本。"
+        ],
+        [
+          "切换",
+          "先对比新旧读取结果，再用开关渐进切读。保留双写直到旧任务、客户端及回退窗口结束。有差异时停止扩展并回到旧读路径。"
+        ],
+        [
+          "收缩",
+          "确认没有旧字段访问，另开变更删除旧结构。不可逆操作提前准备前滚修复和隔离恢复方案，避免直接覆盖后续合法写入。"
+        ]
+      ],
+      [
+        ["Expand", "Add a compatible field and deploy code that supports both representations."],
+        [
+          "Backfill",
+          "Process bounded batches with resumable checkpoints. Compare counts and values."
+        ],
+        ["Switch", "Move reads gradually, monitor discrepancies and keep a way back."],
+        [
+          "Contract",
+          "Remove the old field only after confirming every consumer and the rollback window."
+        ]
+      ]
+    ],
+    "items": ["G43", "F12", "F15", "E45"],
+    "tools": [],
+    "refs": ["MIG", "PG"]
+  },
+  {
+    "id": "C4",
+    "name": ["一次恢复演练与错误预算", "Recovery drills and error budgets"],
+    "intro": [
+      "用两个独立例子区分可用性、恢复时间与数据损失。",
+      "Two separate examples distinguish availability, restoration time and data loss."
+    ],
+    "steps": [
+      [
+        [
+          "请求型目标",
+          "示例为 30 天内 1,000,000 个有效请求，目标成功率 99.9%，允许 1,000 次失败。已有 700 次失败，剩 300 次。按请求计算时不能把这 300 次直接换成停机分钟。"
+        ],
+        [
+          "恢复目标",
+          "假设下单中断始于 10:00，RTO 为 60 分钟，RPO 为 5 分钟。恢复所需身份、密钥、网络、制品、配置和数据在演练前分别确认可取用。"
+        ],
+        [
+          "隔离还原",
+          "用独立凭据取得基础备份及连续归档，在隔离环境恢复到选定时刻。禁止真实支付、邮件与回调。核对权限、行数、金额、最近交易和积压任务，再由业务验收。"
+        ],
+        [
+          "判定",
+          "10:47 业务恢复，耗时 47 分钟，达到 RTO。最近一致恢复点为 09:52，数据缺口 8 分钟，未达到 RPO。重新核查日志归档、补录缺口和复测，不能按一次整体成功结案。"
+        ]
+      ],
+      [
+        [
+          "Request budget",
+          "At 99.9% success over one million eligible requests in 30 days, 1,000 failures are allowed. After 700, 300 remain. The unit is requests, not minutes."
+        ],
+        [
+          "Recovery targets",
+          "Assume orders stop at 10:00 with a 60-minute recovery time objective and a five-minute recovery point objective. Verify access to identity, keys, networks, artifacts, configuration and backups."
+        ],
+        [
+          "Restore",
+          "Restore an isolated copy using separate credentials. Disable live payments and notifications. Reconcile permissions, counts, totals, recent orders and pending jobs."
+        ],
+        [
+          "Result",
+          "Service resumes at 10:47, meeting the time objective. The last consistent data is from 09:52. That eight-minute gap misses the data target. Investigate archive gaps, repair and retest."
+        ]
+      ]
+    ],
+    "items": ["H21", "H22", "H41", "H42", "H43", "H44"],
+    "tools": [],
+    "refs": ["DR", "SRE", "PG", "BK"]
+  },
+  {
+    "id": "C5",
+    "name": ["敏感数据与 AI 助手", "Sensitive data and AI assistants"],
+    "intro": [
+      "以内部文档问答为例，先把用户、文档和工具权限分清。",
+      "Separate user, document and tool access in an internal question-answering service."
+    ],
+    "steps": [
+      [
+        [
+          "建库",
+          "先选少量许可明确的内部文档，保留来源、版本、租户、可见组和删除期限。限制索引、向量、日志及缓存副本的可见范围。"
+        ],
+        [
+          "检索",
+          "由可信服务根据当前身份过滤候选文档，再组装上下文。给答案保留可核对来源，低证据问题转人工。缓存键包含权限上下文，文档撤权同步失效。"
+        ],
+        [
+          "执行",
+          "把取回的文本当成数据。模型仅提出操作建议，工具后端独立校验身份、目标、参数和限额。对外发送、付费、删改等高影响动作设置明确人审。"
+        ],
+        [
+          "验收",
+          "构造同名跨租户文档、撤权、删除、冲突指令和缺失资料用例，分别记录越权、拒答、引用正确率、人工接管率、每次有效完成成本和延迟。"
+        ]
+      ],
+      [
+        [
+          "Indexing",
+          "Record sources, permissions, sensitivity and deletion behavior before indexing."
+        ],
+        [
+          "Retrieval",
+          "Apply current user permissions to retrieved documents and citations. Test revoked access."
+        ],
+        ["Actions", "Restrict tool scope and require explicit review for high-impact operations."],
+        [
+          "Acceptance",
+          "Evaluate answer quality, cross-tenant isolation, stale information, cost and fallback on a fixed test set."
+        ]
+      ]
+    ],
+    "items": ["C41", "C44", "C45", "F42", "F43", "F44", "F45"],
+    "tools": [],
+    "refs": ["PF", "AI", "LLM"]
+  },
+  {
+    "id": "C6",
+    "name": ["开源选型与试点", "Evaluate an open-source project"],
+    "intro": [
+      "候选项目按需要组合。项目仓库的许可提示只供初筛，上线时核查选定版本、插件、镜像和依赖。",
+      "Check the selected version, plugins, images and dependencies before adoption."
+    ],
+    "steps": [
+      [
+        [
+          "第一轮筛选",
+          "把不可妥协的条件写成通过或不通过，例如符合数据地域、支持现有身份源、可导出、能恢复、有升级负责人。先排除无法满足者。"
+        ],
+        [
+          "第二轮试验",
+          "最多选两条可行路径，含已有产品。用相同负载、相同失败场景测试部署、升级、故障、撤权、恢复和退出，记录工程工时与业务差异。"
+        ],
+        [
+          "算全成本",
+          "按相同周期累计基础设施、许可证、维护升级、轮班支持、培训、迁出和中断影响。核对安全公告、版本支持、维护者分布和关键依赖。"
+        ],
+        [
+          "示例取舍",
+          "仅一个 Web 系统需要外部访问，先试身份代理。多个站点设备要访问特定私网服务，试站点 VPN 和前缀白名单。若无固定维护人，优先评估托管方式及数据可迁出性。"
+        ],
+        [
+          "结论模板",
+          "记录问题、基线、备选、测试结果、许可复核人、三年费用、最大风险、上线条件、维护人、退出步骤和复核日期。明确采用、延后或淘汰。"
+        ]
+      ],
+      [
+        [
+          "Screen",
+          "Write pass criteria for data location, identity integration, export, recovery and ownership. Eliminate options that miss a requirement."
+        ],
+        [
+          "Trial",
+          "Compare at most two viable paths, including existing software. Use identical workloads and failures to test upgrades, revocation, recovery and exit."
+        ],
+        [
+          "Lifetime cost",
+          "Compare hosting, licences, upgrades, support, training, migration and downtime over the same period. Review maintenance activity and dependency support."
+        ],
+        [
+          "Example",
+          "For one web app, try an identity proxy. For branch equipment accessing private services, assess a site VPN. If nobody can maintain either, evaluate a managed service and data portability."
+        ],
+        [
+          "Decision",
+          "Record the baseline, alternatives, results, licence reviewer, three-year cost, risk, rollout conditions, owner, exit path and review date."
+        ]
+      ]
+    ],
+    "items": ["A14", "A34", "A43", "D45"],
+    "tools": [],
+    "refs": ["OSS", "SSDF"]
+  },
+  {
+    "id": "C7",
+    "name": ["一个客户要求两周交付专版", "A customer wants a custom version in two weeks"],
+    "intro": [
+      "演练假设有两名研发、十个工作日，还要守住已承诺的版本。",
+      "Two engineers have ten working days each and a release already promised."
+    ],
+    "steps": [
+      [
+        [
+          "把可用人天算清",
+          "两名研发各十天，共 20 人天。扣除已排工作 12 人天和值班 4 人天，只剩 4 人天。专项改动估计 9 人天，含联调与验收，缺 5 人天。"
+        ],
+        [
+          "给三个选择",
+          "范围缩到 4 人天内的可配置试用，或协商延期并确认新增 5 人天的来源，或明确推迟哪 5 人天的既有工作。另列长期维护费和安全修复责任。"
+        ],
+        [
+          "形成决定",
+          "技术负责人 判断可行条件，产品确认被挤占的范围，商务核算报价，授权人签署例外。若不能保证验收和安全更新，不承诺原交付日。"
+        ],
+        [
+          "交付后复查",
+          "用实际投入、客户验收时间和后续维护工时校准报价规则。重复出现的客户诉求进入标准产品评估。"
+        ]
+      ],
+      [
+        [
+          "Available time",
+          "Start with 20 person-days. Existing work takes 12 and on-call takes four. Four remain against an estimate of nine including integration and acceptance."
+        ],
+        [
+          "Three options",
+          "Offer a configurable four-day pilot, move the deadline and find five additional days, or identify five days of existing work to defer. Quote ongoing support separately."
+        ],
+        [
+          "Decision",
+          "Engineering confirms feasibility, product confirms displaced scope and sales updates pricing. Agree on exceptions and protect acceptance and security updates."
+        ],
+        [
+          "Review",
+          "Compare the estimate with actual effort, acceptance time and maintenance. Consider recurring requests for the standard product."
+        ]
+      ]
+    ],
+    "items": ["A13", "A31", "A44", "I31", "I32", "I34"],
+    "tools": [],
+    "refs": ["UNIT", "WA", "BUDGET"]
+  },
+  {
+    "id": "P1",
+    "name": ["把服务、责任和成本对应起来", "Connect a service to its owner and costs"],
+    "intro": [
+      "适合服务出问题找不到人、云账单没人认领的团队。",
+      "Start with a bill or alert that nobody can explain."
+    ],
+    "steps": [
+      [
+        [
+          "先试什么",
+          "选订单服务，约定 service_id、业务责任人、技术主备、代码仓库、客户承诺和成本中心。把系统与业务映射写进 BookStack，把改进项及期限记在 OpenProject。"
+        ],
+        [
+          "怎样接起来",
+          "由资源标签、账单与服务编号汇总直接费用。已有 Kubernetes 时用 OpenCost 补充集群内的分配依据，核对共享和闲置费用，避免云账单与集群成本重复相加。"
+        ],
+        [
+          "如何验收",
+          "让非本组同事从一笔账单找到服务和负责团队，从一次告警找到手册与替补。各团队已分摊额、共享和未归属额之和应等于同口径总账。"
+        ],
+        [
+          "何时扩展",
+          "文档频繁过期或服务跨多团队后，再用 Backstage 自动汇总仓库中的服务元数据。能由现有目录稳定维护时不必再建门户。"
+        ]
+      ],
+      [
+        [
+          "Pilot",
+          "For orders, record the service ID, business owner, primary and backup engineers, repository, customer promises and cost centre in BookStack. Track work in OpenProject."
+        ],
+        [
+          "Connect",
+          "Match tags and invoices to service IDs. Use OpenCost for cluster allocation where relevant. Avoid counting the same bill twice."
+        ],
+        [
+          "Accept",
+          "A colleague can trace an expense to its owner and an alert to the backup. Totals match the invoice."
+        ],
+        ["Expand", "Add a catalogue such as Backstage when manual updates repeatedly fall behind."]
+      ]
+    ],
+    "items": ["A21", "A32", "A33", "D42"],
+    "tools": ["wiki", "plan", "catalog", "cost"],
+    "refs": ["FIN", "CSF"]
+  },
+  {
+    "id": "P2",
+    "name": ["办公网先分区，再做动态准入", "Segment an office before automating admission"],
+    "intro": [
+      "适合单层办公室扩展到多层、多 SSID，且设备来源混杂的公司。",
+      "Useful when a single office grows to multiple floors or wireless networks."
+    ],
+    "steps": [
+      [
+        [
+          "先试什么",
+          "在 NetBox 录入一台受管交换机、一个测试 AP、员工与访客两个前缀，以及连接网关的端口。生产变更前确认原配置和独立管理入口可用。"
+        ],
+        [
+          "怎样接起来",
+          "试点端口和 SSID 映射到各自 VLAN。OPNsense 做跨区策略网关，LibreNMS 查看端口和出口负载。已有三层核心时先确认真实路由位置，以免策略被绕过。"
+        ],
+        [
+          "如何验收",
+          "员工可访问指定应用，访客可上网但看不到其他访客和内网资源。验证两种 IP 协议、重新取租约、漫游和线路切换。留存端口图、命中日志及回退耗时。"
+        ],
+        [
+          "何时扩展",
+          "设备合规与岗位分区需要自动化时，先试 FreeRADIUS 和证书认证。只有需要端点注册、隔离及修复流程时再评估 PacketFence，先验交换机兼容性。"
+        ]
+      ],
+      [
+        [
+          "Pilot",
+          "Document addresses in NetBox and choose one floor. Separate managed, guest, device and management traffic."
+        ],
+        [
+          "Connect",
+          "Test gateway policy with OPNsense and monitor busy links with LibreNMS. Pilot FreeRADIUS on a small set of ports."
+        ],
+        [
+          "Accept",
+          "Verify guest isolation, legitimate access and recovery from an authentication outage."
+        ],
+        [
+          "Expand",
+          "Consider PacketFence when device diversity and manual exceptions justify dynamic admission."
+        ]
+      ]
+    ],
+    "items": ["B21", "B31", "B32", "B33", "B35"],
+    "tools": ["net", "opn", "rad", "nac", "libre"],
+    "refs": ["VLAN", "RAD", "FW"]
+  },
+  {
+    "id": "P3",
+    "name": ["让离职撤权可验证", "Verify access removal"],
+    "intro": [
+      "适合远程办公、第三方协作和生产运维并存的团队。",
+      "Cover staff, external collaborators and administrators."
+    ],
+    "steps": [
+      [
+        [
+          "先试什么",
+          "选择知识库和一台非生产运维目标，建立员工、承包商和管理员三类测试身份。保留现有身份源，缺统一入口时用 Keycloak 试点单点登录和强认证。"
+        ],
+        [
+          "怎样接起来",
+          "Pomerium 保护知识库入口，源站只接收代理流量。文档权限仍由应用负责。管理操作另经受控授权和 JumpServer。人事停用事件要同时触发身份、代理、应用和堡垒机会话清理。"
+        ],
+        [
+          "如何验收",
+          "承包商只能访问被派发的内容。停用账号后分别验证已开浏览器、原刷新令牌和活动运维会话，记录最后成功访问和首次拒绝时间。"
+        ],
+        [
+          "何时扩展",
+          "文档共享关系跨部门、项目与租户后，再评估用 OpenFGA 集中表达对象关系。先跑对照判定，避免迁移时误放权限。"
+        ]
+      ],
+      [
+        ["Pilot", "Select an application, remote access path and managed test account."],
+        [
+          "Connect",
+          "Connect Keycloak to the application or Pomerium and include privileged access through JumpServer. Review local accounts separately."
+        ],
+        [
+          "Accept",
+          "Disable the test identity, check existing sessions and confirm that temporary grants expire."
+        ],
+        [
+          "Expand",
+          "Add fine-grained authorization when object relationships require it. Repeat for each critical service."
+        ]
+      ]
+    ],
+    "items": ["B41", "B43", "C11", "C12", "C13"],
+    "tools": ["id", "proxy", "pam", "auth"],
+    "refs": ["MFA", "ZT", "IAP"]
+  },
+  {
+    "id": "P4",
+    "name": ["从空环境重建一项服务", "Rebuild a service from scratch"],
+    "intro": [
+      "适合环境靠手工复制、关键配置只有个人保存的公司。",
+      "Useful when environments depend on personal notes or manual configuration."
+    ],
+    "steps": [
+      [
+        [
+          "先试什么",
+          "选无生产数据的最小环境，把网络、计算、日志和备份资源写成 OpenTofu 配置。远端状态加锁、加密并限制查看权限，各环境分开管理。"
+        ],
+        [
+          "怎样接起来",
+          "评审资源差异后由受限执行身份应用。Ansible 配置主机和服务，机密通过已有秘密管理服务或 OpenBao 获取。为首次启动保留独立信任与恢复路径。"
+        ],
+        [
+          "如何验收",
+          "在独立账号重建环境，核对无意外公网管理入口、业务探测通过、审计日志可查。再次执行时能说明所有剩余差异，测试完可安全回收。"
+        ],
+        [
+          "何时扩展",
+          "多团队反复出现同类错误时，用 OPA 在流水线校验计划，先记录违规再逐项阻断。不要在同一批次同时迁移全部存量环境。"
+        ]
+      ],
+      [
+        [
+          "Pilot",
+          "Select a non-production service with known configuration, secrets and recovery objectives."
+        ],
+        [
+          "Connect",
+          "Review OpenTofu plans, apply configuration with Ansible and use a managed secret source such as OpenBao."
+        ],
+        [
+          "Accept",
+          "An engineer other than the author can reconstruct the service, run a smoke test and explain differences."
+        ],
+        ["Expand", "Apply shared policies after the template works for a second service."]
+      ]
+    ],
+    "items": ["D12", "D22", "D41", "D45"],
+    "tools": ["iac", "ans", "pol", "sec"],
+    "refs": ["WA", "SSDF", "DR"]
+  },
+  {
+    "id": "P5",
+    "name": ["小团队搭第一条交易链路", "Build the first complete transaction"],
+    "intro": [
+      "适合早期产品，需要快速验证交易正确性和客户端体验。",
+      "Test correctness and user experience while the team is small."
+    ],
+    "steps": [
+      [
+        [
+          "先试什么",
+          "选一个有重复提交风险的动作。前端以 Vue 和 Vite 构建，后端用 Spring Boot 按模块组织，PostgreSQL 保存权威状态。团队已有成熟框架时沿用相同边界。"
+        ],
+        [
+          "怎样接起来",
+          "后端从已验证身份确定租户，以业务键约束重复提交，在事务中写状态与待发事件。前端超时后用原请求标识核对结果。为业务日志记录请求标识且过滤敏感字段。"
+        ],
+        [
+          "如何验收",
+          "用 Playwright 覆盖重复点击、超时后重试、越权访问和旧版本页面。核对界面、订单数、金额和异步结果，确保一次业务意图只有一次有效结果。"
+        ],
+        [
+          "何时扩展",
+          "先测瓶颈。热点读拖累主库时再评估缓存。多个团队需要独立订阅和回放时再引入事件平台。同步拆服务前先算跨服务一致性和轮班代价。"
+        ]
+      ],
+      [
+        [
+          "Pilot",
+          "Choose an order, payment and receipt flow. Define what counts as success and what must happen on retries."
+        ],
+        [
+          "Connect",
+          "Use Vue and Vite for the client, a modular Spring Boot service and PostgreSQL. Trace business identifiers across the flow."
+        ],
+        [
+          "Accept",
+          "Run Playwright checks for normal, delayed and duplicate submissions. Compare order and payment totals."
+        ],
+        [
+          "Expand",
+          "Introduce queues or separate services only when the measured bottleneck justifies them."
+        ]
+      ]
+    ],
+    "items": ["E13", "E23", "E31", "E41", "G23"],
+    "tools": ["vue", "vite", "spring", "pg", "pw"],
+    "refs": ["OUT", "API", "WEB"]
+  },
+  {
+    "id": "P6",
+    "name": ["让日报可以回溯和重算", "Make a daily report reproducible"],
+    "intro": [
+      "适合财务与产品订单数字不一致、重跑报表经常破坏旧数据的团队。",
+      "Use this when finance and product report different order totals."
+    ],
+    "steps": [
+      [
+        [
+          "先试什么",
+          "选一天脱敏订单和退款样本。统一业务日、时区、币种、退款归属、去重键和迟到数据截止时间，指定最终口径负责人。"
+        ],
+        [
+          "怎样接起来",
+          "Airflow 按业务日抽取到独立分析库，dbt Core 管理明细、汇总模型和质量测试。成功后再把受管数据集开放给 Superset，并限制行列范围和下载。"
+        ],
+        [
+          "如何验收",
+          "重跑同一日期两次，核对唯一订单数、金额和退款。模拟缺分区、迟到退款和越权访问。缺数时保留上次有效版本并显示数据截至时间。"
+        ],
+        [
+          "何时扩展",
+          "批处理达不到时效时再评估 Debezium。跨系统字段变更频繁时引入 OpenMetadata。先验证日志保留成本和血缘采集覆盖。"
+        ]
+      ],
+      [
+        ["Pilot", "Agree on one definition, currency, time window and source of truth."],
+        [
+          "Connect",
+          "Schedule transformations with Airflow and dbt. Publish a reviewed view in Superset with its owner and lineage."
+        ],
+        [
+          "Accept",
+          "Recompute a day, include a late change and reconcile to original records without duplicates."
+        ],
+        ["Expand", "Consider change capture and cataloguing as freshness and ownership needs grow."]
+      ]
+    ],
+    "items": ["F21", "F25", "F31", "F33", "F34"],
+    "tools": ["air", "dbt", "bi", "cdc", "meta"],
+    "refs": ["BATCH", "CDC", "PF"]
+  },
+  {
+    "id": "P7",
+    "name": ["把一次发布变成可回退的变更", "Make a release reversible"],
+    "intro": [
+      "适合已有容器平台、制品来源不清或回退依赖人工的服务。",
+      "For a team already using containers that needs repeatable deployment and rollback."
+    ],
+    "steps": [
+      [
+        [
+          "先试什么",
+          "选一个无破坏性数据库变更的服务。在 Gitea 启用主分支保护，用隔离的 Jenkins 执行器完成测试和构建。将同一摘要的制品推到 Harbor。"
+        ],
+        [
+          "怎样接起来",
+          "可信发布身份用 Cosign 签名，部署前独立校验签发者、身份和摘要。已有 Kubernetes 时用 Argo Rollouts 逐步放量，比较新旧组用户成功率。"
+        ],
+        [
+          "如何验收",
+          "用未经信任身份签发的测试制品验证拒绝。让试点版本出现可控业务错误，确认停止放量、切回旧版本、告警和变更记录一一对应。"
+        ],
+        [
+          "何时扩展",
+          "先覆盖一条流水线，缺流量或观测数据时由人判断。没有容器集群时可用现有发布机和网关做小流量切换，保留相同证据要求。"
+        ]
+      ],
+      [
+        ["Pilot", "Choose one service and record the current version and acceptance criteria."],
+        [
+          "Connect",
+          "Build reviewed Gitea changes in Jenkins. Store an immutable image in Harbor, verify it with Cosign and stage traffic with Argo Rollouts."
+        ],
+        [
+          "Accept",
+          "Pause a failed rollout, restore the prior version and reconcile customer outcomes."
+        ],
+        [
+          "Expand",
+          "Reuse the process only after observing the failure path and documenting permissions."
+        ]
+      ]
+    ],
+    "items": ["C35", "G31", "G32", "G34", "G35"],
+    "tools": ["git", "ci", "reg", "sign", "roll"],
+    "refs": ["SLSA", "CAN", "SSDF"]
+  },
+  {
+    "id": "P8",
+    "name": ["把备份成功变成业务可恢复", "Prove that a backup restores the business"],
+    "intro": [
+      "适合已有 PostgreSQL 备份任务、尚未用真实依赖完成恢复演练的团队。",
+      "Start with a PostgreSQL backup that has yet to pass a realistic recovery drill."
+    ],
+    "steps": [
+      [
+        [
+          "先试什么",
+          "先由业务确认 RTO 和 RPO，再选定订单库、附件、配置、密钥和身份依赖。准备隔离还原环境，阻断真实外部通知、支付与任务执行。"
+        ],
+        [
+          "怎样接起来",
+          "pgBackRest 负责数据库一致性备份与 WAL 归档，restic 处理配置和一致性文件副本。为副本设置独立权限。将备份任务状态、最新可恢复点与演练日期送入 Prometheus 并通过 Alertmanager 路由异常。"
+        ],
+        [
+          "如何验收",
+          "模拟业务中断，使用受控密钥还原到指定时点，核对最近有效交易、附件、金额、身份和应用读写。分别记录耗时和数据缺口，恢复时间包含业务验收。"
+        ],
+        [
+          "何时扩展",
+          "若归档缺口超标先修日志链路，若耗时过长再测还原带宽、并行度和温备收益。高可用副本不能解决误删或逻辑污染。"
+        ]
+      ],
+      [
+        ["Pilot", "Set time and data loss objectives and isolate a recovery environment."],
+        [
+          "Connect",
+          "Recover the database with pgBackRest and supporting files with restic. Include configuration and access dependencies. Monitor failures separately."
+        ],
+        [
+          "Accept",
+          "Check transaction counts, money, last consistent time and the ability to complete an order."
+        ],
+        ["Expand", "Repeat with a backup owner, then cover other services by business impact."]
+      ]
+    ],
+    "items": ["H14", "H41", "H42", "H43"],
+    "tools": ["pgback", "rest", "prom", "alert"],
+    "refs": ["PG", "BK", "DR"]
+  },
+  {
+    "id": "P9",
+    "name": ["把用量、账单和客诉核到同一笔业务", "Match usage, invoices and complaints"],
+    "intro": [
+      "适合按用量计费或订阅开通的软件产品，已有财务系统时先做旁路核对。",
+      "For usage billing or subscriptions, begin with a read-only comparison."
+    ],
+    "steps": [
+      [
+        [
+          "先试什么",
+          "用两个虚构客户、一张价目表和一个测试账期。保留原业务系统为权威来源，用 PostgreSQL 存放去标识化测试订单、事件和期望金额。"
+        ],
+        [
+          "复算",
+          "假设计价单位为次，每次 2 元。甲提交 10 次有效事件和 1 次重复，乙 3 次后冲正 1 次。甲应计 20 元，乙 4 元，合计 24 元。忽略税费与折扣。"
+        ],
+        [
+          "如何验收",
+          "在隔离实例用 Lago 验证用量，重复、迟到及冲正用例分别核对。通过 Zammad 记录争议、负责人和回访结果。只有账单与期望不符时生成差异单。"
+        ],
+        [
+          "停止条件",
+          "发现跨客户数据、漏记或重复收费时先停试点，保留原结算流程。先解决差异与重跑一致性，未经财务批准不触发真实扣款或停服。"
+        ]
+      ],
+      [
+        [
+          "Pilot",
+          "Choose a sample account and period. Follow product grants, usage events, billing and support under a common identifier."
+        ],
+        [
+          "Recompute",
+          "Compare PostgreSQL records, Lago calculations and Zammad cases with finance records. Separate late, duplicate and corrected events."
+        ],
+        [
+          "Accept",
+          "Explain each difference and verify that a refund or correction appears exactly once."
+        ],
+        [
+          "Stop",
+          "Leave existing billing in charge until material discrepancies are resolved and reviewed."
+        ]
+      ]
+    ],
+    "items": ["I21", "I22", "I23", "I24", "I41"],
+    "tools": ["pg", "lago", "zammad"],
+    "refs": ["ENT", "METER", "UNIT"]
+  },
+  {
+    "id": "J1",
+    "name": ["方向与增长", "Direction and growth"],
+    "intro": ["这个季度要解决哪个客户问题？", "Which customer problem matters most this quarter?"],
+    "steps": [
+      [
+        [
+          "需要判断",
+          "选出最值得投入的业务目标，列出本季不做什么。用客户完成任务的结果决定加码还是停掉。"
+        ],
+        ["协作分工", "产品负责人定义目标人群和成功标准，工程负责人给出投入、替代路径和退出成本。"],
+        ["核对证据", "抽一项已上线功能，看同批客户从注册到首次成功的比例、成本及复盘决定。"],
+        ["何时升级", "如果新承诺挤占既定目标，向 CEO 摆出延后哪一项和相应的业务代价。"]
+      ],
+      [
+        ["Decision", "Agree on a measurable outcome and a stop list."],
+        [
+          "Roles",
+          "Product defines the audience. Engineering estimates the work, alternatives and exit cost."
+        ],
+        ["Evidence", "Check first success, cost and the decision for one released feature."],
+        ["Escalation", "Show the CEO what a new promise would displace."]
+      ]
+    ],
+    "items": ["A12", "A13", "I11", "I14"],
+    "tools": [],
+    "refs": []
+  },
+  {
+    "id": "J2",
+    "name": ["客户承诺与交付", "Customer commitments"],
+    "intro": [
+      "这份合同签下后，团队能按期交付并持续维护吗？",
+      "Can the team deliver and maintain this contract?"
+    ],
+    "steps": [
+      [
+        ["需要判断", "给出能承诺的性能、工期、支持时段和版本边界，明确哪些条件需要先试点。"],
+        ["协作分工", "销售负责报价和客户关系，交付负责人管迁移与签收，客服负责受理和回访。"],
+        ["核对证据", "抽一份非标订单，对照报价、实测能力、验收单和后续维护人。再查一张跨班工单。"],
+        [
+          "何时升级",
+          "客户要求超出实测能力、无期限专版或额外驻场时，先给出变更方案。由有签约权限的人决定合同取舍。"
+        ]
+      ],
+      [
+        ["Decision", "Before signing, define supported scope, capacity and acceptance."],
+        [
+          "Roles",
+          "Sales owns terms. Delivery and engineering verify migration, upgrades and support."
+        ],
+        ["Evidence", "Compare a contract with the accepted version and support history."],
+        ["Escalation", "Renegotiate when an exception threatens delivery or maintenance."]
+      ]
+    ],
+    "items": ["A44", "I31", "I32", "I33", "I41"],
+    "tools": [],
+    "refs": []
+  },
+  {
+    "id": "J3",
+    "name": ["预算与收入保障", "Budget and revenue"],
+    "intro": [
+      "钱花在哪里，交付的服务有没有漏收或多收？",
+      "Where does spending go, and are delivered services billed correctly?"
+    ],
+    "steps": [
+      [
+        [
+          "需要判断",
+          "定人力、基础设施和外采的预算边界，解释技术成本为什么变。确保交付、计量和权益有据可查。"
+        ],
+        ["协作分工", "财务负责收款和收入确认，商务负责定价，业务系统负责人维护计量、对账与纠错。"],
+        [
+          "核对证据",
+          "核一份月账单、一笔实际交付和一笔退款。把增长、单价变化、资源闲置和漏记分开。"
+        ],
+        [
+          "何时升级",
+          "预测要超授权额度，或发现重复扣款与错误开通，立即约财务和业务方定止损方式、责任人及复核日。"
+        ]
+      ],
+      [
+        ["Decision", "Set monthly boundaries for staffing, infrastructure and vendors."],
+        [
+          "Roles",
+          "Finance owns collections, sales owns pricing and engineering owns metering and reconciliation."
+        ],
+        [
+          "Evidence",
+          "Follow an invoice, delivered service and refund. Separate demand, price and waste."
+        ],
+        [
+          "Escalation",
+          "Involve finance immediately for duplicate charges, incorrect grants or funding gaps."
+        ]
+      ]
+    ],
+    "items": ["A31", "A33", "I21", "I23", "I24"],
+    "tools": [],
+    "refs": []
+  },
+  {
+    "id": "J4",
+    "name": ["团队与关键岗位", "Critical roles"],
+    "intro": [
+      "谁能独立接手最关键的系统？",
+      "Who can independently take over the most important system?"
+    ],
+    "steps": [
+      [
+        [
+          "需要判断",
+          "定岗位和能力缺口，决定招聘、培养、内部调配或采购。关键权限与知识不能只在一个人手里。"
+        ],
+        ["协作分工", "团队负责人安排带教、轮岗和反馈，人事协助招聘、转岗和交接。"],
+        [
+          "核对证据",
+          "请替补在授权环境独立完成一次发布和恢复。再核对过去四周的值班、支持和项目负荷。"
+        ],
+        [
+          "何时升级",
+          "关键系统没人接班，或连续靠加班维持时，先减范围并安排交接，再带着成本和交期申请编制。"
+        ]
+      ],
+      [
+        ["Decision", "Review key roles, decision authority and cover monthly."],
+        ["Roles", "Team leads coach backups and distribute operational work."],
+        ["Evidence", "Ask a backup to complete a recovery or handover exercise."],
+        ["Escalation", "Rebalance work when coverage or on-call load becomes unsafe."]
+      ]
+    ],
+    "items": ["A21", "A23", "A24", "A25", "H31"],
+    "tools": [],
+    "refs": []
+  },
+  {
+    "id": "J5",
+    "name": ["架构与技术债", "Architecture and debt"],
+    "intro": ["哪些技术决定一旦做错，未来最难改？", "Which decisions will be hardest to reverse?"],
+    "steps": [
+      [
+        [
+          "需要判断",
+          "亲自评审跨团队数据边界、长期锁定、主要依赖和迁移风险。可逆的局部实现交给团队。"
+        ],
+        [
+          "协作分工",
+          "服务负责人维护依赖、接口和升级路线，基础设施负责人验证容量、成本和退出路径。"
+        ],
+        ["核对证据", "看一份架构决策记录和一条真实业务链，核对失败时的降级、回退和迁移成本。"],
+        [
+          "何时升级",
+          "若拆分服务或自建平台没有解决已量化的瓶颈，暂缓投入。涉及长期锁定和新增预算时请管理层确认。"
+        ]
+      ],
+      [
+        ["Decision", "Review expensive commitments before major design decisions."],
+        ["Roles", "Service owners document alternatives, dependencies and migration plans."],
+        ["Evidence", "Inspect a decision record and the cost of reversing it."],
+        ["Escalation", "Revisit a design when the assumptions or constraints change."]
+      ]
+    ],
+    "items": ["E11", "E13", "E15", "E24", "D21"],
+    "tools": [],
+    "refs": []
+  },
+  {
+    "id": "J6",
+    "name": ["研发质量与发布", "Quality and release"],
+    "intro": [
+      "今天的变更能否安全上线，谁有权叫停？",
+      "Can today’s change ship safely, and who can stop it?"
+    ],
+    "steps": [
+      [
+        ["需要判断", "决定高风险变更如何复核、哪些指标触发停发以及紧急操作的授权边界。"],
+        ["协作分工", "工程负责人管理需求和质量，发布人执行操作，另一名合格同事复核高影响改动。"],
+        [
+          "核对证据",
+          "从一次失败变更反查代码、测试、发布和恢复记录。涉及数据的变更还要有对账结果。"
+        ],
+        [
+          "何时升级",
+          "回退未经验证、关键数据无法核清或发布将突破风险预算时，由授权负责人暂停，紧急修复单独审批。"
+        ]
+      ],
+      [
+        ["Decision", "Agree on release gates and stop authority each week."],
+        ["Roles", "Engineering owns tests. Operations checks signals and rollback readiness."],
+        ["Evidence", "Trace one change from review to release and a recovery rehearsal."],
+        ["Escalation", "Stop rollout for material impact or missing signals."]
+      ]
+    ],
+    "items": ["G14", "G23", "G35", "G41", "G43"],
+    "tools": [],
+    "refs": []
+  },
+  {
+    "id": "J7",
+    "name": ["办公 IT 与网络", "Office IT and networks"],
+    "intro": [
+      "新人能否当天开工，离职和设备丢失后还能访问什么？",
+      "Can a new hire start promptly and a former employee lose access?"
+    ],
+    "steps": [
+      [
+        ["需要判断", "划清办公设备、访客、外包与生产环境的边界，决定网络故障时必须保住哪些工作。"],
+        [
+          "协作分工",
+          "人事发起变动，IT 经办设备和网络，服务负责人收回各自应用的权限。外包也要有公司内的对接人。"
+        ],
+        [
+          "核对证据",
+          "走一张入转离工单，核对设备、云账号和旧会话。抽查访客隔离、远程撤权及忙时上行能力。"
+        ],
+        [
+          "何时升级",
+          "办公网可直达生产管理口、旧凭据仍有效或关键账户由个人控制时，先限制暴露，再追查影响。"
+        ]
+      ],
+      [
+        ["Decision", "Define device and access expectations whenever staffing changes."],
+        [
+          "Roles",
+          "IT manages devices and networks. HR signals changes and application owners confirm removal."
+        ],
+        ["Evidence", "Sample a joiner, leaver and lost device."],
+        ["Escalation", "Escalate residual access and gaps in critical office capacity."]
+      ]
+    ],
+    "items": ["B12", "B14", "B23", "B32", "B43", "C12"],
+    "tools": [],
+    "refs": []
+  },
+  {
+    "id": "J8",
+    "name": ["安全与风险治理", "Security and risk"],
+    "intro": [
+      "哪些风险要马上处置，谁可以接受剩余风险？",
+      "Which exposures need immediate action and who accepts the rest?"
+    ],
+    "steps": [
+      [
+        [
+          "需要判断",
+          "指定安全牵头人，对身份、公网、应用授权和敏感数据建立最低要求，明确禁止越过的边界。"
+        ],
+        [
+          "协作分工",
+          "运维负责账号及云边界，研发负责应用授权，业务数据负责人批准用途，法务或外部顾问判断适用义务。"
+        ],
+        [
+          "核对证据",
+          "抽查管理员账号、跨租户拒绝测试、数据导出和最高风险例外。核对有效期、批准人及替代措施。"
+        ],
+        [
+          "何时升级",
+          "发现异常访问或泄露疑点时启动事件流程。涉及客户通知、法定义务或重大经营风险时交相应授权人处理。"
+        ]
+      ],
+      [
+        ["Decision", "Review important risks and exception deadlines weekly."],
+        [
+          "Roles",
+          "Security coordinates, service owners fix issues and authorized leaders accept residual risk."
+        ],
+        ["Evidence", "Trace an exception from approval to retest."],
+        ["Escalation", "Escalate active harm or risk beyond delegated authority."]
+      ]
+    ],
+    "items": ["A41", "C11", "C21", "C32", "C44", "C54"],
+    "tools": [],
+    "refs": []
+  },
+  {
+    "id": "J9",
+    "name": ["数据与 AI", "Data and AI"],
+    "intro": [
+      "经营数字能否重算，模型出错或超支后怎么办？",
+      "Can we reproduce a business metric and handle model failures?"
+    ],
+    "steps": [
+      [
+        [
+          "需要判断",
+          "确定核心业务数字的来源与争议处理人，定模型可用数据、人工确认、成本上限和降级条件。"
+        ],
+        [
+          "协作分工",
+          "财务和业务负责人确认指标定义，数据经办人负责血缘与质量，产品和研发共同维护模型评测。"
+        ],
+        [
+          "核对证据",
+          "重算一次收入或活跃数。使用 AI 时，复核敏感样本、典型错答、越权拒绝和单次有效任务成本。"
+        ],
+        [
+          "何时升级",
+          "关键报表对不上就先标记不可信。模型无法控权、错答影响客户权益或用量失控时，切回可验证的流程。"
+        ]
+      ],
+      [
+        ["Decision", "Review data ownership, task quality and cost monthly."],
+        [
+          "Roles",
+          "Business owners define metrics. Data and product teams test changes and fallback."
+        ],
+        [
+          "Evidence",
+          "Recompute a report and run an evaluation with revoked access and cost limits."
+        ],
+        ["Escalation", "Pause a feature if it exposes restricted data or misses agreed limits."]
+      ]
+    ],
+    "items": ["F33", "F41", "F44", "F45", "G15"],
+    "tools": [],
+    "refs": []
+  },
+  {
+    "id": "J10",
+    "name": ["可靠性与业务连续", "Reliability and continuity"],
+    "intro": [
+      "核心服务停了多久能恢复，客户会损失多少数据？",
+      "How quickly can we recover and how much data might customers lose?"
+    ],
+    "steps": [
+      [
+        [
+          "需要判断",
+          "按客户损失约定服务目标、恢复时间、可接受数据缺口和演练范围，明确停服时能手工完成的关键动作。"
+        ],
+        [
+          "协作分工",
+          "服务负责人排主备值班，事件指挥协调止损，业务方核对恢复质量，客服按约定更新进展。"
+        ],
+        [
+          "核对证据",
+          "查看最近一次告警接手、隔离还原和业务对账记录。分别比较实际恢复耗时和实际数据缺口。"
+        ],
+        [
+          "何时升级",
+          "无人响应、没有可信副本或实测超目标时，先安排临时保障。由管理层在降低承诺、提高投入与接受剩余风险间选择。"
+        ]
+      ],
+      [
+        ["Decision", "Agree acceptable downtime and data loss with business owners."],
+        [
+          "Roles",
+          "Operations coordinates drills. Service owners restore and business teams reconcile."
+        ],
+        [
+          "Evidence",
+          "Review weekly incident trends and compare drill outcomes with both recovery targets."
+        ],
+        ["Escalation", "Escalate commitments that exceed demonstrated capacity."]
+      ]
+    ],
+    "items": ["H14", "H21", "H31", "H41", "H42", "H43"],
+    "tools": [],
+    "refs": []
+  },
+  {
+    "id": "M1",
+    "name": ["和 CEO 定三件事", "Three decisions with the CEO"],
+    "intro": [
+      "首次会谈带上本季路线图、最大客户承诺、近一个月账单和一次真实故障。会后把取舍、责任人、截止日和复核日期写在同一页。",
+      "Bring the roadmap, the largest customer commitment, one month’s spending and a recent incident. Write down decisions, owners and review dates."
+    ],
+    "steps": [
+      [
+        [
+          "本季度保什么、停什么",
+          "技术负责人 给出可用人力和两种排期，产品负责人说明客户影响，CEO 决定冲突目标的先后。　例如两名后端工程师都在做续费，新客户又要两周内接入。列出推迟续费改造、缩小接入范围、调整签约时间三个选择及代价。　季度前三项业务结果、明确暂停项、临时插单的替换规则和复核日期。"
+        ],
+        [
+          "哪些承诺超出能力",
+          "先确认关键旅程的中断损失、可容忍数据缺口和服务时段。技术负责人 确认可交付条件，业务负责人确认影响，授权人决定合同与剩余风险。　实测恢复需 90 分钟，客户要求 30 分钟。签约前选择改承诺、增加保障后再演练或放弃该条款，不能把目标当成已经达到的能力。　记录承诺依据、例外接受人、补偿措施、演练时间和重新签约条件。"
+        ],
+        [
+          "人和钱能调到哪里",
+          "技术负责人 会同财务给出未来 90 天的人力、云、许可及不可取消支出。CEO 确认预算上限、编制与超额审批人。　一个大客户带来的云成本翻倍，先区分真实用量、资源浪费和报价不足，再分别安排工程优化、调整套餐或重谈报价。　月度预算、超支触发条件、紧急采购授权、关键岗位替补和下一次复核人。"
+        ]
+      ],
+      [
+        [
+          "Protect or pause",
+          "Show capacity and two schedules. Product explains customer impact and the CEO resolves the conflict. Record the top outcomes and which work a new request would displace."
+        ],
+        [
+          "Limit promises",
+          "Compare tolerable downtime and data loss with tested recovery, staffing and support hours. Flag terms that need to change before signature."
+        ],
+        [
+          "Allocate resources",
+          "Define spending and staffing authority. Record thresholds for escalation, funding sources and the date to check actual results."
+        ]
+      ]
+    ],
+    "items": [
+      "A12",
+      "A13",
+      "G11",
+      "G12",
+      "A11",
+      "A41",
+      "A44",
+      "H21",
+      "H41",
+      "H43",
+      "A23",
+      "A31",
+      "A33",
+      "I25"
+    ],
+    "tools": [],
+    "refs": []
+  },
+  {
+    "id": "M2",
+    "name": ["月度经营复盘", "Monthly business review"],
+    "intro": [
+      "建议用同一产品和时间窗比较趋势。每个偏差都要对应下一步决定。阈值由团队按客户承诺和经营目标约定。",
+      "Compare one product over consistent time windows. Agree thresholds with business owners and turn each variance into a decision."
+    ],
+    "steps": [
+      [
+        [
+          "产品是否带来价值",
+          "同批新用户在约定天数内完成首个关键任务的人数 ÷ 已走完整个观察期的合格人数。分渠道、版本并列样本量。　产品负责人　按注册、开通、首次成功分步核对，先修技术失败最多的一步。证据不足时保留不确定结论。"
+        ],
+        [
+          "人力是否投在优先事项",
+          "本月投入约定优先事项的团队人天 ÷ 同期可用人天。统一扣除休假，定制、事故与支持时间单列，避免重复归属。　研发负责人　若临时支持挤掉版本承诺，调整分流、范围或交期，列出明确暂停项。"
+        ],
+        [
+          "预算是否可控",
+          "预计全年技术支出 ＝ 累计实际费用 ＋ 剩余期承诺支出 ＋ 尚未承诺的预计支出，三者去重。与批准预算比差额。　技术负责人 与财务　先核实不可撤销合同，再按业务收益提出削减、延期或增补建议。"
+        ],
+        [
+          "客户用量是否可持续",
+          "当月归属该产品的云与外部接口成本 ÷ 当月活跃付费客户数。统一活跃定义和分摊规则，单列大客户与未分摊额。　服务负责人　先区分套餐结构、用量增长和资源浪费，再决定改架构、谈采购或请商务重议价格。此数不代表完整毛利。"
+        ],
+        [
+          "钱和权益有没有对上",
+          "按币种列出超过核对时限的差异笔数、绝对金额之和及最老账龄。区分正常账期、错价、退款未回写和用量漏记。　财务负责人　对有重复收费风险的批次先暂停自动处理，保留原始凭据，核实影响后由财务授权修正。"
+        ],
+        [
+          "发布是否影响客户",
+          "同一服务在观察期内需要立即修复或回退的部署次数 ÷ 生产部署总次数，同时看失败部署恢复时长。　研发负责人　追到具体发布和失败原因，调整变更批次或回归用例。没有部署时记录无样本。"
+        ],
+        [
+          "服务承诺是否兑现",
+          "错误预算剩余事件数 ＝ 有效事件数 ×（1 − 目标成功率）− 实际失败事件数。按核心旅程和约定窗口计算。　服务负责人　余额为负时按预先约定限制高风险变更，保留应急和安全修复通道，明确恢复常规发布的条件。"
+        ],
+        [
+          "关键岗位与高风险缺口",
+          "分别统计无法独立接替的关键服务数、逾期风险数和最近一次恢复超标项。没有演练的服务单列为未验证。　技术负责人　安排替补演示、指定临时控制与复测日期。无法在授权内降低风险时，提交业务影响和选择方案。"
+        ]
+      ],
+      [
+        [
+          "Product value",
+          "Product compares eligible users completing their first task within a full observation window. Split by channel and version and investigate technical failures."
+        ],
+        [
+          "Time allocation",
+          "Engineering compares planned priorities, support and unplanned work to actual effort. Adjust scope when capacity moves."
+        ],
+        [
+          "Budget",
+          "Finance and engineering compare actual and committed spend to the approved forecast. Separate price and usage effects."
+        ],
+        [
+          "Customer usage",
+          "Compare cost and volume by account. Investigate high-cost customers and decide whether limits or pricing need attention."
+        ],
+        [
+          "Billing and rights",
+          "Reconcile fulfilled service, granted features, invoices and collections. Review aged differences by currency."
+        ],
+        [
+          "Release impact",
+          "Compare change failures, recovery time and customer outcomes for the same service. Revisit release gates where needed."
+        ],
+        [
+          "Service promises",
+          "Check actual service performance against commitments, error budgets and restoration results. Adjust release plans or terms."
+        ],
+        [
+          "People and risk",
+          "Review missing backups, on-call load and overdue high-impact risks. Assign an owner and a review date."
+        ]
+      ]
+    ],
+    "items": [
+      "I11",
+      "I12",
+      "I14",
+      "A13",
+      "I31",
+      "I41",
+      "A31",
+      "A34",
+      "A33",
+      "I25",
+      "F45",
+      "I21",
+      "I23",
+      "I24",
+      "F33",
+      "G14",
+      "G23",
+      "G35",
+      "H21",
+      "H22",
+      "G45",
+      "A21",
+      "A25",
+      "A41",
+      "H43"
+    ],
+    "tools": [],
+    "refs": []
+  },
+  {
+    "id": "M3",
+    "name": ["业务不同，重点也不同", "Adapt to your business"],
+    "intro": [
+      "按实际业务选用，多种情形可以并存。已发生的事故、已签承诺及适用义务优先处理。无适用场景时记录理由和再评估触发条件。",
+      "Choose every case that applies. Give active incidents, signed promises and applicable obligations priority. Document why a check is out of scope and when to revisit it."
+    ],
+    "steps": [
+      [
+        [
+          "企业软件与专属部署",
+          "签约前核对租户隔离、升级责任、部署差异、验收和退出。　先抽最大客户的一份合同和专版，复算承诺成本。没有客户分支时不用额外维护专版流程。"
+        ],
+        [
+          "消费者产品与自助增长",
+          "重点看首用成功、支付、退款、端侧体验和滥用控制。　没有企业合同就核对公开服务说明。没有专人实施可跳过项目验收，保留用户迁移和退出流程。"
+        ],
+        [
+          "交易与订阅",
+          "核对订单、交付、用量、价格版本、收款和退款。　一次性售卖可跳过按量补记。未商业化团队把首轮 I23 换成 F33，复算关键使用指标。"
+        ],
+        [
+          "AI 产品与内部助手",
+          "产品侧跟踪每次有效任务成本、错答影响、工具授权和人工接管。内部助手先定数据边界。　不训练模型可省略训练流程。只要外部工具接触公司资料，仍须核对供应商、权限和留存。"
+        ],
+        [
+          "单办公室与云托管",
+          "优先保护身份、设备、办公区隔离和客户数据。托管方与公司的责任逐项写清。　没有分支可暂缓站点 VPN，没有自管集群可暂缓节点编排，仍要确认云账号、备份和恢复责任。"
+        ],
+        [
+          "关键人员更替或接管旧系统",
+          "先接管公司资产、生产权限、技术文档和应急通道，再评估改造。　若只有一人能发布，先让替补在隔离环境演练。融资或尽调阶段再核查代码来源和外包移交。"
+        ],
+        [
+          "受监管或跨地区业务",
+          "列明服务对象、数据用途、经营地区和外部处理方，由合适的法务或合规人员确定具体义务。　把适用要求对应到流程、证据和复核责任。行业专有的许可、报告与审计要求需另行补充。"
+        ]
+      ],
+      [
+        [
+          "Enterprise deployments",
+          "Review isolation, upgrades, deviations, acceptance and exit before signing. Recalculate the cost of the largest custom contract."
+        ],
+        [
+          "Consumer products",
+          "Trace signup through first success. Distinguish a broken journey from users opting out."
+        ],
+        [
+          "Transactions and subscriptions",
+          "Prioritize entitlement versions, metering, reconciliation, refunds and correction approval."
+        ],
+        [
+          "AI assistants",
+          "Verify source permissions, task accuracy, tool boundaries, human review and cost per success."
+        ],
+        [
+          "One office and a hosted stack",
+          "Start with identity, endpoint management, guest isolation, managed backups and a recovery test."
+        ],
+        [
+          "Taking over a legacy system",
+          "Verify recovery access, ownership, critical dependencies and the ability of a backup engineer to operate independently."
+        ],
+        [
+          "Regulated or multi-region services",
+          "Confirm applicable obligations, data flows, processing locations and incident responsibilities with qualified owners."
+        ]
+      ]
+    ],
+    "items": [
+      "A44",
+      "C32",
+      "E25",
+      "I31",
+      "I32",
+      "I33",
+      "I35",
+      "I11",
+      "I12",
+      "D34",
+      "E44",
+      "E55",
+      "I24",
+      "I21",
+      "I22",
+      "I23",
+      "E23",
+      "F11",
+      "F33",
+      "F41",
+      "F43",
+      "F44",
+      "F45",
+      "G15",
+      "B12",
+      "B32",
+      "B41",
+      "D12",
+      "D23",
+      "H42",
+      "A25",
+      "A43",
+      "C14",
+      "D31",
+      "E11",
+      "H43",
+      "A42",
+      "C41",
+      "C45",
+      "C54"
+    ],
+    "tools": [],
+    "refs": []
+  }
+]
